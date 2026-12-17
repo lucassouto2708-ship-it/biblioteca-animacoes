@@ -15,7 +15,7 @@ concurrency:
 jobs:
   criar:
     # repositório é público: só o dono pode criar cards
-    if: contains(github.event.issue.labels.*.name, 'novo-card') && github.event.issue.user.login == github.repository_owner
+    if: startsWith(github.event.issue.title, 'novo card') && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

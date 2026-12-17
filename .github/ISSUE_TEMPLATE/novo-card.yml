@@ -1,7 +1,6 @@
 name: "+ novo card"
 description: Cole o link de um post do X e o card é criado sozinho na biblioteca.
 title: "novo card"
-labels: ["novo-card"]
 body:
   - type: input
     id: tweet
