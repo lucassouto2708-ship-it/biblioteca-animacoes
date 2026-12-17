@@ -1,5 +1,159 @@
 [
  {
+  "id": "x-2127864911992885458",
+  "titulo": "Vídeo de motion feito com Claude",
+  "categoria": "repos-skills",
+  "tags": [
+   "motion",
+   "vídeo",
+   "claude"
+  ],
+  "fonte": null,
+  "tweet": "https://x.com/whizz_xD/status/2127864911992885458",
+  "video": "https://video.twimg.com/amplify_video/2127864763266826240/vid/avc1/640x360/J2HbLDFp547eLLI0.mp4",
+  "post": {
+   "nome": "whizz",
+   "usuario": "whizz_xD",
+   "avatar": "https://pbs.twimg.com/profile_images/2127720409847988224/Svd72fGV_normal.jpg",
+   "texto": "are we entering the era where anyone can be a motion designer? \n\nbtw claude cooked 😮‍💨",
+   "data": "2026-12-01"
+  },
+  "prompt_pendente": true
+ },
+ {
+  "id": "motionmaxxing",
+  "titulo": "motionmaxxing: skill que deixa vídeo de IA com cara de motion designer",
+  "categoria": "repos-skills",
+  "tags": [
+   "skill",
+   "motion",
+   "vídeo",
+   "claude code"
+  ],
+  "fonte": "https://github.com/Tejashmakwana/motionmaxxing",
+  "tweet": "https://github.com/Tejashmakwana/motionmaxxing",
+  "demo": "kinetic"
+ },
+ {
+  "id": "sh-gradiente",
+  "titulo": "Fundo de gradiente com granulado (shader, versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "shader",
+   "webgl",
+   "fundo",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/shader.html?s=gradiente",
+  "previa": "demos/shader.html?s=gradiente",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "prompt": "Crie um fundo animado de gradiente de malha: duas camadas de ruído fbm deslocadas no tempo misturam tinta e acento, com manchas claras onde as camadas se somam, e granulado de filme por cima (ruído por pixel variando com o tempo). Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
+ },
+ {
+  "id": "sh-aurora",
+  "titulo": "Aurora em cortinas de luz (shader, versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "shader",
+   "webgl",
+   "fundo",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/shader.html?s=aurora",
+  "previa": "demos/shader.html?s=aurora",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "prompt": "Crie um fundo escuro com 4 cortinas de aurora: cada uma é uma linha senoidal deformada por ruído, desenhada como brilho que decai com a distância (c += acento*0.018/(d+0.02)), mais forte embaixo e sumindo no topo, ondulando devagar. Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
+ },
+ {
+  "id": "sh-dither",
+  "titulo": "Dither de Bayer animado (shader, versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "shader",
+   "webgl",
+   "fundo",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/shader.html?s=dither",
+  "previa": "demos/shader.html?s=dither",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "prompt": "Crie um fundo de dither ordenado com matriz de Bayer 4x4 em pixels de 3px: o valor de luz vem de anéis concêntricos que se movem mais ruído fbm; cada pixel acende na cor de acento se a luz passar do limiar da matriz. Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
+ },
+ {
+  "id": "sh-contorno",
+  "titulo": "Linhas de contorno topográficas (shader, versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "shader",
+   "webgl",
+   "fundo",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/shader.html?s=contorno",
+  "previa": "demos/shader.html?s=contorno",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "prompt": "Crie um fundo de mapa topográfico: uma altura gerada por fbm que se move lentamente vira 18 níveis; desenhe só as linhas de nível finas, e a cada 5 linhas uma mais forte na cor de acento, sobre fundo escuro. Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
+ },
+ {
+  "id": "sh-meiotom",
+  "titulo": "Meio-tom de pontos (shader, versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "shader",
+   "webgl",
+   "fundo",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/shader.html?s=meiotom",
+  "previa": "demos/shader.html?s=meiotom",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "prompt": "Crie um fundo de meio-tom: grade de células de 10px, cada uma com um ponto escuro cujo raio depende de um campo de luz (fbm + mancha circular que gira); onde a luz é muito forte, os pontos ficam na cor de acento. Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
+ },
+ {
+  "id": "sh-canelado",
+  "titulo": "Vidro canelado sobre formas (shader, versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "shader",
+   "webgl",
+   "fundo",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/shader.html?s=canelado",
+  "previa": "demos/shader.html?s=canelado",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "prompt": "Crie um efeito de vidro canelado: 18 faixas verticais refratam (deslocam o UV horizontalmente conforme a posição dentro da faixa) duas manchas de luz que flutuam atrás; cada faixa tem sombreado cilíndrico e um brilho fino na borda. Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
+ },
+ {
+  "id": "rodape-tipografico",
+  "titulo": "Rodapé tipográfico com marca gigante (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "rodapé",
+   "tipografia",
+   "recriação"
+  ],
+  "fonte": "https://footer.design",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "demo": "rodapeT",
+  "prompt": "Crie um rodapé escuro de tela cheia: no topo uma linha fina com copyright à esquerda e '[ voltar ao topo ] ↑' à direita; embaixo o nome da marca enorme (serifa, ~22vw, encostando na borda inferior e cortado), com a última letra/ponto em itálico na cor de acento. Quando o rodapé entra na tela (IntersectionObserver), cada letra sobe de baixo com atraso de 60ms entre elas. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "rodape-grade",
+  "titulo": "Rodapé em grade com links e faixa rolando (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "rodapé",
+   "grade",
+   "marquee",
+   "recriação"
+  ],
+  "fonte": "https://footer.design",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "demo": "rodapeG",
+  "prompt": "Crie um rodapé em grade de 3 colunas separadas por linhas finas: a primeira com uma chamada grande ('Bora fazer o seu site?', palavra-chave em itálico na cor de acento) e botão '[ fale comigo ] →'; as outras com títulos '// páginas' e '// redes' e listas de links. No hover, o link ganha sublinhado que cresce da esquerda (background-size) e fica na cor de acento. Embaixo, faixa com frases separadas por ✦ rolando em loop infinito. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
   "id": "x-2075640600951468078",
   "titulo": "criança feia pa krl",
   "categoria": "efeitos",

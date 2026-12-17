@@ -155,3 +155,24 @@
 @keyframes cp{0%{content:"copiar"}40%{content:"copiado ✓"}80%{content:"copiar"}}
 .cp:has(b) b{animation:cpBg 3s steps(1) infinite}
 @keyframes cpBg{40%{background:var(--blue)}80%{background:transparent}}
+
+/* ===== Lote 4: rodapés (estilos vistos no footer.design) ===== */
+.rodape-t{position:absolute;inset:0;background:#050506;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;overflow:hidden}
+.rodape-t .lin{display:flex;justify-content:space-between;font-size:9px;color:#A0A0A8}
+.rodape-t .lin b{color:var(--blue);font-weight:400}
+.rodape-t .marca{font:400 64px/0.8 var(--font-display);letter-spacing:-.05em;display:flex;margin-bottom:-10px}
+.rodape-t .marca span{display:inline-block;animation:ergue 4s cubic-bezier(.2,.8,.2,1) infinite}
+.rodape-t .marca span:last-child{color:var(--blue);font-style:italic}
+@keyframes ergue{0%{transform:translateY(100%)}25%,85%{transform:none}100%{transform:translateY(100%)}}
+.rodape-g{position:absolute;inset:0;display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr auto;border-top:1.5px solid var(--ink);font-size:10px}
+.rodape-g>div{padding:10px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.rodape-g>div:nth-child(3){border-right:0}
+.rodape-g b{font-weight:400;color:var(--muted)}
+.rodape-g .lk{color:var(--ink);text-decoration:none;width:max-content;background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 1.5px no-repeat;animation:sublinha 4.5s ease infinite}
+.rodape-g .lk:nth-of-type(2){animation-delay:1.5s}.rodape-g .lk:nth-of-type(3){animation-delay:3s}
+@keyframes sublinha{0%,8%{background-size:0 1.5px}18%,30%{background-size:100% 1.5px;color:var(--blue)}40%,100%{background-size:0 1.5px}}
+.rodape-g .cta{font:400 15px/1.1 var(--font-display)}
+.rodape-g .cta em{color:var(--blue)}
+.rodape-g .base{grid-column:1/-1;border-top:1px solid var(--line);overflow:hidden;padding:6px 0;flex-direction:row}
+.rodape-g .base div{display:flex;gap:16px;white-space:nowrap;width:max-content;animation:rolar 16s linear infinite;color:var(--muted)}
+.rodape-g .base i{color:var(--blue);font-style:normal}

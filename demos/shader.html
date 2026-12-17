@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader · Alexandria</title>
+<style>
+  html,body{margin:0;height:100%;background:#050506;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  .nome{position:fixed;left:16px;bottom:14px;font:400 12px "JetBrains Mono",monospace;color:#fff;mix-blend-mode:difference}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<span class="nome" id="nome"></span>
+<script>
+// Shaders próprios (WebGL1), paleta Lucas Souto Sites: tinta #050506, papel #fff, azul #648CFF.
+// Uso: shader.html?s=gradiente | aurora | dither | contorno | meiotom | canelado
+const COMUM = `
+precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m;
+const vec3 TINTA=vec3(.02,.02,.024), PAPEL=vec3(1.), AZUL=vec3(.392,.549,1.);
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*ruido(p);p*=2.;a*=.5;}return v;}
+`;
+const S = {
+  // gradiente de malha com granulado
+  gradiente: `void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*2.-1.;p.x*=r.x/r.y;
+    float a=fbm(p*1.2+vec2(t*.08,-t*.05)), b=fbm(p*1.6-vec2(t*.06,t*.07)+a);
+    vec3 c=mix(TINTA,AZUL,smoothstep(.3,.8,b)); c=mix(c,PAPEL,smoothstep(.65,.95,a*b*1.6));
+    c+= (hash(gl_FragCoord.xy+t)-.5)*.08; gl_FragColor=vec4(c,1);}`,
+  // cortinas de aurora
+  aurora: `void main(){vec2 uv=gl_FragCoord.xy/r;vec3 c=TINTA;
+    for(float i=0.;i<4.;i++){float y=.55+.12*sin(uv.x*3.+t*.4+i*1.7)+.08*fbm(vec2(uv.x*4.+i,t*.2));
+      float d=abs(uv.y-y); c+=AZUL*.018/(d+.02)*(.6+.4*sin(i+t*.3))*smoothstep(1.,.2,uv.y);}
+    c+=PAPEL*.02*fbm(uv*40.+t); gl_FragColor=vec4(min(c,1.),1);}`,
+  // dither ordenado de Bayer 4x4 sobre ondas
+  dither: `float bayer(vec2 p){p=mod(floor(p),4.);
+    float i=p.x+p.y*4.; float m[16];
+    if(i<1.)return 0.;if(i<2.)return 8.;if(i<3.)return 2.;if(i<4.)return 10.;if(i<5.)return 12.;if(i<6.)return 4.;if(i<7.)return 14.;if(i<8.)return 6.;
+    if(i<9.)return 3.;if(i<10.)return 11.;if(i<11.)return 1.;if(i<12.)return 9.;if(i<13.)return 15.;if(i<14.)return 7.;if(i<15.)return 13.;return 5.;}
+    void main(){vec2 px=floor(gl_FragCoord.xy/3.);vec2 uv=gl_FragCoord.xy/r;
+    float v=.5+.5*sin(length(uv-.5-.15*vec2(sin(t*.5),cos(t*.4)))*14.-t*1.5); v=v*.8+fbm(uv*3.+t*.1)*.3;
+    float on=step(bayer(px)/16.,v); gl_FragColor=vec4(mix(TINTA,AZUL,on),1);}`,
+  // linhas de contorno (mapa topográfico)
+  contorno: `void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.5;
+    float h=fbm(p+vec2(t*.05,t*.03)+.3*fbm(p*2.-t*.04)); float n=h*18.;
+    float linha=smoothstep(.07,.0,abs(fract(n)-.5));
+    float forte=step(.5,fract(n/5.)); vec3 c=mix(TINTA,mix(PAPEL*.35,AZUL,forte),linha); gl_FragColor=vec4(c,1);}`,
+  // meio-tom: pontos que crescem com a luz
+  meiotom: `void main(){float tam=10.;vec2 g=gl_FragCoord.xy/tam;vec2 cel=floor(g)+.5;
+    vec2 uv=cel*tam/r; float luz=fbm(uv*2.5+vec2(t*.1,0))*1.2*(1.-length(uv-.5-.2*vec2(cos(t*.3),sin(t*.3)))*.9);
+    float d=length(fract(g)-.5); float raio=clamp(luz,0.,1.)*.62;
+    vec3 c=mix(PAPEL,TINTA,smoothstep(raio,raio-.06,d)); if(luz>.75) c=mix(c,AZUL,smoothstep(raio,raio-.06,d));
+    gl_FragColor=vec4(c,1);}`,
+  // vidro canelado sobre formas em movimento
+  canelado: `void main(){vec2 uv=gl_FragCoord.xy/r;float faixas=18.;float f=fract(uv.x*faixas);
+    vec2 q=uv; q.x+= (f-.5)*.06; q.y+= sin(f*3.1416)*.01;
+    vec2 a=vec2(.5+.25*sin(t*.5),.5+.2*cos(t*.4)), b=vec2(.5+.3*cos(t*.3),.45+.25*sin(t*.6));
+    float s=smoothstep(.25,.0,length(q-a))+smoothstep(.2,.0,length(q-b))*.8;
+    vec3 c=mix(TINTA,AZUL,s); c=mix(c,PAPEL,smoothstep(.9,1.,s));
+    c*= .82+.18*sin(f*3.1416); c+= .06*smoothstep(.92,1.,f); gl_FragColor=vec4(c,1);}`
+};
+const nome = new URLSearchParams(location.search).get('s') || 'gradiente';
+document.getElementById('nome').textContent = '// shader: ' + nome + '_';
+const cv = document.getElementById('c'), gl = cv.getContext('webgl');
+function compila(tipo, src){const s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
+const pr = gl.createProgram();
+gl.attachShader(pr, compila(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));
+gl.attachShader(pr, compila(gl.FRAGMENT_SHADER, COMUM + (S[nome] || S.gradiente)));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't');
+const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function quadro(ms){
+  const dpr = Math.min(devicePixelRatio, 1.5), w = cv.clientWidth*dpr|0, h = cv.clientHeight*dpr|0;
+  if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0,0,w,h); }
+  gl.uniform2f(uR, w, h); gl.uniform1f(uT, calma ? 4 : ms/1000);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!calma) requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

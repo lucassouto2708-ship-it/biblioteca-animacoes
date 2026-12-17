@@ -26,5 +26,7 @@ window.DEMOS_EXTRA = (() => {
     prog: () => `<div class="prog"><div class="tr"><b></b></div><span>enviando arquivos_</span></div>`,
     pix: () => { const m = ['0110100101101110','1000101010101000','1011101010101110','1001101010100010','0110100101101110']; return `<div class="pix">${m.map((r, y) => r.split('').map((c, x) => c === '1' ? `<i class="${x > 9 ? 'az' : ''}" style="animation-delay:${(x * .04 + y * .05).toFixed(2)}s"></i>` : '<i style="visibility:hidden"></i>').join('')).join('')}</div>`; },
     cp: () => `<div class="cp"><code>npx criar-site</code><b></b></div>`,
+    rodapeT: () => `<div class="rodape-t"><div class="lin"><span>© 2026 · feito à mão</span><b>[ voltar ao topo ] ↑</b></div><div class="marca">${'lucas'.split('').map((c, k) => `<span style="animation-delay:${k * .06}s">${c}</span>`).join('')}<span style="animation-delay:.36s">.</span></div></div>`,
+    rodapeG: () => { const f = ['sites sob medida', 'motion', 'carregamento rápido', 'design que converte'].map(t => `<span>${t}</span><i>✦</i>`).join(''); return `<div class="rodape-g"><div><span class="cta">Bora fazer o seu <em>site</em>?</span><span class="lk">[ fale comigo ] →</span></div><div><b>// páginas</b><span class="lk">trabalhos</span><span class="lk">processo</span><span class="lk">contato</span></div><div><b>// redes</b><span class="lk">instagram</span><span class="lk">github</span><span class="lk">x</span></div><div class="base"><div>${f}${f}</div></div></div>`; },
   };
 })();
