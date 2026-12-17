@@ -182,7 +182,7 @@ const DEMOS={
   timeline:()=>`<div class="timeline"><div class="tc">00:00:12:08</div><div class="cabeca"></div><div class="faixa-v"><b style="flex:3"></b><b class="az" style="flex:2"></b><b style="flex:4"></b><b class="az" style="flex:1"></b></div><div class="faixa-v audio"><b style="flex:5"></b><b style="flex:5"></b></div></div>`
 };
 function previa(i,link){
-  if(i.video) return `<video class="clipe" src="${esc(i.video)}" autoplay muted loop playsinline preload="metadata"></video>`;
+  if(i.video) return `<video class="clipe" src="${esc(i.video)}" muted loop playsinline preload="none"></video>`;
   if(i.demo&&DEMOS[i.demo]) return `<div class="demo">${DEMOS[i.demo]()}</div>`;
   if(link&&!SEM_IFRAME.test(link)) return `<div class="demo" data-vivo="${esc(link)}"><span class="carregando">carregando prévia_</span></div>`;
   return `<span class="ini">${esc(i.titulo[0])}</span>`;
@@ -198,6 +198,10 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{
     box.appendChild(f);
   }else if(!e.isIntersecting){box.querySelector('iframe')?.remove()}
 }),{rootMargin:'200px'});
+// vídeos só tocam enquanto o card está na tela
+const obsVideo=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause();
+}),{threshold:.25});
 addEventListener('resize',()=>document.querySelectorAll('.vivo').forEach(f=>f.style.transform=`scale(${f.parentElement.clientWidth/1280})`));
 
 function chips(){
@@ -226,6 +230,7 @@ function render(){
         </div>
       </div></article>`}).join(''):'<p class="vazio">// nada encontrado_</p>';
   document.querySelectorAll('[data-vivo]').forEach(b=>obs.observe(b));
+  document.querySelectorAll('video.clipe').forEach(v=>obsVideo.observe(v));
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;chips();render()});
 $('#busca').addEventListener('input',render);

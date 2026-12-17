@@ -9,7 +9,8 @@
    "cards"
   ],
   "fonte": "https://scrolltide.co/components",
-  "tweet": "https://x.com/amananimates/status/2133362264380170335"
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "video": "https://video.twimg.com/amplify_video/2133362180162781184/vid/avc1/576x360/ed5MCalPIXRD896m.mp4"
  },
  {
   "id": "demo-pastas",
@@ -71,7 +72,7 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/ivanboroja/status/2132486781241282925",
-  "demo": "transicao"
+  "video": "https://video.twimg.com/amplify_video/2132486609300045824/vid/avc1/684x360/epv2aTRis1TeIT-A.mp4"
  },
  {
   "id": "cutout-ui",
@@ -82,7 +83,8 @@
    "open-source"
   ],
   "fonte": "https://cutout-ui.vercel.app",
-  "tweet": "https://x.com/crtvTeknologist/status/2131889164475867177"
+  "tweet": "https://x.com/crtvTeknologist/status/2131889164475867177",
+  "video": "https://video.twimg.com/amplify_video/2131889131508670464/vid/avc1/640x360/xDmVhHNBAXabMR-C.mp4"
  },
  {
   "id": "microinteracoes-guanmo",
@@ -94,7 +96,7 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/guanmo_ai/status/2124714808779972850",
-  "demo": "like"
+  "video": "https://video.twimg.com/amplify_video/2124527917980065792/vid/avc1/480x600/peW1YurPjGrjC_lg.mp4"
  },
  {
   "id": "ditther",
@@ -106,7 +108,8 @@
    "loop"
   ],
   "fonte": "https://ditther.com",
-  "tweet": "https://x.com/blurrhaus/status/2133114188453290481"
+  "tweet": "https://x.com/blurrhaus/status/2133114188453290481",
+  "video": "https://video.twimg.com/amplify_video/2133113769073283072/vid/avc1/540x360/wCvwV6Vur5emSVud.mp4"
  },
  {
   "id": "cinetic",
@@ -119,7 +122,7 @@
   ],
   "fonte": "https://github.com/Leonxlnx/cinetic",
   "tweet": "https://x.com/LexnLin/status/2133244779928703325",
-  "demo": "kinetic"
+  "video": "https://video.twimg.com/amplify_video/2133242544754434049/vid/avc1/640x360/D-v9qTByB-URLnQ9.mp4"
  },
  {
   "id": "stageshow",
@@ -131,7 +134,7 @@
   ],
   "fonte": "npx skills add benjitaylor/skills --skill stageshow",
   "tweet": "https://x.com/benjitaylor/status/2116593247854453244",
-  "demo": "bento"
+  "video": "https://video.twimg.com/amplify_video/2116591037816971264/vid/avc1/514x360/TO75-pXklE2m-Jl_.mp4"
  },
  {
   "id": "scrolltide-ai-skill",
@@ -142,7 +145,8 @@
    "web design"
   ],
   "fonte": "https://scrolltide.co",
-  "tweet": "https://x.com/amananimates/status/2130557239794794876"
+  "tweet": "https://x.com/amananimates/status/2130557239794794876",
+  "video": "https://video.twimg.com/amplify_video/2130556018749067264/vid/avc1/606x360/VXWpU2IL4qmdLJIo.mp4"
  },
  {
   "id": "repos-animacao-agentes",
@@ -154,7 +158,7 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/Hartdrawss/status/2131758675211468849",
-  "demo": "formas"
+  "video": "https://video.twimg.com/ext_tw_video/2131758657847095296/pu/vid/avc1/480x360/IrQRGjQOZ9bwmeEF.mp4?tag=12"
  },
  {
   "id": "openmotion-skill",
@@ -165,7 +169,8 @@
    "vídeo"
   ],
   "fonte": "https://gabrielzim.com.br",
-  "tweet": "https://x.com/ogabezim/status/2124244025255297310"
+  "tweet": "https://x.com/ogabezim/status/2124244025255297310",
+  "video": "https://video.twimg.com/amplify_video/2124036145830903809/vid/avc1/480x852/jNbcVhdc8BvaM_AP.mp4"
  },
  {
   "id": "hyperframes-reverse",
@@ -212,7 +217,7 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/krauio/status/2131819566443425887",
-  "demo": "timeline"
+  "video": "https://video.twimg.com/amplify_video/2131819285383188480/vid/avc1/640x360/c0OcX0tVfNh7aQkB.mp4?tag=14"
  },
  {
   "id": "tivollem-20-sites",
@@ -223,7 +228,8 @@
    "grátis"
   ],
   "fonte": "https://tivollem.com/res/d3qjc8d",
-  "tweet": "https://x.com/tivollem/status/2132928685867237489"
+  "tweet": "https://x.com/tivollem/status/2132928685867237489",
+  "video": "https://video.twimg.com/amplify_video/2132785635064680448/vid/avc1/430x360/ZZkHkWSS3sB3O2z5.mp4"
  },
  {
   "id": "libs-componentes",
@@ -234,7 +240,8 @@
    "componentes"
   ],
   "fonte": "https://reactbits.dev",
-  "tweet": "https://x.com/Ethanm876/status/2132752793404682523"
+  "tweet": "https://x.com/Ethanm876/status/2132752793404682523",
+  "video": "https://video.twimg.com/amplify_video/2132752618804166656/vid/avc1/480x600/PG6zDZOQNrYmTZNY.mp4"
  },
  {
   "id": "recordmee",
@@ -246,7 +253,8 @@
    "scroll"
   ],
   "fonte": "https://recordmee.com",
-  "tweet": "https://x.com/Ethanm876/status/2132922112998515055"
+  "tweet": "https://x.com/Ethanm876/status/2132922112998515055",
+  "video": "https://video.twimg.com/amplify_video/2132922063262543872/vid/avc1/720x720/tiraHNmyQNHfLbZf.mp4"
  },
  {
   "id": "lista-lucass0x",
@@ -256,7 +264,8 @@
    "lista"
   ],
   "fonte": "https://recent.design",
-  "tweet": "https://x.com/lucass0x/status/2131897682016784785"
+  "tweet": "https://x.com/lucass0x/status/2131897682016784785",
+  "video": "https://video.twimg.com/amplify_video/2131897625066541056/vid/avc1/480x546/82RXZsvv14mIlp_k.mp4"
  },
  {
   "id": "viktor-7-sites",
@@ -267,7 +276,8 @@
    "motion"
   ],
   "fonte": "https://60fps.design",
-  "tweet": "https://x.com/viktoroddy/status/2127568531659330044"
+  "tweet": "https://x.com/viktoroddy/status/2127568531659330044",
+  "video": "https://video.twimg.com/amplify_video/2127567512338571264/vid/avc1/386x360/saLGNB_o4i4rn2SX.mp4"
  },
  {
   "id": "marco-ui-lista",
@@ -278,6 +288,7 @@
    "shaders"
   ],
   "fonte": "https://scrollshaders.com",
-  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199"
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "video": "https://video.twimg.com/amplify_video/2127356570866421760/vid/avc1/720x720/LeluXi3II9juH9uK.mp4"
  }
 ]
