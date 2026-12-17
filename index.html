@@ -3,120 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>Alexandria · Biblioteca de animações</title>
+<meta name="color-scheme" content="light dark">
+<title>Alexandria · Biblioteca de animações · Lucas Souto Sites</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-:root.claro{color-scheme:light}
 :root{
-  --bg:light-dark(#f4f3f0,#0a0a0b);
-  --card:light-dark(#ffffff,#141416);
-  --linha:light-dark(#e3e1dc,#232327);
-  --txt:light-dark(#141414,#f2f2f2);
-  --sub:light-dark(#6b6b6b,#8d8d93);
-  --verde:#b6f04a;
+  color-scheme:light;
+  --paper:#FFFFFF;--ink:#050506;--blue:#648CFF;
+  --muted:#6B6B72;--line:#E7E7EA;--soft:#F4F5F8;
+  --font-display:"Fraunces",serif;--font-body:"Inter",sans-serif;--font-ui:"JetBrains Mono",monospace;
+  --border:1.5px solid var(--ink);
+  --shadow:8px 8px 0 var(--ink);--shadow-hover:12px 12px 0 var(--blue);
+  --ease:.25s ease;
+}
+:root.escuro{
+  color-scheme:dark;
+  --paper:#050506;--ink:#FFFFFF;--muted:#A0A0A8;--line:#26262B;--soft:#0E0E10;
+  --shadow:8px 8px 0 #26262B;
 }
 *{box-sizing:border-box;margin:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
+body{font:400 16px/1.6 var(--font-body);background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit}
-.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--linha);font-size:13px;color:var(--sub)}
-.topo b{color:var(--txt)}
-.btn-tema{background:var(--card);border:1px solid var(--linha);color:var(--txt);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
-main{width:min(1240px,100%);margin:0 auto;padding:40px clamp(16px,4vw,48px) 64px;flex:1}
-h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
-h1 span{color:var(--verde)}
-.lead{color:var(--sub);margin:12px 0 28px;max-width:560px}
-.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
-.busca{flex:1 1 260px;background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:12px 14px;font:inherit;color:var(--txt)}
-.chip{background:var(--card);border:1px solid var(--linha);color:var(--sub);border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-.chip small{opacity:.6;margin-left:4px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--linha);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:var(--verde)}
-.thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
-.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#ffffff30,transparent 60%)}
-.thumb img{width:44px;height:44px;border-radius:12px;background:#fff;padding:6px;position:relative;z-index:1;box-shadow:0 8px 24px #0006}
-.thumb .letra{font-size:44px;font-weight:800;color:#fff;position:relative;z-index:1}
-.cat-componentes{background:linear-gradient(135deg,#6d5dfc,#c86dd7)}
-.cat-efeitos{background:linear-gradient(135deg,#0f3d1e,#7fd13b)}
-.cat-repos-skills{background:linear-gradient(135deg,#1f2937,#3b82f6)}
-.cat-colecoes{background:linear-gradient(135deg,#f97316,#facc15)}
-.corpo{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.rotulo{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--sub)}
-.corpo h3{font-size:16px;line-height:1.3}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 24px}
+.ui{font-family:var(--font-ui)}
+
+/* topo */
+.topo{border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font:600 15px var(--font-ui);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--blue)}
+.btn-sec{font:400 13px var(--font-ui);background:var(--paper);color:var(--ink);border:var(--border);border-radius:0;padding:8px 14px;cursor:pointer;transition:color var(--ease),border-color var(--ease)}
+.btn-sec:hover{color:var(--blue);border-color:var(--blue)}
+
+/* hero */
+.hero{padding-top:100px;padding-bottom:56px}
+.eyebrow{font:400 13px var(--font-ui);color:var(--muted);margin-bottom:20px}
+.eyebrow b{color:var(--blue);font-weight:400}
+h1{font:400 clamp(40px,5.4vw,72px)/1.05 var(--font-display);font-variation-settings:"SOFT" 50;letter-spacing:-.025em;max-width:820px}
+h1 em,h2 em{color:var(--blue)}
+.lead{font-size:clamp(16px,1.6vw,20px);color:var(--muted);margin-top:20px;max-width:600px}
+
+/* marquee */
+.faixa{background:#050506;color:#fff;overflow:hidden;border-block:1.5px solid #050506}
+.faixa-trilho{display:flex;gap:28px;width:max-content;padding:16px 0;font:400 14px var(--font-ui);animation:rolar 40s linear infinite}
+.faixa-trilho i{color:var(--blue);font-style:normal}
+@keyframes rolar{to{transform:translateX(-50%)}}
+
+/* filtros */
+.ferramentas{padding:56px 0 32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.busca{flex:1 1 280px;font:400 14px var(--font-ui);background:var(--paper);color:var(--ink);border:var(--border);border-radius:0;padding:12px 14px}
+.busca:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 13px var(--font-ui);background:var(--paper);color:var(--muted);border:1px solid var(--line);border-radius:0;padding:8px 12px;cursor:pointer;transition:color var(--ease),border-color var(--ease)}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip small{color:var(--blue);margin-left:6px}
+
+/* grade de cards */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 32px;padding-bottom:100px}
+.card{background:var(--paper);border:var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform var(--ease),box-shadow var(--ease);animation:entrar .25s ease both}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+@keyframes entrar{from{opacity:0;transform:translateY(24px)}}
+.janela{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:var(--border);font:400 12px var(--font-ui)}
+.janela .bolas{letter-spacing:1px}
+.janela .url{flex:1;background:var(--soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview{aspect-ratio:16/8;background:var(--soft);display:grid;place-items:center;position:relative}
+.preview .ini{font:400 64px/1 var(--font-display);font-style:italic;color:var(--blue)}
+.preview img{width:40px;height:40px;position:absolute;right:14px;bottom:14px;border:1px solid var(--line);background:#fff;padding:5px}
+.corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.rotulo{font:400 12px var(--font-ui);color:var(--muted)}
+.rotulo b{color:var(--blue);font-weight:400}
+.corpo h3{font:400 24px/1.15 var(--font-display);font-variation-settings:"SOFT" 50;letter-spacing:-.02em}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:11px;border:1px solid var(--linha);border-radius:6px;padding:2px 7px;color:var(--sub)}
-.acoes{display:flex;gap:8px;margin-top:auto;padding-top:6px}
-.acoes a{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:600;padding:9px;border-radius:10px;border:1px solid var(--linha)}
-.acoes a.prim{background:var(--verde);color:#0a0a0b;border-color:var(--verde)}
-.acoes code{font-size:11px;color:var(--sub);word-break:break-all}
-.vazio{color:var(--sub);padding:40px 0;text-align:center}
-footer{text-align:center;padding:24px;border-top:1px solid var(--linha);font-size:13px;color:var(--sub)}
-.brilho{font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--txt) 0%,var(--verde) 50%,var(--txt) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 3s linear infinite}
-@keyframes brilho{to{background-position:-200% center}}
-@media (prefers-reduced-motion:reduce){.brilho{animation:none}.card{transition:none}}
+.tags span{font:400 11px var(--font-ui);border:1px solid var(--line);padding:3px 8px;color:var(--muted)}
+.cmd{font:400 12px var(--font-ui);background:var(--soft);padding:8px 10px;word-break:break-all;color:var(--muted)}
+.acoes{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:6px;font:400 13px var(--font-ui)}
+.acoes a{text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:2px;transition:color var(--ease),border-color var(--ease)}
+.acoes a.prim{color:var(--blue);border-color:var(--blue)}
+.acoes a:hover{color:var(--blue);border-color:var(--blue)}
+.vazio{font:400 14px var(--font-ui);color:var(--muted);padding:40px 0}
+
+/* rodapé */
+footer{background:#050506;color:#fff;padding:70px 0 40px;margin-top:auto}
+footer .caixa{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);font:400 14px var(--font-ui);padding:12px 18px}
+footer .seta{font:400 14px var(--font-ui);color:var(--blue);padding-left:60px;line-height:1.2}
+footer .linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid #26262B;font:400 12px var(--font-ui);color:#A0A0A8}
+footer a.assin{text-decoration:none;color:#fff}
+footer a.assin span{color:var(--blue)}
+footer a:hover{color:var(--blue)}
+.cursor{animation:piscar 1s steps(1) infinite}
+@keyframes piscar{50%{opacity:0}}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:70px;padding-bottom:40px}
+  .grade{grid-template-columns:1fr;padding-bottom:70px}
+  .busca{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .faixa-trilho,.cursor,.card{animation:none}
+  .card{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="topo">
-  <span><b>Alexandria</b> · por <a class="brilho" href="https://lucas-souto-sites.vercel.app/" target="_blank" rel="noopener">Lucas Souto</a></span>
-  <button class="btn-tema" id="tema" type="button">☀︎ Claro</button>
-</div>
-<main>
-  <h1>Biblioteca de <span>animações</span></h1>
-  <p class="lead">Componentes, efeitos, repositórios e coleções de design salvos a dedo. Clique e vá direto na fonte.</p>
-  <div class="barra">
-    <input class="busca" id="busca" type="search" placeholder="Buscar por nome ou tag…" aria-label="Buscar">
-    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="https://lucassouto2708-ship-it.github.io/lucas-souto-sites" target="_blank" rel="noopener">&gt; lucas_souto<span>.sites</span></a>
+    <button class="btn-sec" id="tema" type="button">[ modo escuro ]</button>
   </div>
-  <div class="grade" id="grade"></div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">// <b>alexandria</b> · biblioteca de animações</p>
+    <h1>Referências que fazem um site ser <em>lembrado</em>.</h1>
+    <p class="lead">Componentes, efeitos, repositórios e coleções de design, escolhidos a dedo. Bateu o olho, clicou, tá na fonte.</p>
+  </section>
+
+  <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa"></div></div>
+
+  <div class="wrap">
+    <div class="ferramentas">
+      <input class="busca" id="busca" type="search" placeholder="> buscar por nome ou tag_" aria-label="Buscar">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
 </main>
-<footer>Desenvolvido por <a class="brilho" href="https://lucas-souto-sites.vercel.app/" target="_blank" rel="noopener">Lucas Souto</a></footer>
+
+<footer>
+  <div class="wrap">
+    <span class="caixa">tem uma referência boa? manda pro lucas</span>
+    <div class="seta">|<br>▼</div>
+    <div class="linha">
+      <span>desenvolvido por <a class="assin" href="https://lucassouto2708-ship-it.github.io/lucas-souto-sites" target="_blank" rel="noopener">&gt; lucas_souto<span>.sites</span> ↗</a></span>
+      <span>feito à mão, pixel por pixel<span class="cursor">_</span></span>
+    </div>
+  </div>
+</footer>
+
 <script>
-const CATS={todos:'Todos',componentes:'Componentes',efeitos:'Efeitos',"repos-skills":'Repos & skills',colecoes:'Coleções'};
+const CATS={todos:'todos',componentes:'componentes',efeitos:'efeitos',"repos-skills":'repos & skills',colecoes:'coleções'};
 let itens=[],cat='todos';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dominio=u=>{try{return new URL(u).hostname}catch{return null}};
+const dominio=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return null}};
 
 function chips(){
   $('#chips').innerHTML=Object.entries(CATS).map(([k,v])=>{
     const n=k==='todos'?itens.length:itens.filter(i=>i.categoria===k).length;
-    return `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${v}<small>${n}</small></button>`}).join('');
+    return `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">[ ${v} ]<small>${n}</small></button>`}).join('');
 }
 function render(){
   const q=$('#busca').value.trim().toLowerCase();
   const lista=itens.filter(i=>(cat==='todos'||i.categoria===cat)&&(!q||(i.titulo+' '+i.tags.join(' ')).toLowerCase().includes(q)));
-  $('#grade').innerHTML=lista.length?lista.map(i=>{
+  $('#grade').innerHTML=lista.length?lista.map((i,n)=>{
     const link=i.fonte&&i.fonte.startsWith('http')?i.fonte:null;
-    const dom=link&&dominio(link);
-    const thumb=dom?`<img src="https://www.google.com/s2/favicons?domain=${dom}&sz=64" alt="" loading="lazy">`:`<span class="letra">${esc(i.titulo[0])}</span>`;
+    const dom=link?dominio(link):'x.com';
     return `<article class="card">
-      <div class="thumb cat-${i.categoria}">${thumb}</div>
+      <div class="janela"><span class="bolas">●○○</span><span class="url">${esc(dom)}</span><span>↗</span></div>
+      <div class="preview">
+        <span class="ini">${esc(i.titulo[0])}</span>
+        ${link?`<img src="https://www.google.com/s2/favicons?domain=${dom}&sz=64" alt="" loading="lazy">`:''}
+      </div>
       <div class="corpo">
-        <span class="rotulo">${CATS[i.categoria]}${dom?' · '+esc(dom):''}</span>
+        <span class="rotulo"><b>${String(n+1).padStart(2,'0')}</b> / ${CATS[i.categoria]}</span>
         <h3>${esc(i.titulo)}</h3>
         <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-        ${i.fonte&&!link?`<code>${esc(i.fonte)}</code>`:''}
+        ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
         <div class="acoes">
-          ${link?`<a class="prim" href="${esc(link)}" target="_blank" rel="noopener">Abrir fonte ↗</a>`:''}
-          <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">Ver post</a>
+          ${link?`<a class="prim" href="${esc(link)}" target="_blank" rel="noopener">&gt; abrir fonte ↗</a>`:''}
+          <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ver post ↗</a>
         </div>
-      </div></article>`}).join(''):'<p class="vazio">Nada encontrado.</p>';
+      </div></article>`}).join(''):'<p class="vazio">// nada encontrado_</p>';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;chips();render()});
 $('#busca').addEventListener('input',render);
 
 const raiz=document.documentElement,btn=$('#tema');
-function tema(claro){raiz.classList.toggle('claro',claro);btn.textContent=claro?'☾ Escuro':'☀︎ Claro';localStorage.setItem('tema',claro?'claro':'escuro')}
-tema(localStorage.getItem('tema')==='claro');
-btn.onclick=()=>tema(!raiz.classList.contains('claro'));
+function tema(escuro){raiz.classList.toggle('escuro',escuro);btn.textContent=escuro?'[ modo claro ]':'[ modo escuro ]';localStorage.setItem('tema',escuro?'escuro':'claro')}
+tema(localStorage.getItem('tema')?localStorage.getItem('tema')==='escuro':matchMedia('(prefers-color-scheme: dark)').matches);
+btn.onclick=()=>tema(!raiz.classList.contains('escuro'));
+
+const frase=['componentes','efeitos visuais','repositórios','skills de motion','coleções de design','feito à mão'].map(t=>`<span>${t}</span><i>✦</i>`).join('');
+$('#faixa').innerHTML=frase+frase+frase+frase;
 
 fetch('data/itens.json').then(r=>r.json()).then(d=>{itens=d;chips();render()})
-  .catch(()=>$('#grade').innerHTML='<p class="vazio">Não consegui carregar a lista.</p>');
+  .catch(()=>$('#grade').innerHTML='<p class="vazio">// não consegui carregar a lista_</p>');
 </script>
 </body>
 </html>
