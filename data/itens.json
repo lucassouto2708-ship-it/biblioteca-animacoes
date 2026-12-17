@@ -37,7 +37,7 @@
    "texto": "are we entering the era where anyone can be a motion designer? \n\nbtw claude cooked 😮‍💨",
    "data": "2026-12-01"
   },
-  "prompt_pendente": true
+  "prompt": "Use a skill motionmaxxing (ou HyperFrames + GSAP) para criar um vídeo de motion de 15–20s em HTML: abertura com uma palavra-chave em tipografia gigante que se divide em letras, transição por máscara para uma interface de produto montada em camadas (cards entrando um de cada vez com ease-out forte e leve overshoot), zooms de câmera suaves entre telas, fundo com granulado sutil e fechamento com logo + CTA. Ritmo marcado (cortes a cada 0,6–1s), sem transições genéricas de fade. Renderize em 1920x1080 a 60fps e revise o resultado quadro a quadro antes de entregar."
  },
  {
   "id": "motionmaxxing",
@@ -51,7 +51,8 @@
   ],
   "fonte": "https://github.com/Tejashmakwana/motionmaxxing",
   "tweet": "https://github.com/Tejashmakwana/motionmaxxing",
-  "demo": "kinetic"
+  "demo": "kinetic",
+  "prompt": "Use a skill motionmaxxing para produzir um vídeo de lançamento de 20s do meu produto [nome/URL]. Antes de animar: capture a marca (cores, fontes, logo) do site, proponha uma ideia que só essa marca poderia ter e um storyboard em 5–6 cenas com tempos. Depois construa em GSAP seguro para seek, renderize, rode as verificações de qualidade da skill (look/lint) e me mostre os quadros-chave com o que corrigiu."
  },
  {
   "id": "rodape-tipografico",
@@ -190,7 +191,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
    "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
    "data": "2026-12-17"
-  }
+  },
+  "prompt": "Crie uma grade de pastas de arquivo em vidro (glassmorphism leve, borda 1px translúcida): cada pasta tem aba superior e 3 'folhas' dentro. No hover a frente da pasta inclina para trás em 3D (rotateX ~-25°, perspective) e as folhas sobem em leque com atraso escalonado e mola suave; ao sair, tudo volta. Fundo com gradiente escuro e brilho que segue o mouse. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "demo-cracha",
@@ -664,7 +666,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2030314601737297921/7LjfKHrn_normal.jpg",
    "texto": "This transition is one of the coolest things i shipped recently",
    "data": "2026-12-14"
-  }
+  },
+  "prompt": "Crie uma transição entre duas telas de um app: ao clicar num card da lista, ele cresce de forma contínua (técnica FLIP: mede a posição inicial e final e anima transform) até virar a tela de detalhe, enquanto os outros cards descem e somem com fade e a imagem do card se mantém como elemento compartilhado. Voltar faz o caminho inverso. Curva cubic-bezier(.2,.8,.2,1), 500ms. Use a View Transitions API quando disponível, com fallback FLIP. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cutout-ui",
@@ -683,7 +686,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2118116898822914048/v7KtqBqf_normal.jpg",
    "texto": "I just open sourced Cutout, a collection of 12 web components inspired by the menus in Persona 5.\n\nI wanted to see how much personality I could give everyday UI interactions.\n\nI may have gotten a little carried away with the undo button.\n\nhttps://t.co/v9jhxqcAsF",
    "data": "2026-12-12"
-  }
+  },
+  "prompt": "Crie um menu estilo 'recorte de colagem' inspirado em menus de JRPG: itens em tipografia pesada e inclinada (rotate -6°), cada um sobre um bloco de cor com cantos cortados (clip-path poligonal). No hover/seleção por teclado o item cresce, ganha sombra dura deslocada em vermelho e um recorte branco irregular atrás que 'treme' (keyframes com 2–3 formas de clip-path em steps). Navegação com setas e Enter, som opcional desligado por padrão. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "microinteracoes-guanmo",
@@ -702,7 +706,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2097326344552202241/H4M-WYFm_normal.jpg",
    "texto": "建议直接抄作业！全新顶级 UI微交互动效合集（第 4 期）⚡️\n\n当物理法则遇上极简美学，每一次点击都有了生命：\nPaper Plane / Swipe Confirm / Download Ring / Checklist...\n\n丝滑的缓动轨迹 + 极具巧思的动态隐喻，每一帧都自带呼吸感\n\n好产品的灵魂，就栖居在这些转瞬即逝的微光里 ✨",
    "data": "2026-11-23"
-  }
+  },
+  "prompt": "Crie 4 microinterações de botão com física: (1) Avião de papel: o botão dobra num avião que voa para fora e volta como ✓; (2) Deslizar para confirmar: alça arrastável com mola que preenche a trilha e trava no fim; (3) Anel de download: o botão vira um círculo com progresso em stroke-dashoffset e termina em ✓; (4) Checklist: ao marcar, o texto é riscado por uma linha animada e o item encolhe e desce para o fim. Cada uma em seu card, com easing de mola (overshoot leve). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "ditther",
@@ -722,7 +727,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2123169997296189441/4MOEdGIx_normal.jpg",
    "texto": "Ditther 3D ASCII is here 🪼\n\nAnimated 3D models, drawn in characters.\n\n→ 21 3D models\n→ 12 styles\n→ your own logo, word or photo\n→ seamless 60fps loops\n→ copy any frame as text\n\nPress Space. Watch it change.\nhttps://t.co/LUFyO8hA51",
    "data": "2026-12-16"
-  }
+  },
+  "prompt": "Crie um renderizador ASCII em tempo real: desenhe um objeto 3D girando (toro ou cubo, calculado em JS) num canvas oculto em baixa resolução, leia a luminância de cada célula e converta para caracteres de uma rampa (' .:-=+*#%@'), escrevendo num <pre> monoespaçado a 60fps. Controles: trocar rampa de caracteres, cor, tamanho da célula e um botão 'copiar quadro' que copia o texto atual. Espaço pausa/retoma. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cinetic",
@@ -742,7 +748,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2030215945751248896/UIEzJ9Vq_normal.jpg",
    "texto": "I used Cinetic v3 to make this launch video.\n\nJust give your agent a prompt or a brief and get a film in code.",
    "data": "2026-12-16"
-  }
+  },
+  "prompt": "Instale o Cinetic (github.com/Leonxlnx/cinetic) no meu projeto e use-o para gerar um filme de lançamento de 20–30s em código do meu produto [nome/descrição]. Escreva primeiro o brief (público, mensagem, 3 benefícios, CTA), depois o roteiro por cena com duração, gere o vídeo e me entregue o arquivo renderizado e o código-fonte das cenas."
  },
  {
   "id": "stageshow",
@@ -761,7 +768,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/1485350275372048384/FwGgXuTk_normal.png",
    "texto": "Stageshow: a skill that helps your agent make better faux UI stills, animations, bento grids, and more. \n\nnpx skills add benjitaylor/skills --skill stageshow",
    "data": "2026-10-31"
-  }
+  },
+  "prompt": "Instale a skill com `npx skills add benjitaylor/skills --skill stageshow` e use-a para criar um bento grid de 6 blocos apresentando meu produto [nome]: cada bloco com uma interface fake (UI estilizada, não print real) mostrando um recurso, com uma microanimação em loop. Exporte também uma imagem estática de cada bloco em alta resolução para usar em redes sociais."
  },
  {
   "id": "scrolltide-ai-skill",
@@ -780,7 +788,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
    "texto": "Nano Banana 3 + Claude is an insane upgrade for web design\n\ngoodbye figma. goodbye webflow.\n\nNano Banana 3 makes the visuals, Claude turns them into a live site\n\ni open sourced the skill that teaches Claude how ↓\n\nskill - https://t.co/GPkvjqATY0\n\nlibrary -",
    "data": "2026-12-09"
-  }
+  },
+  "prompt": "Fluxo imagem → site: gere (ou use a imagem que eu mandar) um mockup de seção hero de alto nível visual, e transforme em uma página real em HTML/CSS/JS fiel ao layout: mesma tipografia aproximada, espaçamentos, hierarquia e cores extraídas da imagem; elementos que eram imagem viram camadas separadas com animação de entrada no scroll e leve parallax. Responsivo e sem bibliotecas pesadas."
  },
  {
   "id": "repos-animacao-agentes",
@@ -799,7 +808,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2117585082869530624/qygcHEJr_normal.jpg",
    "texto": "GOATED open-source animation repos for AI agents:\n\n1. https://t.co/YYW6uI2ZQo\n2. https://t.co/kNONL3uBZV\n3. https://t.co/KNqaM70ifl\n4. https://t.co/xsYCfRCRTG\n5. https://t.co/NsDlUbNsex\n6. https://t.co/1WxxUzV1bw\n7. https://t.co/r4d5x6Wh93\n8. https://t.co/Qt60VIUBN1\n9.",
    "data": "2026-12-12"
-  }
+  },
+  "prompt": "Quero animar [descrição da peça]. Compare para esse caso as libs Remotion, Motion Canvas, Motion (framer), Anime.js, Manim e two.js: diga em uma linha para que cada uma é melhor, escolha a mais adequada justificando, instale-a no projeto e faça um primeiro exemplo funcional e comentado da animação."
  },
  {
   "id": "openmotion-skill",
@@ -818,7 +828,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2113224259958923265/d0BAC62p_normal.jpg",
    "texto": "Como eu sei que tem gente que não sabe direcionar bem sua IA pra criar vídeos assim, segue a skill 4free desse vídeo:\n\nhttps://t.co/icuBkeIfyW\n\nDropa o follow e me marca quando fizer o seu",
    "data": "2026-11-21"
-  }
+  },
+  "prompt": "Usando uma skill de vídeo motion (HTML + GSAP renderizado em vídeo), crie um vídeo vertical 1080x1920 de 15s para Reels apresentando [tema]: gancho em texto grande nos 2 primeiros segundos, 3 blocos de informação entrando com kinetic typography, ícones simples animados, barra de progresso no topo e CTA final 'segue pra mais'. Cortes rápidos, ease-out forte, legendas sempre legíveis."
  },
  {
   "id": "hyperframes-reverse",
@@ -837,7 +848,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2103962793485475840/yB2v8EZQ_normal.jpg",
    "texto": "Video editors are cooked. Claude Opus 5.5 just learned to steal any video you show it...\n\nhyperframes just dropped /reverse-any-video. plus 10,000+ music tracks, sfx, 75,000+ stock images and tts. free\n\nthis is the 3D + video skill stack i pair it with:\n\nVIDEO\n┣ hyperframes ·",
    "data": "2026-11-07"
-  }
+  },
+  "prompt": "Analise este vídeo de referência [link/arquivo] quadro a quadro e recrie-o com HyperFrames (HTML + GSAP): liste as cenas com tempo, tipografia, cores e tipo de transição de cada uma, depois reconstrua cena por cena trocando o conteúdo pelo da minha marca [nome], mantendo ritmo e curvas de easing. Renderize e compare lado a lado com o original."
  },
  {
   "id": "edit-kit-astra",
@@ -855,7 +867,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2061662353523892224/45Q0jKaP_normal.jpg",
    "texto": "this is f**cking insane\n\nthese edits pulled 752M views combined, with none below 24M all made with gpt 6.3 Astra \n\nhere's the prompt + skill you need to recreate them \nhttps://t.co/bblahj0TO6\n\nbookmark &amp; thank me later",
    "data": "2026-12-13"
-  }
+  },
+  "prompt": "Crie um edit vertical viral de 10–15s sobre [tema] em código: cortes sincronizados com batidas de música (marque os tempos num array), zoom punch-in a cada batida, texto grande em caixa alta piscando com a batida, flashes brancos de 2 quadros nas transições, leve shake de câmera e grão. Renderize em 1080x1920 30fps e me diga onde entram os efeitos sonoros (whoosh, impacto)."
  },
  {
   "id": "video-agencia-ffmpeg",
@@ -874,7 +887,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2065241054866010112/NpHV8Zhn_normal.jpg",
    "texto": "Esse vídeo parece de agência e dá pra fazer IGUAL com Claude + ffmpeg kkk\n\n&gt; Pede pro Claude recriar cada tela em HTML, não grava a tela\n&gt; Toda animação com ease-out e um item entrando de cada vez\n&gt; Renderiza cada cena em PNG com Playwright\n&gt; Moeda e cartão 3D você gera numa IA",
    "data": "2026-11-30"
-  }
+  },
+  "prompt": "Crie um vídeo com cara de agência do meu app: recrie cada tela em HTML (não grave a tela), anime tudo com ease-out e um item entrando de cada vez (atraso de 80–120ms), adicione zooms de câmera suaves entre as telas, capture os quadros com Playwright/puppeteer a 60fps e monte o vídeo final com ffmpeg (h264, 1080p), com trilha de fundo e fade no final. Me passe os comandos usados."
  },
  {
   "id": "after-effects-mcp",
@@ -893,7 +907,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2052881707418759169/wCrrfQza_normal.jpg",
    "texto": "Testei o GPT-Astra 6.3 com um MCP no After Effects...\n\nSimplesmente surreal o que ele consegue fazer do zero.\n\nEle é meio ruim ainda de timing de edição, mas simplesmente fez um trampo de umas 5 horas em 20 minutos.\n\nEsse é o futuro da edição e do Motion???",
    "data": "2026-12-12"
-  }
+  },
+  "prompt": "Com um MCP do After Effects conectado, monte uma composição 1920x1080 de 10s: título em kinetic typography (letras entrando com stagger e leve overshoot), formas geométricas na cor de acento entrando por máscara, fundo com gradiente sutil e transição de saída. Use keyframes com easy ease ajustado (influência ~70%), organize as camadas com nomes claros e me descreva o que criou em cada uma."
  },
  {
   "id": "tivollem-20-sites",
@@ -912,7 +927,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2073043539240366080/HbbDiYaU_normal.jpg",
    "texto": "20 sites de design que j'aurais vraiment voulu trouver plus tôt 😭\n\nTout ce qu'il faut pour que ton site ait l'air pro, et la plupart sont gratuits\n\nhttps://t.co/oiKky0KweK",
    "data": "2026-12-15"
-  }
+  },
+  "prompt": "Vou te passar uma lista de sites de recursos de design. Para meu projeto [tipo de site], escolha os 5 mais úteis, diga o que usar de cada um (fontes, paleta, ícones, mockups, inspiração) e aplique: monte um mini guia de estilo (fonte de título, fonte de texto, 5 cores com hex, estilo de ícone) e uma seção hero de exemplo seguindo esse guia."
  },
  {
   "id": "libs-componentes",
@@ -931,7 +947,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2127643491501273088/ZZOyKJcX_normal.jpg",
    "texto": "Fresh NEW component libraries. 🔥\n\nhttps://t.co/GHJOll4PxG\nhttps://t.co/5Q5clBpPL0\nhttps://t.co/1UKxbj5M5f\nhttps://t.co/PmzCMB7Aaq\nhttps://t.co/cs8Y7znCXs\nhttps://t.co/FkiHtO58fP\nhttps://t.co/Me6Rm8vhHt\nhttps://t.co/nZhZsrLrSG\nhttps://t.co/VBttPnKo0q",
    "data": "2026-12-15"
-  }
+  },
+  "prompt": "Para meu site em [stack], quero um componente de [ex.: cards animados / menu / hero com texto animado]. Pesquise nas libs React Bits, ReUI, Assistant UI, BeUI e transitions.dev qual tem a melhor versão, explique a escolha, instale/copie respeitando a licença e adapte às cores e fontes do meu projeto."
  },
  {
   "id": "recordmee",
@@ -951,7 +968,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2127643491501273088/ZZOyKJcX_normal.jpg",
    "texto": "UI/UX designers, thank me later.\n\nhttps://t.co/m00QV2FWhT — Design inspiration library packed with premium designs and prompts.\n\nhttps://t.co/Uv5w2f0kw3 — 3D website designs and scroll animation inspiration.\n\nhttps://t.co/H6UazriQxu — Exclusive enterprise skills. Invite-only",
    "data": "2026-12-15"
-  }
+  },
+  "prompt": "Crie uma seção de scroll 3D estilo site premiado: ao rolar, um objeto central (pode ser uma forma feita em CSS 3D ou Three.js simples) gira e se aproxima, enquanto 3 blocos de texto entram de lados alternados e saem ao passar. Use scroll-driven animations (animation-timeline: view()) com fallback em IntersectionObserver, seção 'pinada' por 300vh e performance a 60fps. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "lista-lucass0x",
@@ -969,7 +987,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2117233860064735232/_MUb1Vgu_normal.jpg",
    "texto": "¿Diseñas con IA? Esto es todo lo que necesitas\n\n1. https://t.co/RZyA3I6AU4: prompts premium para webs en 3D\n\n2. https://t.co/WV6UrtHap8: webs premiadas\n\n3. https://t.co/bnmyt3izNv: 300 skills, mejor que lovable\n\n4. https://t.co/wC4J2FTX8Y: galería genial para inspirarte en diseño",
    "data": "2026-12-12"
-  }
+  },
+  "prompt": "Quero desenhar meu site com IA usando referências. Monte um processo: (1) escolha 3 referências de sites premiados para [nicho] e diga o que copiar de cada (layout, tipografia, movimento); (2) proponha um par de fontes, paleta e estilo de logo; (3) escreva o prompt final completo, seção por seção, para gerar a página."
  },
  {
   "id": "viktor-7-sites",
@@ -988,7 +1007,8 @@
    "avatar": "https://pbs.twimg.com/profile_images/2124455194163605504/xkA0EBhD_normal.jpg",
    "texto": "I make websites that don't look like AI.\n\nthese 7 are my secret:\n\n1. https://t.co/kIbjPV7NDu\n2. https://t.co/STEiyiv7Kc\n3. https://t.co/ycAKIM9Bdf\n4. https://t.co/tYKXmuYpXQ\n5. https://t.co/gsoxPwionR\n6. https://t.co/YTelyluhyW\n7. https://t.co/XBo7Aql09f",
    "data": "2026-12-01"
-  }
+  },
+  "prompt": "Faça meu site não parecer feito por IA: evite gradientes roxos, cards iguais em grade e ícones genéricos. Use uma fonte de personalidade (Fontshare), layout assimétrico com tipografia grande, um elemento 3D ou interativo central, microinterações em 60fps (hover com transform, nunca top/left) e transições de página. Aplique isso na seção hero e na seção de serviços do meu site [descrição]."
  },
  {
   "id": "marco-ui-lista",
@@ -1007,6 +1027,7 @@
    "avatar": "https://pbs.twimg.com/profile_images/2083300050961092608/Qn_fvLPD_normal.jpg",
    "texto": "Si eres diseñador UI/UX, guárdate esto 👇\n\n1. https://t.co/lepGxRNBLl → más de 600 prompts de diseño y 200+ componentes con código completo para webs 3D y con scroll\n2. https://t.co/Mz9kwI9wDs → 117 shaders animados en 11 estilos\n3. https://t.co/FBJeMKdwcR → footers mejores\n4.",
    "data": "2026-11-30"
-  }
+  },
+  "prompt": "Crie uma seção de CTA final de alto impacto: fundo com shader WebGL de gradiente animado e granulado (fragment shader próprio, cores da marca), título grande em serifa, botão com hover que inverte cores e seta que desliza, e logo abaixo um rodapé tipográfico com o nome da marca gigante cortado na borda. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  }
 ]
