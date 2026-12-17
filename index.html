@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="demos.css">
 <link rel="stylesheet" href="demos2.css">
 <script src="demos2.js"></script>
+<script src="icones.js"></script>
 <style>
 :root{
   color-scheme:light;
@@ -110,6 +111,22 @@ h1 em,h2 em{color:var(--blue)}
 #edicao .nota{font:400 11px var(--font-ui);color:var(--muted)}
 #edicao .botoes{display:flex;justify-content:space-between;gap:10px}
 #edicao .copiar{padding:10px 14px}
+/* ícones */
+svg .az{stroke:var(--blue)}
+button.preview{border:0;border-bottom:var(--border);width:100%;cursor:pointer;font:inherit;padding:0}
+.ic-mini{display:grid;grid-template-columns:repeat(6,26px);gap:16px 22px;color:var(--ink)}
+.ic-mini svg{animation:icEntra 3s ease infinite}
+.ic-mini svg:nth-child(3n){animation-delay:.2s}.ic-mini svg:nth-child(3n+1){animation-delay:.4s}
+@keyframes icEntra{0%,70%,100%{transform:none}80%{transform:translateY(-4px)}}
+.icones-galeria{grid-column:1/-1}
+.ic-info{font:400 13px var(--font-ui);color:var(--muted);margin-bottom:20px}
+.ic-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));border-top:var(--border);border-left:var(--border)}
+.ic{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 8px 14px;background:var(--paper);color:var(--ink);border:0;border-right:var(--border);border-bottom:var(--border);border-radius:0;cursor:pointer;transition:background var(--ease),color var(--ease)}
+.ic span{font:400 11px var(--font-ui);color:var(--muted)}
+.ic svg{transition:transform var(--ease)}
+.ic:hover{background:var(--soft)}.ic:hover svg{transform:translateY(-3px)}
+.ic.ok{background:var(--blue);color:#050506}.ic.ok span{color:#050506}.ic.ok .az{stroke:#050506}
+@media (prefers-reduced-motion:reduce){.ic-mini svg{animation:none}}
 .vazio{font:400 14px var(--font-ui);color:var(--muted);padding:40px 0}
 
 /* rodapé */
@@ -192,7 +209,15 @@ footer a:hover{color:var(--blue)}
 </footer>
 
 <script>
-const CATS={todos:'todos',componentes:'componentes',efeitos:'efeitos',"repos-skills":'repos & skills',colecoes:'coleções'};
+const CATS={todos:'todos',componentes:'componentes',efeitos:'efeitos',"repos-skills":'repos & skills',colecoes:'coleções',icones:'ícones'};
+const svgIcone=(inner,px=24)=>`<svg viewBox="0 0 24 24" width="${px}" height="${px}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${inner}</svg>`;
+const svgCopia=inner=>svgIcone(inner).replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"').replace(/class="az"/g,'stroke="#648CFF"');
+function galeriaIcones(q){
+  const lista=(window.ICONES||[]).filter(([n])=>!q||n.includes(q));
+  return `<div class="icones-galeria">
+    <p class="ic-info">// ${lista.length} ícones desenhados à mão · grade 24px · traço 1.5 · clique para copiar o svg_</p>
+    <div class="ic-grade">${lista.map(([n,s],k)=>`<button class="ic" type="button" data-k="${(window.ICONES).findIndex(x=>x[0]===n)}" title="copiar ${esc(n)}">${svgIcone(s,28)}<span>${esc(n)}</span></button>`).join('')}</div></div>`;
+}
 let itens=[],cat='todos';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -254,13 +279,24 @@ addEventListener('resize',()=>document.querySelectorAll('.vivo').forEach(f=>f.st
 
 function chips(){
   $('#chips').innerHTML=Object.entries(CATS).map(([k,v])=>{
-    const n=k==='todos'?itens.length:itens.filter(i=>i.categoria===k).length;
+    const n=k==='todos'?itens.length:k==='icones'?(window.ICONES||[]).length:itens.filter(i=>i.categoria===k).length;
     return `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">[ ${v} ]<small>${n}</small></button>`}).join('');
 }
 function render(){
   const q=$('#busca').value.trim().toLowerCase();
+  if(cat==='icones'){$('#grade').innerHTML=galeriaIcones(q);return}
   const lista=itens.filter(i=>(cat==='todos'||i.categoria===cat)&&(!q||(i.titulo+' '+i.tags.join(' ')).toLowerCase().includes(q)));
-  $('#grade').innerHTML=lista.length?lista.map((i,n)=>{
+  const ic=window.ICONES||[];
+  const cardIcones=(cat==='todos'&&(!q||'ícones icones icons svg'.includes(q)))?`<article class="card">
+      <div class="janela"><span class="bolas">●○○</span><span class="url">alexandria/ícones</span><span>↗</span></div>
+      <button class="preview ir-icones" type="button" aria-label="ver ícones"><div class="demo"><div class="ic-mini">${ic.slice(0,12).map(([,s])=>svgIcone(s,26)).join('')}</div></div></button>
+      <div class="corpo">
+        <span class="rotulo"><b>✦</b> / ícones</span>
+        <h3>Pacote de ícones Alexandria (${ic.length})</h3>
+        <div class="tags"><span>svg</span><span>24px</span><span>arquivos</span><span>interface</span><span>motion</span></div>
+        <div class="acoes"><button class="copiar ir-icones" type="button">[ ver ícones ] →</button></div>
+      </div></article>`:'';
+  $('#grade').innerHTML=cardIcones+(lista.length?lista.map((i,n)=>{
     const link=i.fonte&&i.fonte.startsWith('http')?i.fonte:null;
     const dom=link?dominio(link):'x.com';
     return `<article class="card">
@@ -278,17 +314,28 @@ function render(){
           ${/status\/\d+/.test(i.tweet)?`<button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>`:''}
           <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>
         </div>
-      </div></article>`}).join(''):'<p class="vazio">// nada encontrado_</p>';
+      </div></article>`}).join(''):(cardIcones?'':'<p class="vazio">// nada encontrado_</p>'));
   document.querySelectorAll('[data-vivo]').forEach(b=>obs.observe(b));
   document.querySelectorAll('video.clipe').forEach(v=>obsVideo.observe(v));
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;chips();render()});
 $('#busca').addEventListener('input',render);
 
+// ícones: card único leva para a aba; na aba, clique copia o svg
+$('#grade').addEventListener('click',async e=>{
+  if(e.target.closest('.ir-icones')){cat='icones';chips();render();$('.ferramentas').scrollIntoView({behavior:'smooth'});return}
+  const b=e.target.closest('.ic');if(!b)return;
+  const svg=svgCopia(window.ICONES[+b.dataset.k][1]);
+  try{await navigator.clipboard.writeText(svg)}
+  catch{const t=document.createElement('textarea');t.value=svg;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  const s=b.querySelector('span'),n=s.textContent;s.textContent='copiado ✓';b.classList.add('ok');
+  setTimeout(()=>{s.textContent=n;b.classList.remove('ok')},1200);
+});
+
 // vídeo original: player oficial de embed do X, sem baixar nem hospedar o vídeo
 const modal=$('#modal'),player=$('#player');
 $('#grade').addEventListener('click',e=>{
-  const b=e.target.closest('.ver-video');if(!b)return;
+  const b=e.target.closest('.ver-video');if(!b||!b.dataset.tweet)return;
   const id=(b.dataset.tweet.match(/status\/(\d+)/)||[])[1];if(!id)return;
   const tema=raiz.classList.contains('escuro')?'dark':'light';
   player.src=`https://platform.twitter.com/embed/Tweet.html?id=${id}&theme=${tema}&dnt=true&lang=pt`;
