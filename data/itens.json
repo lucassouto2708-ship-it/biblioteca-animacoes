@@ -1,5 +1,24 @@
 [
  {
+  "id": "x-2075640600951468078",
+  "titulo": "criança feia pa krl",
+  "categoria": "efeitos",
+  "tags": [
+   "criança 3d"
+  ],
+  "fonte": null,
+  "tweet": "https://x.com/roger_ffc/status/2075640600951468078",
+  "prompt_pendente": true,
+  "post": {
+   "nome": "roger",
+   "usuario": "roger_ffc",
+   "avatar": "https://pbs.twimg.com/profile_images/1826055315030224896/tjxF0SzA_normal.jpg",
+   "texto": "fui na festa junina da minha sobrinha e caraca as crianças Estão mt feias . Aquelas feias que dá vontade de beliscar. Deus é mais parem d fazer filho",
+   "data": "2026-07-10"
+  },
+  "fixado": true
+ },
+ {
   "id": "x-2127864911992885458",
   "titulo": "Vídeo de motion feito com Claude",
   "categoria": "repos-skills",
@@ -33,6 +52,20 @@
   "fonte": "https://github.com/Tejashmakwana/motionmaxxing",
   "tweet": "https://github.com/Tejashmakwana/motionmaxxing",
   "demo": "kinetic"
+ },
+ {
+  "id": "rodape-tipografico",
+  "titulo": "Rodapé tipográfico com marca gigante (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "rodapé",
+   "tipografia",
+   "recriação"
+  ],
+  "fonte": "https://footer.design",
+  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
+  "demo": "rodapeT",
+  "prompt": "Crie um rodapé escuro de tela cheia: no topo uma linha fina com copyright à esquerda e '[ voltar ao topo ] ↑' à direita; embaixo o nome da marca enorme (serifa, ~22vw, encostando na borda inferior e cortado), com a última letra/ponto em itálico na cor de acento. Quando o rodapé entra na tela (IntersectionObserver), cada letra sobe de baixo com atraso de 60ms entre elas. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "sh-gradiente",
@@ -125,20 +158,6 @@
   "prompt": "Crie um efeito de vidro canelado: 18 faixas verticais refratam (deslocam o UV horizontalmente conforme a posição dentro da faixa) duas manchas de luz que flutuam atrás; cada faixa tem sombreado cilíndrico e um brilho fino na borda. Use WebGL puro (um triângulo cobrindo a tela e um fragment shader), canvas de tela cheia que se ajusta ao tamanho e ao devicePixelRatio (máx. 1.5), cores tinta #050506, papel #fff e acento #648CFF em constantes, pausar quando prefers-reduced-motion. Arquivo único comentado em português."
  },
  {
-  "id": "rodape-tipografico",
-  "titulo": "Rodapé tipográfico com marca gigante (versão nossa)",
-  "categoria": "componentes",
-  "tags": [
-   "rodapé",
-   "tipografia",
-   "recriação"
-  ],
-  "fonte": "https://footer.design",
-  "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
-  "demo": "rodapeT",
-  "prompt": "Crie um rodapé escuro de tela cheia: no topo uma linha fina com copyright à esquerda e '[ voltar ao topo ] ↑' à direita; embaixo o nome da marca enorme (serifa, ~22vw, encostando na borda inferior e cortado), com a última letra/ponto em itálico na cor de acento. Quando o rodapé entra na tela (IntersectionObserver), cada letra sobe de baixo com atraso de 60ms entre elas. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
- },
- {
   "id": "rodape-grade",
   "titulo": "Rodapé em grade com links e faixa rolando (versão nossa)",
   "categoria": "componentes",
@@ -152,24 +171,6 @@
   "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
   "demo": "rodapeG",
   "prompt": "Crie um rodapé em grade de 3 colunas separadas por linhas finas: a primeira com uma chamada grande ('Bora fazer o seu site?', palavra-chave em itálico na cor de acento) e botão '[ fale comigo ] →'; as outras com títulos '// páginas' e '// redes' e listas de links. No hover, o link ganha sublinhado que cresce da esquerda (background-size) e fica na cor de acento. Embaixo, faixa com frases separadas por ✦ rolando em loop infinito. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
- },
- {
-  "id": "x-2075640600951468078",
-  "titulo": "criança feia pa krl",
-  "categoria": "efeitos",
-  "tags": [
-   "criança 3d"
-  ],
-  "fonte": null,
-  "tweet": "https://x.com/roger_ffc/status/2075640600951468078",
-  "prompt_pendente": true,
-  "post": {
-   "nome": "roger",
-   "usuario": "roger_ffc",
-   "avatar": "https://pbs.twimg.com/profile_images/1826055315030224896/tjxF0SzA_normal.jpg",
-   "texto": "fui na festa junina da minha sobrinha e caraca as crianças Estão mt feias . Aquelas feias que dá vontade de beliscar. Deus é mais parem d fazer filho",
-   "data": "2026-07-10"
-  }
  },
  {
   "id": "scrolltide-components",
