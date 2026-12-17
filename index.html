@@ -182,6 +182,7 @@ const DEMOS={
   timeline:()=>`<div class="timeline"><div class="tc">00:00:12:08</div><div class="cabeca"></div><div class="faixa-v"><b style="flex:3"></b><b class="az" style="flex:2"></b><b style="flex:4"></b><b class="az" style="flex:1"></b></div><div class="faixa-v audio"><b style="flex:5"></b><b style="flex:5"></b></div></div>`
 };
 function previa(i,link){
+  if(i.previa) return `<div class="demo" data-vivo="${esc(i.previa)}"><span class="carregando">carregando prévia_</span></div>`;
   if(i.video) return `<video class="clipe" src="${esc(i.video)}" muted loop playsinline preload="none"></video>`;
   if(i.demo&&DEMOS[i.demo]) return `<div class="demo">${DEMOS[i.demo]()}</div>`;
   if(link&&!SEM_IFRAME.test(link)) return `<div class="demo" data-vivo="${esc(link)}"><span class="carregando">carregando prévia_</span></div>`;

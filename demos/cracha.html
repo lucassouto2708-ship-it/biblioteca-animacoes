@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero com crachá 3D · Alexandria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050506;--paper:#fff;--blue:#648CFF;--muted:#A0A0A8;--line:#26262B}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:Inter,sans-serif;overflow:hidden}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
+
+/* grade fina de fundo */
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5}
+
+.topo{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:28px 40px;font:400 14px "JetBrains Mono",monospace;z-index:5}
+.topo b{font-weight:600}.topo b span{color:var(--blue)}
+.topo .menu{border:1.5px solid var(--blue);color:var(--blue);padding:6px 14px}
+
+.selo{position:absolute;left:40px;top:42%;display:flex;gap:12px;align-items:center;font:400 11px/1.5 "JetBrains Mono",monospace;color:var(--muted);text-transform:uppercase;z-index:3}
+.selo i{width:30px;height:30px;background:var(--blue);display:grid;place-items:center;color:var(--ink);font-style:normal}
+
+.bio{position:absolute;right:40px;top:44%;max-width:270px;text-align:right;font-size:15px;line-height:1.5;color:#d8d8de;z-index:3}
+.bio em{color:var(--blue);font-style:normal}
+
+/* nome gigante */
+.nome{position:absolute;left:0;right:0;bottom:-0.12em;display:flex;justify-content:center;gap:.18em;font:400 clamp(90px,17vw,300px)/1 Fraunces,serif;font-variation-settings:"SOFT" 50;letter-spacing:-.045em;z-index:1;white-space:nowrap}
+.nome em{color:var(--blue)}
+
+/* crachá pendurado */
+.palco{position:absolute;left:50%;top:0;width:0;height:100%;perspective:1100px;z-index:4}
+.pendulo{position:absolute;left:0;top:-10px;transform-origin:0 0;will-change:transform}
+.cordao{position:absolute;left:-9px;top:0;width:18px;height:var(--cordao,36vh);background:repeating-linear-gradient(90deg,var(--blue) 0 3px,#4a6ee0 3px 6px)}
+.cordao::after{content:"> lucas_souto.sites  ✦  > lucas_souto.sites  ✦";position:absolute;left:50%;top:20px;transform:translateX(-50%) rotate(90deg);transform-origin:center;white-space:nowrap;font:600 8px "JetBrains Mono",monospace;color:var(--ink);letter-spacing:.1em;width:0}
+.presilha{position:absolute;left:-16px;top:var(--cordao,36vh);width:32px;height:22px;border:3px solid #c9c9cf;border-top:0}
+.cartao{position:absolute;left:-120px;top:calc(var(--cordao,36vh) + 18px);width:240px;height:340px;transform-style:preserve-3d;cursor:grab}
+.cartao:active{cursor:grabbing}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1.5px solid #ffffff55;background:linear-gradient(160deg,#ffffff26,#ffffff08 45%,#648cff22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:18px;display:flex;flex-direction:column;font-family:"JetBrains Mono",monospace;overflow:hidden}
+.face::before{content:"";position:absolute;top:12px;left:50%;width:46px;height:8px;transform:translateX(-50%);border:1.5px solid #ffffff66;background:var(--ink)}
+.face .brilho{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(var(--luz,0%));pointer-events:none}
+.face .cab{margin-top:22px;font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.face .foto{margin:14px 0;flex:1;border:1.5px solid #ffffff44;display:grid;place-items:center;background:repeating-linear-gradient(0deg,#ffffff0a 0 2px,transparent 2px 6px)}
+.face .foto span{font:400 italic 96px/1 Fraunces,serif;color:var(--blue)}
+.face .quem{font:400 22px/1.1 Fraunces,serif;color:#fff}
+.face .papel{font-size:10px;color:var(--muted);margin-top:6px}
+.face .cod{margin-top:12px;display:flex;gap:2px;height:22px}
+.face .cod b{background:#ffffffcc}
+.verso{transform:rotateY(180deg);justify-content:center;align-items:center;text-align:center;gap:10px}
+.verso b{font:600 16px "JetBrains Mono",monospace}.verso b span{color:var(--blue)}
+.verso small{font-size:10px;color:var(--muted)}
+
+.dica{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:400 11px "JetBrains Mono",monospace;color:var(--muted);z-index:5}
+
+@media (max-width:700px){.selo,.bio{display:none}.topo{padding:18px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="topo"><b>&gt; lucas_souto<span>.sites</span></b><span class="menu">[ menu ]</span></div>
+  <div class="selo"><i>✦</i><span>design de sites · motion<br>disponível p/ projetos</span></div>
+  <p class="bio">Designer e dev. Faço marcas parecerem que <em>alguém se importou</em>, do primeiro frame ao último pixel.</p>
+  <h1 class="nome"><span>LUCAS</span><em>SOUTO</em></h1>
+
+  <div class="palco">
+    <div class="pendulo" id="pendulo">
+      <div class="cordao"></div>
+      <div class="presilha"></div>
+      <div class="cartao" id="cartao">
+        <div class="face">
+          <div class="brilho"></div>
+          <div class="cab"><span>passe · 2026</span><span>Nº 027</span></div>
+          <div class="foto"><span>L</span></div>
+          <div class="quem">Lucas Souto</div>
+          <div class="papel">// web design & desenvolvimento</div>
+          <div class="cod" id="cod"></div>
+        </div>
+        <div class="face verso">
+          <div class="brilho"></div>
+          <b>&gt; lucas_souto<span>.sites</span></b>
+          <small>feito à mão, pixel por pixel_</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="dica">arraste o crachá ↔</span>
+</section>
+<script>
+// código de barras
+document.getElementById('cod').innerHTML=Array.from({length:34},(_,k)=>`<b style="flex:${1+((k*7)%3)}"></b>`).join('');
+
+// física simples: pêndulo (balanço) + giro do cartão no próprio eixo
+const pend=document.getElementById('pendulo'),cart=document.getElementById('cartao'),raiz=document.documentElement;
+let ang=.35,vAng=0,giro=0,vGiro=2.2,arrastando=false,ultX=0,mx=0,my=0;
+const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+addEventListener('pointermove',e=>{
+  mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+  if(arrastando){const dx=e.clientX-ultX;ultX=e.clientX;vAng+=dx*.0009;vGiro+=dx*.5}
+});
+cart.addEventListener('pointerdown',e=>{arrastando=true;ultX=e.clientX;cart.setPointerCapture(e.pointerId)});
+addEventListener('pointerup',()=>arrastando=false);
+
+function quadro(){
+  if(!calma){
+    vAng+=-ang*.012 + mx*.0015;   // volta para o centro e segue o mouse de leve
+    vAng*=.985; ang+=vAng;
+    vGiro+=(-(giro%360>180?giro%360-360:giro%360))*.002; // tende a mostrar a frente
+    vGiro*=.97; giro+=vGiro;
+  }
+  pend.style.transform=`rotate(${ang*-12}deg)`;
+  cart.style.transform=`rotateY(${giro + mx*20}deg) rotateX(${my*-14}deg)`;
+  cart.style.setProperty('--luz',`${((giro%360)/360)*120-60}%`);
+  requestAnimationFrame(quadro);
+}
+quadro();
+</script>
+</body>
+</html>

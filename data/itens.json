@@ -13,6 +13,20 @@
   "video": "https://video.twimg.com/amplify_video/2133362180162781184/vid/avc1/576x360/ed5MCalPIXRD896m.mp4"
  },
  {
+  "id": "demo-cracha",
+  "titulo": "Hero com crachá 3D pendurado (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "3d",
+   "hero",
+   "drag",
+   "recriação"
+  ],
+  "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/cracha.html",
+  "previa": "demos/cracha.html",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335"
+ },
+ {
   "id": "demo-pastas",
   "titulo": "Pastas glass que abrem no hover",
   "categoria": "componentes",
