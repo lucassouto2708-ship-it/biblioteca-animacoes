@@ -131,9 +131,11 @@
 .logos div{display:flex;gap:34px;width:max-content;animation:rolar 14s linear infinite;font:600 18px var(--font-ui);color:var(--muted)}
 .logos b:nth-child(4n){color:var(--blue)}
 /* seta rabiscada */
-.rabisco path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:rabisco 3s ease infinite}
+.rabisco path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rabisco 3s ease infinite}
+.rabisco .ponta{animation-name:ponta}
 .rabisco text{font:400 italic 22px var(--font-display);fill:var(--ink)}
-@keyframes rabisco{0%{stroke-dashoffset:300}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-300}}
+@keyframes rabisco{0%{stroke-dashoffset:1}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes ponta{0%,38%{stroke-dashoffset:1}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 /* barra de progresso com brilho */
 .prog{width:220px}
 .prog .tr{height:14px;border:1.5px solid var(--ink);position:relative;overflow:hidden}
@@ -143,7 +145,7 @@
 @keyframes prog{0%{transform:scaleX(0)}70%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 @keyframes luzP{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 /* título em pixels */
-.pix{display:grid;grid-template-columns:repeat(16,9px);gap:2px}
+.pix{display:grid;grid-template-columns:repeat(21,9px);gap:2px}
 .pix i{height:9px;background:var(--ink);opacity:0;animation:pix 4s steps(1) infinite}
 .pix i.az{background:var(--blue)}
 @keyframes pix{0%{opacity:0}30%,80%{opacity:1}90%,100%{opacity:0}}
