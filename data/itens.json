@@ -78,6 +78,156 @@
   "demo": "tiles"
  },
  {
+  "id": "cult-ilha",
+  "titulo": "Ilha dinâmica que expande (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "pill",
+   "morph",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/dynamic-island",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "ilha"
+ },
+ {
+  "id": "cult-abas",
+  "titulo": "Abas com indicador deslizante (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "tabs",
+   "navegação",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/direction-aware-tabs",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "abas"
+ },
+ {
+  "id": "cult-feixe",
+  "titulo": "Botão com feixe de luz na borda (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "botão",
+   "borda",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/border-beam-button",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "feixe"
+ },
+ {
+  "id": "cult-terminal",
+  "titulo": "Terminal digitando comandos (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "texto",
+   "terminal",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/terminal-animation",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "terminal"
+ },
+ {
+  "id": "cult-numero",
+  "titulo": "Número rolando (contador) (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "número",
+   "texto",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/rolling-number",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "numero"
+ },
+ {
+  "id": "cult-dock",
+  "titulo": "Dock com efeito lupa (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "hover",
+   "navegação",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/dock",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "dock"
+ },
+ {
+  "id": "st-toasts",
+  "titulo": "Pilha de notificações (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "recriação",
+   "scrolltide"
+  ],
+  "fonte": "https://scrolltide.co/components",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "demo": "toasts"
+ },
+ {
+  "id": "st-carteira",
+  "titulo": "Carteira de passes que abre no hover (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "recriação",
+   "scrolltide"
+  ],
+  "fonte": "https://scrolltide.co/components",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "demo": "carteira"
+ },
+ {
+  "id": "st-flap",
+  "titulo": "Letreiro split-flap de estação (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "recriação",
+   "scrolltide"
+  ],
+  "fonte": "https://scrolltide.co/components",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "demo": "flap"
+ },
+ {
+  "id": "st-holo",
+  "titulo": "Carta holográfica inclinando (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "recriação",
+   "scrolltide"
+  ],
+  "fonte": "https://scrolltide.co/components",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "demo": "holo"
+ },
+ {
+  "id": "st-persiana",
+  "titulo": "Switch de modo foco com persiana (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "recriação",
+   "scrolltide"
+  ],
+  "fonte": "https://scrolltide.co/components",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "demo": "persiana"
+ },
+ {
+  "id": "st-parede",
+  "titulo": "Parede inclinada de colunas rolando (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "recriação",
+   "scrolltide"
+  ],
+  "fonte": "https://scrolltide.co/components",
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "demo": "parede"
+ },
+ {
   "id": "ivan-transition",
   "titulo": "Transição do Ivan Boroja",
   "categoria": "componentes",

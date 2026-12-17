@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demos.css">
+<link rel="stylesheet" href="demos2.css">
+<script src="demos2.js"></script>
 <style>
 :root{
   color-scheme:light;
@@ -179,6 +181,7 @@ const DEMOS={
   kinetic:()=>`<div class="kinetic"><span>lança</span><span>o</span><span>filme</span></div>`,
   bento:()=>`<div class="bento">${rep(5,'<i></i>')}</div>`,
   formas:()=>`<div class="formas">${rep(4,'<i></i>')}</div>`,
+  ...(window.DEMOS_EXTRA||{}),
   timeline:()=>`<div class="timeline"><div class="tc">00:00:12:08</div><div class="cabeca"></div><div class="faixa-v"><b style="flex:3"></b><b class="az" style="flex:2"></b><b style="flex:4"></b><b class="az" style="flex:1"></b></div><div class="faixa-v audio"><b style="flex:5"></b><b style="flex:5"></b></div></div>`
 };
 function previa(i,link){
@@ -226,8 +229,8 @@ function render(){
         ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
         <div class="acoes">
           ${link?`<a class="prim" href="${esc(link)}" target="_blank" rel="noopener">&gt; abrir fonte ↗</a>`:''}
-          <button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>
-          <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ver post ↗</a>
+          ${/status\/\d+/.test(i.tweet)?`<button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>`:''}
+          <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>
         </div>
       </div></article>`}).join(''):'<p class="vazio">// nada encontrado_</p>';
   document.querySelectorAll('[data-vivo]').forEach(b=>obs.observe(b));
