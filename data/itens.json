@@ -1,0 +1,26 @@
+[
+  {"id":"scrolltide-components","titulo":"Scrolltide – componentes (pastas glass)","categoria":"componentes","tags":["hover","glass","cards"],"fonte":"https://scrolltide.co/components","tweet":"https://x.com/amananimates/status/2133362264380170335"},
+  {"id":"ivan-transition","titulo":"Transição do Ivan Boroja","categoria":"componentes","tags":["transição"],"fonte":null,"tweet":"https://x.com/ivanboroja/status/2132486781241282925"},
+  {"id":"cutout-ui","titulo":"Cutout – 12 web components estilo menus do Persona 5","categoria":"componentes","tags":["menu","open-source"],"fonte":"https://cutout-ui.vercel.app","tweet":"https://x.com/crtvTeknologist/status/2131889164475867177"},
+  {"id":"microinteracoes-guanmo","titulo":"Coleção de microinterações de UI (ed. 4)","categoria":"componentes","tags":["microinteração","física"],"fonte":null,"tweet":"https://x.com/guanmo_ai/status/2124714808779972850"},
+
+  {"id":"ditther","titulo":"Ditther 3D ASCII","categoria":"efeitos","tags":["ascii","3d","loop"],"fonte":"https://ditther.com","tweet":"https://x.com/blurrhaus/status/2133114188453290481"},
+
+  {"id":"cinetic","titulo":"Cinetic v3 – filmes de lançamento em código","categoria":"repos-skills","tags":["motion","vídeo","claude-code"],"fonte":"https://github.com/Leonxlnx/cinetic","tweet":"https://x.com/LexnLin/status/2133244779928703325"},
+  {"id":"stageshow","titulo":"Stageshow – skill de UI fake, animações e bento grids","categoria":"repos-skills","tags":["skill","bento"],"fonte":"npx skills add benjitaylor/skills --skill stageshow","tweet":"https://x.com/benjitaylor/status/2116593247854453244"},
+  {"id":"scrolltide-ai-skill","titulo":"Skill do Scrolltide (Nano Banana + Claude → site)","categoria":"repos-skills","tags":["skill","web design"],"fonte":"https://scrolltide.co","tweet":"https://x.com/amananimates/status/2130557239794794876"},
+  {"id":"repos-animacao-agentes","titulo":"Repos open-source de animação p/ agentes (Remotion, Motion Canvas, Motion, Anime.js, Manim, two.js…)","categoria":"repos-skills","tags":["lista","open-source"],"fonte":null,"tweet":"https://x.com/Hartdrawss/status/2131758675211468849"},
+  {"id":"openmotion-skill","titulo":"Skill grátis de vídeo motion (Gabriel Zim)","categoria":"repos-skills","tags":["skill","vídeo"],"fonte":"https://gabrielzim.com.br","tweet":"https://x.com/ogabezim/status/2124244025255297310"},
+  {"id":"hyperframes-reverse","titulo":"Hyperframes /reverse-any-video","categoria":"repos-skills","tags":["vídeo","skill"],"fonte":null,"tweet":"https://x.com/Y0urDumble/status/2119023461267833047"},
+  {"id":"edit-kit-astra","titulo":"Kit de edits virais (skill + projeto 3D + SFX)","categoria":"repos-skills","tags":["vídeo","edit"],"fonte":"https://sauce.maubaron.com/r/edits","tweet":"https://x.com/0xtobiet_/status/2131987934261723388"},
+  {"id":"video-agencia-ffmpeg","titulo":"Vídeo de agência com Claude + ffmpeg (passo a passo)","categoria":"repos-skills","tags":["vídeo","tutorial"],"fonte":null,"tweet":"https://x.com/magdiel_rb/status/2127483539469848856"},
+  {"id":"tutorial-editar-video-claude","titulo":"Tutorial: editar vídeo com o Claude","categoria":"repos-skills","tags":["vídeo","tutorial"],"fonte":null,"tweet":"https://x.com/Matheusgobbi/status/2120299371984048471"},
+  {"id":"after-effects-mcp","titulo":"MCP no After Effects","categoria":"repos-skills","tags":["after effects","mcp"],"fonte":null,"tweet":"https://x.com/krauio/status/2131819566443425887"},
+
+  {"id":"tivollem-20-sites","titulo":"20 sites de design (Tiv)","categoria":"colecoes","tags":["lista","grátis"],"fonte":"https://tivollem.com/res/d3qjc8d","tweet":"https://x.com/tivollem/status/2132928685867237489"},
+  {"id":"libs-componentes","titulo":"Libs de componentes: awesmos, orbui, transitions.dev, unstill, reui, assistant-ui, uiarc, beui, reactbits","categoria":"colecoes","tags":["lista","componentes"],"fonte":"https://reactbits.dev","tweet":"https://x.com/Ethanm876/status/2132752793404682523"},
+  {"id":"recordmee","titulo":"Recordmee (inspiração + 3D/scroll) e Lounchpad skills","categoria":"colecoes","tags":["inspiração","3d","scroll"],"fonte":"https://recordmee.com","tweet":"https://x.com/Ethanm876/status/2132922112998515055"},
+  {"id":"lista-lucass0x","titulo":"Design com IA: recordmee, lounchpad, recent.design, fontinlogo","categoria":"colecoes","tags":["lista"],"fonte":"https://recent.design","tweet":"https://x.com/lucass0x/status/2131897682016784785"},
+  {"id":"viktor-7-sites","titulo":"Sites que não parecem IA: motionsites, 60fps.design, retouche, curated, fontshare, spline","categoria":"colecoes","tags":["lista","motion"],"fonte":"https://60fps.design","tweet":"https://x.com/viktoroddy/status/2127568531659330044"},
+  {"id":"marco-ui-lista","titulo":"Scrolltide, scrollshaders (117 shaders), footer.design, cta.gallery, refero styles","categoria":"colecoes","tags":["lista","shaders"],"fonte":"https://scrollshaders.com","tweet":"https://x.com/maarcoofdezz/status/2127356599379325199"}
+]
