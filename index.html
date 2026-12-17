@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demos.css?v=202612171530">
-<link rel="stylesheet" href="demos2.css?v=202612171530">
-<script src="demos2.js?v=202612171530"></script>
-<script src="icones.js?v=202612171530"></script>
-<script src="marcas.js?v=202612171530"></script>
+<link rel="stylesheet" href="demos.css?v=202612171600">
+<link rel="stylesheet" href="demos2.css?v=202612171600">
+<script src="demos2.js?v=202612171600"></script>
+<script src="icones.js?v=202612171600"></script>
+<script src="marcas.js?v=202612171600"></script>
 <style>
 :root{
   color-scheme:light;
@@ -85,6 +85,7 @@ h1 em,h2 em{color:var(--blue)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font:400 11px var(--font-ui);border:1px solid var(--line);padding:3px 8px;color:var(--muted)}
 .tags span.pendente{border:1px dashed var(--blue);color:var(--blue)}
+.personal{width:100%;font:400 12px var(--font-ui);border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 10px;outline:0}.personal:focus{border-color:var(--blue)}
 .cmd{font:400 12px var(--font-ui);background:var(--soft);padding:8px 10px;word-break:break-all;color:var(--muted)}
 .acoes{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:6px;font:400 13px var(--font-ui)}
 .acoes a{text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:2px;transition:color var(--ease),border-color var(--ease)}
@@ -291,7 +292,7 @@ function tweetHtml(p){
 function previa(i,link){
   if(i.previa) return `<div class="demo" data-vivo="${esc(i.previa)}"><span class="carregando">carregando prévia_</span></div>`;
   if(i.video) return `<video class="clipe" src="${esc(i.video)}" muted loop playsinline preload="none"></video>`;
-  if(i.demo&&DEMOS[i.demo]) return `<div class="demo">${DEMOS[i.demo]()}</div>`;
+  if(i.demo&&DEMOS[i.demo]) return `<div class="demo" data-demo="${esc(i.demo)}">${DEMOS[i.demo](localStorage['txt-'+i.demo])}</div>`;
   if(link&&!SEM_IFRAME.test(link)) return `<div class="demo" data-vivo="${esc(link)}"><span class="carregando">carregando prévia_</span></div>`;
   if(i.post&&i.post.texto) return tweetHtml(i.post);
   return `<span class="ini">${esc(i.titulo[0])}</span>`;
@@ -346,6 +347,7 @@ function render(){
         <h3>${esc(i.titulo)}</h3>
         <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}${i.prompt_pendente?'<span class="pendente">prompt pendente_</span>':''}</div>
         ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
+        ${i.demo==='logos'?`<input class="personal" data-demo="logos" value="${esc(localStorage['txt-logos']||'acme, nóvo, kilo, orbe, pulso, vela, trama, grão')}" aria-label="palavras da faixa, separadas por vírgula" title="escreva as palavras separadas por vírgula">`:''}
         <div class="acoes">
           ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
           ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
@@ -471,6 +473,11 @@ $('#faixa').innerHTML=frase+frase+frase+frase;
 
 fetch('data/itens.json').then(r=>r.json()).then(d=>{itens=d;chips();render()})
   .catch(()=>$('#grade').innerHTML='<p class="vazio">// não consegui carregar a lista_</p>');
+// faixa de logos: edita ao vivo e guarda no navegador
+document.addEventListener('input',e=>{const c=e.target.closest('.personal');if(!c)return;
+  localStorage['txt-'+c.dataset.demo]=c.value;
+  document.querySelectorAll(`.demo[data-demo="${c.dataset.demo}"]`).forEach(d=>d.innerHTML=DEMOS[c.dataset.demo](c.value))});
+document.addEventListener('click',e=>{if(e.target.closest('.personal'))e.stopPropagation()},true);
 </script>
 </body>
 </html>
