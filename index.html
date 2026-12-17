@@ -349,6 +349,7 @@ function render(){
         <div class="acoes">
           ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
           ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
+          ${i.nossa_demo?`<a href="${esc(i.nossa_demo)}" target="_blank" rel="noopener">&gt; nossa demo ↗</a>`:''}
           ${ADMIN?`<button class="ver-video editar" type="button" data-id="${esc(i.id)}">[ editar ]</button>`:''}
           ${/status\/\d+/.test(i.tweet)?`<button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>`:''}
           <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>demo · lucas_souto.sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400,50;9..144,800,50&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Demos próprias da Alexandria — uma por ?d= */
+:root{--fundo:#050506;--texto:#fff;--acento:#648CFF;--linha:#26262B;--suave:#A0A0A8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;overflow:hidden}
+.cena{display:none;width:100%;height:100%;position:relative}
+.cena.on{display:grid;place-items:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.tag{position:fixed;left:16px;bottom:14px;font:12px 'JetBrains Mono',monospace;color:var(--suave);z-index:9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- 1. pastas de vidro ---------- */
+#pastas{background:radial-gradient(circle at var(--mx,50%) var(--my,40%),#1b2540 0,var(--fundo) 55%)}
+.grade-p{display:flex;gap:6vw}
+.pasta{width:clamp(120px,22vw,220px);aspect-ratio:1.25;position:relative;perspective:700px;cursor:pointer}
+.pasta .tras{position:absolute;inset:0;background:rgba(100,140,255,.18);border:1px solid rgba(255,255,255,.18)}
+.pasta .tras::before{content:"";position:absolute;left:0;top:-14%;width:42%;height:15%;background:inherit;border:inherit;border-bottom:0}
+.pasta .folha{position:absolute;left:10%;right:10%;top:8%;height:80%;background:#fff;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.pasta .folha:nth-child(2){background:#dfe6ff}.pasta .folha:nth-child(3){background:var(--acento)}
+.pasta .frente{position:absolute;inset:18% 0 0;background:rgba(22,30,54,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);transform-origin:bottom;transition:transform .5s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:flex-end;padding:10px;font:12px 'JetBrains Mono',monospace}
+.pasta:hover .frente{transform:rotateX(-32deg)}
+.pasta:hover .folha:nth-child(2){transform:translateY(-34%) rotate(-8deg)}
+.pasta:hover .folha:nth-child(3){transform:translateY(-44%);transition-delay:.05s}
+.pasta:hover .folha:nth-child(4){transform:translateY(-34%) rotate(8deg);transition-delay:.1s}
+
+/* ---------- 2. transição de card (FLIP) ---------- */
+#transicao{background:#fff;color:#050506}
+.lista{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:16px}
+.item{border:1.5px solid #050506;background:#fff;cursor:pointer;transition:opacity .3s,transform .3s}
+.item .img{aspect-ratio:1;background:var(--c)}
+.item p{font:13px 'JetBrains Mono',monospace;padding:8px}
+.lista.saindo .item:not(.ativo){opacity:0;transform:translateY(30px)}
+.detalhe{position:fixed;inset:0;background:#fff;display:none;grid-template-columns:1fr 1fr;z-index:5}
+.detalhe .img{background:var(--c)}
+.detalhe div:last-child{padding:6vw;display:flex;flex-direction:column;gap:16px;justify-content:center;opacity:0;transition:opacity .4s .3s}
+.detalhe.on div:last-child{opacity:1}
+.detalhe h2{font:400 clamp(32px,5vw,64px) Fraunces,serif}
+.detalhe button{align-self:flex-start;font:13px 'JetBrains Mono',monospace;background:#050506;color:#fff;border:0;padding:10px 14px;cursor:pointer}
+
+/* ---------- 3. menu recorte ---------- */
+#recorte{background:#c8102e;overflow:hidden}
+#recorte::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(-30deg,#0000 0 40px,#0002 40px 80px)}
+.menu-r{list-style:none;position:relative;display:flex;flex-direction:column;gap:6px;transform:rotate(-6deg)}
+.menu-r li{font:800 clamp(32px,7vw,76px)/1 Inter,sans-serif;font-style:italic;text-transform:uppercase;color:#fff;padding:4px 30px;position:relative;cursor:pointer;transition:transform .15s;width:max-content}
+.menu-r li::before{content:"";position:absolute;inset:0;z-index:-1;background:#050506;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)}
+.menu-r li.sel{transform:scale(1.12) translateX(20px);color:#050506}
+.menu-r li.sel::before{background:#fff;animation:treme .24s steps(1) infinite;box-shadow:none}
+.menu-r li.sel::after{content:"";position:absolute;inset:6px -8px -8px 8px;z-index:-2;background:#050506;clip-path:polygon(0 8%,100% 0,94% 100%,6% 96%)}
+@keyframes treme{0%{clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)}33%{clip-path:polygon(0 6%,97% 0,100% 94%,3% 100%)}66%{clip-path:polygon(2% 3%,100% 0,95% 97%,0 100%)}}
+
+/* ---------- 4. microinterações ---------- */
+#micro{background:#F4F5F8;color:#050506}
+.grade-m{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px}
+.cx{background:#fff;border:1.5px solid #050506;height:150px;display:grid;place-items:center;position:relative;overflow:hidden}
+.cx small{position:absolute;left:8px;top:6px;font:11px 'JetBrains Mono',monospace;color:#6B6B72}
+.bt{font:600 14px Inter;background:#050506;color:#fff;border:0;padding:12px 20px;cursor:pointer;position:relative}
+.aviao.voa span{display:inline-block;animation:voa 1s cubic-bezier(.5,0,.7,.4) forwards}
+@keyframes voa{30%{transform:translate(-6px,4px) rotate(-10deg)}100%{transform:translate(260px,-160px) rotate(-30deg)}}
+.trilha{width:210px;height:46px;background:#E7E7EA;position:relative;user-select:none}
+.trilha .enche{position:absolute;inset:0 auto 0 0;background:var(--acento);width:46px}
+.trilha .alca{position:absolute;left:0;top:0;width:46px;height:46px;background:#050506;color:#fff;display:grid;place-items:center;cursor:grab;touch-action:none}
+.trilha b{position:absolute;inset:0;display:grid;place-items:center;font:12px 'JetBrains Mono',monospace;pointer-events:none}
+.anel svg{width:64px;height:64px;transform:rotate(-90deg)}
+.anel circle{fill:none;stroke-width:5}
+.check li{list-style:none;font:14px Inter;padding:4px 0;cursor:pointer;display:flex;gap:8px;align-items:center;transition:opacity .3s}
+.check li i{width:14px;height:14px;border:1.5px solid #050506;display:inline-block}
+.check li span{background:linear-gradient(#050506,#050506) left center/0 1.5px no-repeat;transition:background-size .35s}
+.check li.ok span{background-size:100% 1.5px;color:#6B6B72}
+.check li.ok i{background:var(--acento);border-color:var(--acento)}
+
+/* ---------- 5. ascii 3d ---------- */
+#ascii pre{font:clamp(7px,1.15vw,13px)/1 'JetBrains Mono',monospace;color:var(--acento);letter-spacing:.05em}
+.ctl{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;z-index:9}
+.ctl button{font:12px 'JetBrains Mono',monospace;background:none;color:#fff;border:1.5px solid var(--linha);padding:6px 10px;cursor:pointer}
+.ctl button:hover{border-color:var(--acento)}
+
+/* ---------- 6. scroll 3d ---------- */
+#scroll3d{display:none;overflow-y:auto;height:100%}
+#scroll3d.on{display:block}
+.pin{height:400vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:900px;overflow:hidden}
+.cubo{width:min(30vw,200px);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--p,0)*360deg - 20deg)) rotateY(calc(var(--p,0)*540deg)) scale(calc(.7 + var(--p,0)*1.1))}
+.cubo i{position:absolute;inset:0;border:1.5px solid var(--acento);background:rgba(100,140,255,.08)}
+.cubo i:nth-child(1){transform:translateZ(calc(min(15vw,100px)))}.cubo i:nth-child(2){transform:rotateY(180deg) translateZ(calc(min(15vw,100px)))}
+.cubo i:nth-child(3){transform:rotateY(90deg) translateZ(calc(min(15vw,100px)))}.cubo i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(min(15vw,100px)))}
+.cubo i:nth-child(5){transform:rotateX(90deg) translateZ(calc(min(15vw,100px)))}.cubo i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(min(15vw,100px)))}
+.txt{position:absolute;z-index:2;font:400 clamp(28px,5vw,64px)/1.05 Fraunces,serif;max-width:40vw;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.txt.e{left:6vw;transform:translateX(-60px)}.txt.d{right:6vw;text-align:right;transform:translateX(60px)}
+.txt.on{opacity:1;transform:none}
+.txt em{color:var(--acento)}
+.dica{position:absolute;bottom:40px;font:12px 'JetBrains Mono',monospace;color:var(--suave)}
+
+/* ---------- 7. cta com shader ---------- */
+#cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-box{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.cta-box h1{font:400 clamp(40px,8vw,110px)/.95 Fraunces,serif;font-variation-settings:'SOFT' 50}
+.cta-box h1 em{color:var(--acento)}
+.bt-cta{font:700 14px 'JetBrains Mono',monospace;background:#fff;color:#050506;border:1.5px solid #fff;padding:16px 26px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:background .2s,color .2s}
+.bt-cta span{transition:transform .25s}
+.bt-cta:hover{background:transparent;color:#fff}.bt-cta:hover span{transform:translateX(8px)}
+.marca-g{position:absolute;bottom:-.22em;left:0;right:0;text-align:center;font:400 22vw/1 Fraunces,serif;color:rgba(255,255,255,.06);pointer-events:none}
+</style>
+</head>
+<body>
+
+<section class="cena" id="pastas">
+  <div class="grade-p">
+    <div class="pasta"><div class="tras"></div><div class="folha"></div><div class="folha"></div><div class="folha"></div><div class="frente">/projetos</div></div>
+    <div class="pasta"><div class="tras"></div><div class="folha"></div><div class="folha"></div><div class="folha"></div><div class="frente">/marcas</div></div>
+    <div class="pasta"><div class="tras"></div><div class="folha"></div><div class="folha"></div><div class="folha"></div><div class="frente">/sites</div></div>
+  </div>
+  <span class="tag">// passe o mouse nas pastas</span>
+</section>
+
+<section class="cena" id="transicao">
+  <div class="lista">
+    <div class="item" style="--c:#648CFF"><div class="img"></div><p>01 / azul</p></div>
+    <div class="item" style="--c:#050506"><div class="img"></div><p>02 / tinta</p></div>
+    <div class="item" style="--c:#E7E7EA"><div class="img"></div><p>03 / névoa</p></div>
+  </div>
+  <div class="detalhe"><div class="img"></div><div><span class="mono">[ detalhe ]</span><h2></h2><p>O card cresce até virar a tela. Os outros saem de cena.</p><button>← voltar</button></div></div>
+  <span class="tag">// clique num card</span>
+</section>
+
+<section class="cena" id="recorte">
+  <ul class="menu-r"><li class="sel">Começar</li><li>Projetos</li><li>Equipe</li><li>Contato</li></ul>
+  <span class="tag" style="color:#fff">// ↑ ↓ ou mouse</span>
+</section>
+
+<section class="cena" id="micro">
+  <div class="grade-m">
+    <div class="cx"><small>avião de papel</small><button class="bt aviao"><span>enviar ✈</span></button></div>
+    <div class="cx"><small>deslize p/ confirmar</small><div class="trilha"><div class="enche"></div><b>deslize →</b><div class="alca">→</div></div></div>
+    <div class="cx anel"><small>anel de download</small><button class="bt baixar">baixar ↓</button></div>
+    <div class="cx"><small>checklist</small><ul class="check"><li><i></i><span>briefing</span></li><li><i></i><span>layout</span></li><li><i></i><span>publicar</span></li></ul></div>
+  </div>
+</section>
+
+<section class="cena" id="ascii"><pre></pre>
+  <div class="ctl"><button data-a="rampa">[ rampa ]</button><button data-a="pausa">[ espaço: pausa ]</button><button data-a="copiar">[ copiar quadro ]</button></div>
+</section>
+
+<section class="cena" id="scroll3d">
+  <div class="pin"><div class="palco">
+    <div class="cubo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="txt e" data-a=".08" data-b=".32">Forma <em>primeiro.</em></p>
+    <p class="txt d" data-a=".38" data-b=".62">Movimento <em>depois.</em></p>
+    <p class="txt e" data-a=".68" data-b="1.1">Tudo no <em>scroll.</em></p>
+    <span class="dica">role ↓</span>
+  </div></div>
+</section>
+
+<section class="cena" id="cta"><canvas></canvas>
+  <div class="cta-box"><span class="mono">[ próximo passo ]</span><h1>Vamos fazer<br>o seu <em>site.</em></h1><button class="bt-cta">&gt; começar projeto <span>→</span></button></div>
+  <div class="marca-g">lucas.</div>
+</section>
+
+<script>
+const d=new URLSearchParams(location.search).get('d')||'pastas';
+const cena=document.getElementById(d)||document.getElementById('pastas');
+cena.classList.add('on');
+const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 1. brilho segue o mouse */
+if(cena.id==='pastas')addEventListener('pointermove',e=>{cena.style.setProperty('--mx',e.clientX+'px');cena.style.setProperty('--my',e.clientY+'px')});
+
+/* 2. FLIP: mede o card e anima até a tela cheia */
+if(cena.id==='transicao'){
+  const lista=cena.querySelector('.lista'),det=cena.querySelector('.detalhe'),dimg=det.querySelector('.img');
+  let atual;
+  const animar=(de,ate,ida)=>{
+    const a=de.getBoundingClientRect(),b=ate.getBoundingClientRect();
+    const k=[{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}];
+    return ate.animate(ida?k:k.reverse(),{duration:500,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}).finished;
+  };
+  lista.addEventListener('click',e=>{
+    const it=e.target.closest('.item');if(!it)return;atual=it;
+    it.classList.add('ativo');lista.classList.add('saindo');
+    det.style.setProperty('--c',it.style.getPropertyValue('--c'));det.querySelector('h2').textContent=it.querySelector('p').textContent;
+    dimg.style.transformOrigin='0 0';det.style.display='grid';det.offsetWidth;det.classList.add('on');
+    animar(it.querySelector('.img'),dimg,true);
+  });
+  det.querySelector('button').onclick=async()=>{
+    det.classList.remove('on');await animar(atual.querySelector('.img'),dimg,false);
+    det.style.display='none';lista.classList.remove('saindo');atual.classList.remove('ativo');
+  };
+}
+
+/* 3. menu com teclado */
+if(cena.id==='recorte'){
+  const li=[...cena.querySelectorAll('li')];let s=0;
+  const sel=n=>{s=(n+li.length)%li.length;li.forEach((l,k)=>l.classList.toggle('sel',k===s))};
+  addEventListener('keydown',e=>{if(e.key==='ArrowDown')sel(s+1);if(e.key==='ArrowUp')sel(s-1)});
+  li.forEach((l,k)=>l.addEventListener('pointerenter',()=>sel(k)));
+}
+
+/* 4. microinterações */
+if(cena.id==='micro'){
+  const av=cena.querySelector('.aviao');
+  av.onclick=()=>{if(av.classList.contains('voa'))return;av.classList.add('voa');setTimeout(()=>{av.classList.remove('voa');av.querySelector('span').textContent='enviado ✓';setTimeout(()=>av.querySelector('span').textContent='enviar ✈',1400)},1000)};
+  // deslizar com mola
+  const tr=cena.querySelector('.trilha'),al=tr.querySelector('.alca'),en=tr.querySelector('.enche'),tx=tr.querySelector('b');
+  let x0=null,x=0;const max=()=>tr.clientWidth-46;
+  const pos=v=>{al.style.transform=`translateX(${v}px)`;en.style.width=v+46+'px'};
+  al.onpointerdown=e=>{x0=e.clientX-x;al.setPointerCapture(e.pointerId);al.style.transition=en.style.transition='none'};
+  al.onpointermove=e=>{if(x0===null)return;x=Math.max(0,Math.min(max(),e.clientX-x0));pos(x)};
+  al.onpointerup=()=>{x0=null;al.style.transition=en.style.transition='all .45s cubic-bezier(.3,1.5,.5,1)';
+    if(x>max()*.85){x=max();tx.textContent='confirmado ✓';al.textContent='✓';setTimeout(()=>{x=0;pos(0);tx.textContent='deslize →';al.textContent='→'},1500)}else x=0;pos(x)};
+  // anel
+  const bx=cena.querySelector('.anel');
+  const baixar=()=>{
+    bx.innerHTML='<small>anel de download</small><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#E7E7EA"/><circle cx="32" cy="32" r="26" stroke="#648CFF" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg>';
+    const c=bx.querySelectorAll('circle')[1];
+    c.animate([{strokeDashoffset:163.4},{strokeDashoffset:0}],{duration:1600,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).finished.then(()=>{
+      bx.innerHTML='<small>anel de download</small><span class="mono" style="font-size:28px;color:#648CFF">✓</span>';
+      setTimeout(()=>{bx.innerHTML='<small>anel de download</small><button class="bt baixar">baixar ↓</button>';bx.querySelector('.baixar').onclick=baixar},1400)});
+  };
+  bx.querySelector('.baixar').onclick=baixar;
+  // checklist: marca e desce pro fim
+  const ul=cena.querySelector('.check');
+  ul.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;
+    const ok=li.classList.toggle('ok');
+    if(ok)setTimeout(()=>{const a=li.getBoundingClientRect().top;ul.append(li);const b=li.getBoundingClientRect().top;li.animate([{transform:`translateY(${a-b}px)`},{transform:'none'}],{duration:400,easing:'cubic-bezier(.3,1.3,.5,1)'})},380)});
+}
+
+/* 5. ASCII: toro girando, luminância → caracteres */
+if(cena.id==='ascii'){
+  const pre=cena.querySelector('pre');const rampas=[' .:-=+*#%@',' ░▒▓█',' .oO@',' _/|\\#'];let r=0,pausa=reduz,A=1,B=1;
+  const W=80,H=40;
+  const quadro=()=>{
+    const out=Array(W*H).fill(' '),z=Array(W*H).fill(0),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),R=rampas[r];
+    for(let t=0;t<6.28;t+=.07)for(let p=0;p<6.28;p+=.02){
+      const ct=Math.cos(t),st=Math.sin(t),cp=Math.cos(p),sp=Math.sin(p),h=ct+2,D=1/(sp*h*sA+st*cA+5),q=sp*h*cA-st*sA;
+      const x=0|(W/2+30*D*(cp*h*cB-q*sB)),y=0|(H/2+15*D*(cp*h*sB+q*cB)),o=x+W*y;
+      const L=(st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB;
+      if(y>=0&&y<H&&x>=0&&x<W&&D>z[o]){z[o]=D;out[o]=R[Math.max(0,Math.min(R.length-1,0|(L*(R.length-1)/1.5)))]||R[1]}
+    }
+    let s='';for(let y=0;y<H;y++)s+=out.slice(y*W,y*W+W).join('')+'\n';pre.textContent=s;
+  };
+  const loop=()=>{if(!pausa){A+=.04;B+=.02;quadro()}requestAnimationFrame(loop)};quadro();loop();
+  const acao=a=>{if(a==='rampa'){r=(r+1)%rampas.length;quadro()}if(a==='pausa')pausa=!pausa;if(a==='copiar')navigator.clipboard?.writeText(pre.textContent)};
+  cena.querySelector('.ctl').onclick=e=>{const b=e.target.closest('button');if(b)acao(b.dataset.a)};
+  addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();acao('pausa')}});
+}
+
+/* 6. scroll 3D: progresso da seção pinada vira --p */
+if(cena.id==='scroll3d'){
+  const pin=cena.querySelector('.pin'),cubo=cena.querySelector('.cubo'),txt=[...cena.querySelectorAll('.txt')],dica=cena.querySelector('.dica');
+  const at=()=>{const p=Math.max(0,Math.min(1,cena.scrollTop/(pin.offsetHeight-innerHeight)));
+    cubo.style.setProperty('--p',p.toFixed(4));dica.style.opacity=p<.03?1:0;
+    txt.forEach(t=>t.classList.toggle('on',p>=+t.dataset.a&&p<+t.dataset.b))};
+  cena.addEventListener('scroll',at,{passive:true});at();
+  // na prévia do card, rola sozinho em loop
+  if(self!==top&&!reduz){let v=0;setInterval(()=>{v=(v+.004)%1.1;cena.scrollTop=Math.min(1,v)*(pin.offsetHeight-innerHeight)},30)}
+}
+
+/* 7. CTA: gradiente com granulado em WebGL */
+if(cena.id==='cta'){
+  const cv=cena.querySelector('canvas'),gl=cv.getContext('webgl');
+  if(gl){
+    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec2 r;uniform float t;
+      float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+      void main(){vec2 u=gl_FragCoord.xy/r;float w=sin(u.x*3.+t*.4)+sin(u.y*4.-t*.3)+sin((u.x+u.y)*2.5+t*.5);
+      vec3 c=mix(vec3(.02),vec3(.39,.55,1.),smoothstep(-1.2,2.4,w)*(1.-u.y*.6));
+      c+= (h(gl_FragCoord.xy+t)-.5)*.09;gl_FragColor=vec4(c,1);}`));
+    gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+    const f=ms=>{cv.width=innerWidth;cv.height=innerHeight;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,reduz?0:ms/1000);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  }
+}
+</script>
+</body>
+</html>

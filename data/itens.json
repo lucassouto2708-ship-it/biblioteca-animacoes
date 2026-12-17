@@ -192,7 +192,8 @@
    "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
    "data": "2026-12-17"
   },
-  "prompt": "Crie uma grade de pastas de arquivo em vidro (glassmorphism leve, borda 1px translúcida): cada pasta tem aba superior e 3 'folhas' dentro. No hover a frente da pasta inclina para trás em 3D (rotateX ~-25°, perspective) e as folhas sobem em leque com atraso escalonado e mola suave; ao sair, tudo volta. Fundo com gradiente escuro e brilho que segue o mouse. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma grade de pastas de arquivo em vidro (glassmorphism leve, borda 1px translúcida): cada pasta tem aba superior e 3 'folhas' dentro. No hover a frente da pasta inclina para trás em 3D (rotateX ~-25°, perspective) e as folhas sobem em leque com atraso escalonado e mola suave; ao sair, tudo volta. Fundo com gradiente escuro e brilho que segue o mouse. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=pastas"
  },
  {
   "id": "demo-cracha",
@@ -667,7 +668,8 @@
    "texto": "This transition is one of the coolest things i shipped recently",
    "data": "2026-12-14"
   },
-  "prompt": "Crie uma transição entre duas telas de um app: ao clicar num card da lista, ele cresce de forma contínua (técnica FLIP: mede a posição inicial e final e anima transform) até virar a tela de detalhe, enquanto os outros cards descem e somem com fade e a imagem do card se mantém como elemento compartilhado. Voltar faz o caminho inverso. Curva cubic-bezier(.2,.8,.2,1), 500ms. Use a View Transitions API quando disponível, com fallback FLIP. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma transição entre duas telas de um app: ao clicar num card da lista, ele cresce de forma contínua (técnica FLIP: mede a posição inicial e final e anima transform) até virar a tela de detalhe, enquanto os outros cards descem e somem com fade e a imagem do card se mantém como elemento compartilhado. Voltar faz o caminho inverso. Curva cubic-bezier(.2,.8,.2,1), 500ms. Use a View Transitions API quando disponível, com fallback FLIP. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=transicao"
  },
  {
   "id": "cutout-ui",
@@ -687,7 +689,8 @@
    "texto": "I just open sourced Cutout, a collection of 12 web components inspired by the menus in Persona 5.\n\nI wanted to see how much personality I could give everyday UI interactions.\n\nI may have gotten a little carried away with the undo button.\n\nhttps://t.co/v9jhxqcAsF",
    "data": "2026-12-12"
   },
-  "prompt": "Crie um menu estilo 'recorte de colagem' inspirado em menus de JRPG: itens em tipografia pesada e inclinada (rotate -6°), cada um sobre um bloco de cor com cantos cortados (clip-path poligonal). No hover/seleção por teclado o item cresce, ganha sombra dura deslocada em vermelho e um recorte branco irregular atrás que 'treme' (keyframes com 2–3 formas de clip-path em steps). Navegação com setas e Enter, som opcional desligado por padrão. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um menu estilo 'recorte de colagem' inspirado em menus de JRPG: itens em tipografia pesada e inclinada (rotate -6°), cada um sobre um bloco de cor com cantos cortados (clip-path poligonal). No hover/seleção por teclado o item cresce, ganha sombra dura deslocada em vermelho e um recorte branco irregular atrás que 'treme' (keyframes com 2–3 formas de clip-path em steps). Navegação com setas e Enter, som opcional desligado por padrão. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=recorte"
  },
  {
   "id": "microinteracoes-guanmo",
@@ -707,7 +710,8 @@
    "texto": "建议直接抄作业！全新顶级 UI微交互动效合集（第 4 期）⚡️\n\n当物理法则遇上极简美学，每一次点击都有了生命：\nPaper Plane / Swipe Confirm / Download Ring / Checklist...\n\n丝滑的缓动轨迹 + 极具巧思的动态隐喻，每一帧都自带呼吸感\n\n好产品的灵魂，就栖居在这些转瞬即逝的微光里 ✨",
    "data": "2026-11-23"
   },
-  "prompt": "Crie 4 microinterações de botão com física: (1) Avião de papel: o botão dobra num avião que voa para fora e volta como ✓; (2) Deslizar para confirmar: alça arrastável com mola que preenche a trilha e trava no fim; (3) Anel de download: o botão vira um círculo com progresso em stroke-dashoffset e termina em ✓; (4) Checklist: ao marcar, o texto é riscado por uma linha animada e o item encolhe e desce para o fim. Cada uma em seu card, com easing de mola (overshoot leve). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie 4 microinterações de botão com física: (1) Avião de papel: o botão dobra num avião que voa para fora e volta como ✓; (2) Deslizar para confirmar: alça arrastável com mola que preenche a trilha e trava no fim; (3) Anel de download: o botão vira um círculo com progresso em stroke-dashoffset e termina em ✓; (4) Checklist: ao marcar, o texto é riscado por uma linha animada e o item encolhe e desce para o fim. Cada uma em seu card, com easing de mola (overshoot leve). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=micro"
  },
  {
   "id": "ditther",
@@ -728,7 +732,8 @@
    "texto": "Ditther 3D ASCII is here 🪼\n\nAnimated 3D models, drawn in characters.\n\n→ 21 3D models\n→ 12 styles\n→ your own logo, word or photo\n→ seamless 60fps loops\n→ copy any frame as text\n\nPress Space. Watch it change.\nhttps://t.co/LUFyO8hA51",
    "data": "2026-12-16"
   },
-  "prompt": "Crie um renderizador ASCII em tempo real: desenhe um objeto 3D girando (toro ou cubo, calculado em JS) num canvas oculto em baixa resolução, leia a luminância de cada célula e converta para caracteres de uma rampa (' .:-=+*#%@'), escrevendo num <pre> monoespaçado a 60fps. Controles: trocar rampa de caracteres, cor, tamanho da célula e um botão 'copiar quadro' que copia o texto atual. Espaço pausa/retoma. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um renderizador ASCII em tempo real: desenhe um objeto 3D girando (toro ou cubo, calculado em JS) num canvas oculto em baixa resolução, leia a luminância de cada célula e converta para caracteres de uma rampa (' .:-=+*#%@'), escrevendo num <pre> monoespaçado a 60fps. Controles: trocar rampa de caracteres, cor, tamanho da célula e um botão 'copiar quadro' que copia o texto atual. Espaço pausa/retoma. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=ascii"
  },
  {
   "id": "cinetic",
@@ -969,7 +974,8 @@
    "texto": "UI/UX designers, thank me later.\n\nhttps://t.co/m00QV2FWhT — Design inspiration library packed with premium designs and prompts.\n\nhttps://t.co/Uv5w2f0kw3 — 3D website designs and scroll animation inspiration.\n\nhttps://t.co/H6UazriQxu — Exclusive enterprise skills. Invite-only",
    "data": "2026-12-15"
   },
-  "prompt": "Crie uma seção de scroll 3D estilo site premiado: ao rolar, um objeto central (pode ser uma forma feita em CSS 3D ou Three.js simples) gira e se aproxima, enquanto 3 blocos de texto entram de lados alternados e saem ao passar. Use scroll-driven animations (animation-timeline: view()) com fallback em IntersectionObserver, seção 'pinada' por 300vh e performance a 60fps. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma seção de scroll 3D estilo site premiado: ao rolar, um objeto central (pode ser uma forma feita em CSS 3D ou Three.js simples) gira e se aproxima, enquanto 3 blocos de texto entram de lados alternados e saem ao passar. Use scroll-driven animations (animation-timeline: view()) com fallback em IntersectionObserver, seção 'pinada' por 300vh e performance a 60fps. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=scroll3d"
  },
  {
   "id": "lista-lucass0x",
@@ -1028,6 +1034,7 @@
    "texto": "Si eres diseñador UI/UX, guárdate esto 👇\n\n1. https://t.co/lepGxRNBLl → más de 600 prompts de diseño y 200+ componentes con código completo para webs 3D y con scroll\n2. https://t.co/Mz9kwI9wDs → 117 shaders animados en 11 estilos\n3. https://t.co/FBJeMKdwcR → footers mejores\n4.",
    "data": "2026-11-30"
   },
-  "prompt": "Crie uma seção de CTA final de alto impacto: fundo com shader WebGL de gradiente animado e granulado (fragment shader próprio, cores da marca), título grande em serifa, botão com hover que inverte cores e seta que desliza, e logo abaixo um rodapé tipográfico com o nome da marca gigante cortado na borda. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma seção de CTA final de alto impacto: fundo com shader WebGL de gradiente animado e granulado (fragment shader próprio, cores da marca), título grande em serifa, botão com hover que inverte cores e seta que desliza, e logo abaixo um rodapé tipográfico com o nome da marca gigante cortado na borda. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lab.html?d=cta"
  }
 ]
