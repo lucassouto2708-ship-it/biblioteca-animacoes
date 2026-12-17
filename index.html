@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demos.css?v=202612171600">
-<link rel="stylesheet" href="demos2.css?v=202612171600">
-<script src="demos2.js?v=202612171600"></script>
-<script src="icones.js?v=202612171600"></script>
-<script src="marcas.js?v=202612171600"></script>
+<link rel="stylesheet" href="demos.css?v=202612171710">
+<link rel="stylesheet" href="demos2.css?v=202612171710">
+<script src="demos2.js?v=202612171710"></script>
+<script src="icones.js?v=202612171710"></script>
+<script src="marcas.js?v=202612171710"></script>
 <style>
 :root{
   color-scheme:light;
@@ -289,10 +289,22 @@ function tweetHtml(p){
     <p>${esc(p.texto)}</p>
     <small>${esc(data)}</small></div>`;
 }
+
+// ---- demos com texto editável ----
+// especiais recebem o texto direto; as outras trocam os textos na ordem, separados por |
+const ESPECIAL=new Set(['logos','pix','numero','flap','rodapeT','rodapeG']);
+const EDITA={logos:'acme, nóvo, kilo, orbe, pulso, vela, trama, grão',pix:'LUCAS.',numero:'67,67',flap:'SITES',rodapeT:'lucas',rodapeG:'sites sob medida, motion, carregamento rápido, design que converte'};
+const textosDe=html=>{const t=document.createElement('template');t.innerHTML=html;const w=document.createTreeWalker(t.content,NodeFilter.SHOW_TEXT);const n=[];while(w.nextNode())if(w.currentNode.nodeValue.trim())n.push(w.currentNode);return[t,n]};
+function montaDemo(k,txt){
+  if(ESPECIAL.has(k)||!txt)return DEMOS[k](ESPECIAL.has(k)?txt:undefined);
+  const[t,n]=textosDe(DEMOS[k]());const p=txt.split('|');
+  n.forEach((no,x)=>{if(p[x]!==undefined)no.nodeValue=p[x].trim()});
+  const d=document.createElement('div');d.append(t.content);return d.innerHTML;
+}
 function previa(i,link){
   if(i.previa) return `<div class="demo" data-vivo="${esc(i.previa)}"><span class="carregando">carregando prévia_</span></div>`;
   if(i.video) return `<video class="clipe" src="${esc(i.video)}" muted loop playsinline preload="none"></video>`;
-  if(i.demo&&DEMOS[i.demo]) return `<div class="demo" data-demo="${esc(i.demo)}">${DEMOS[i.demo](localStorage['txt-'+i.demo])}</div>`;
+  if(i.demo&&DEMOS[i.demo]) return `<div class="demo" data-demo="${esc(i.demo)}">${montaDemo(i.demo,localStorage['txt-'+i.demo])}</div>`;
   if(link&&!SEM_IFRAME.test(link)) return `<div class="demo" data-vivo="${esc(link)}"><span class="carregando">carregando prévia_</span></div>`;
   if(i.post&&i.post.texto) return tweetHtml(i.post);
   return `<span class="ini">${esc(i.titulo[0])}</span>`;
@@ -347,7 +359,7 @@ function render(){
         <h3>${esc(i.titulo)}</h3>
         <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}${i.prompt_pendente?'<span class="pendente">prompt pendente_</span>':''}</div>
         ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
-        ${i.demo==='logos'?`<input class="personal" data-demo="logos" value="${esc(localStorage['txt-logos']||'acme, nóvo, kilo, orbe, pulso, vela, trama, grão')}" aria-label="palavras da faixa, separadas por vírgula" title="escreva as palavras separadas por vírgula">`:''}
+        ${i.demo&&EDITA[i.demo]?`<input class="personal" data-demo="${esc(i.demo)}" value="${esc(localStorage['txt-'+i.demo]||EDITA[i.demo])}" aria-label="texto da animação" title="${ESPECIAL.has(i.demo)?'escreva o texto':'separe os textos com |'}">`:''}
         <div class="acoes">
           ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
           ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
@@ -471,12 +483,14 @@ btn.onclick=()=>tema(!raiz.classList.contains('escuro'));
 const frase=['componentes','efeitos visuais','repositórios','skills de motion','coleções de design','feito à mão'].map(t=>`<span>${t}</span><i>✦</i>`).join('');
 $('#faixa').innerHTML=frase+frase+frase+frase;
 
+(()=>{const NAO=new Set(['dock','parede','tiles','bento','formas','like','c3d','persiana','pontos','timeline','tw']);
+  for(const k in DEMOS)if(!EDITA[k]&&!NAO.has(k)){const[,n]=textosDe(DEMOS[k]());if(n.length)EDITA[k]=n.map(x=>x.nodeValue.trim()).join(' | ')}})();
 fetch('data/itens.json').then(r=>r.json()).then(d=>{itens=d;chips();render()})
   .catch(()=>$('#grade').innerHTML='<p class="vazio">// não consegui carregar a lista_</p>');
-// faixa de logos: edita ao vivo e guarda no navegador
+// textos editáveis ao vivo (guardados no navegador)
 document.addEventListener('input',e=>{const c=e.target.closest('.personal');if(!c)return;
   localStorage['txt-'+c.dataset.demo]=c.value;
-  document.querySelectorAll(`.demo[data-demo="${c.dataset.demo}"]`).forEach(d=>d.innerHTML=DEMOS[c.dataset.demo](c.value))});
+  document.querySelectorAll(`.demo[data-demo="${c.dataset.demo}"]`).forEach(d=>d.innerHTML=montaDemo(c.dataset.demo,c.value))});
 document.addEventListener('click',e=>{if(e.target.closest('.personal'))e.stopPropagation()},true);
 </script>
 </body>
