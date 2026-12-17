@@ -7,7 +7,7 @@ window.DEMOS_EXTRA = (() => {
     abas: () => `<div class="abas"><b></b><span>início</span><span>projetos</span><span>contato</span></div>`,
     feixe: () => `<div class="feixe">[ quero meu site ] →</div>`,
     terminal: () => `<div class="term"><div class="bar">●○○ ~/projeto</div><p>$ npx criar-site --rapido</p><p>✓ 24 páginas geradas</p><p>&gt; pronto em 1.2s_</p></div>`,
-    numero: () => `<div class="numero"><span class="fixo">R$</span>${col(1)}${col(9)},${col(9)}${col(0)}</div>`,
+    numero: () => `<div class="numero"><span class="fixo">R$</span>${col(6)}${col(7)},${col(6)}${col(7)}</div>`,
     dock: () => `<div class="dock">${rep(5, () => '<i></i>')}</div>`,
     toasts: () => `<div class="toasts">${['novo pedido · R$ 19,90', 'deploy concluído ✓', 'mensagem do cliente'].map(t => `<div class="toast"><i></i>${t}</div>`).join('')}</div>`,
     carteira: () => `<div class="carteira"><div class="passe"><span>VOO · CNF → GRU</span><span>08:40</span></div><div class="passe"><span>SHOW · ARENA</span><span>21:00</span></div><div class="passe"><span>&gt; lucas_souto.sites</span><span>PASSE</span></div></div>`,
