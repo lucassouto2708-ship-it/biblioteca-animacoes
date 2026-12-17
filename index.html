@@ -89,6 +89,9 @@ h1 em,h2 em{color:var(--blue)}
 .acoes a:hover{color:var(--blue);border-color:var(--blue)}
 .ver-video{font:400 13px var(--font-ui);background:none;border:0;padding:0 0 2px;color:var(--ink);cursor:pointer}
 .ver-video:hover{color:var(--blue)}
+.copiar{font:400 13px var(--font-ui);background:var(--ink);color:var(--paper);border:0;border-radius:0;padding:6px 10px;cursor:pointer;transition:background var(--ease)}
+.copiar:hover{background:var(--blue)}
+.copiar.ok{background:var(--blue);color:#050506}
 #modal{margin:auto;border:var(--border);border-radius:0;padding:0;background:var(--paper);color:var(--ink);width:min(560px,94vw);box-shadow:var(--shadow-hover)}
 #modal::backdrop{background:#050506cc}
 #modal .barra-m{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:var(--border);font:400 12px var(--font-ui)}
@@ -228,7 +231,8 @@ function render(){
         <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
         ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
         <div class="acoes">
-          ${link?`<a class="prim" href="${esc(link)}" target="_blank" rel="noopener">&gt; abrir fonte ↗</a>`:''}
+          ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
+          ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
           ${/status\/\d+/.test(i.tweet)?`<button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>`:''}
           <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>
         </div>
@@ -247,6 +251,15 @@ $('#grade').addEventListener('click',e=>{
   const tema=raiz.classList.contains('escuro')?'dark':'light';
   player.src=`https://platform.twitter.com/embed/Tweet.html?id=${id}&theme=${tema}&dnt=true&lang=pt`;
   modal.showModal();
+});
+// copiar prompt pronto
+$('#grade').addEventListener('click',async e=>{
+  const b=e.target.closest('.copiar');if(!b)return;
+  const it=itens.find(x=>x.id===b.dataset.id);if(!it)return;
+  try{await navigator.clipboard.writeText(it.prompt)}
+  catch{const t=document.createElement('textarea');t.value=it.prompt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  b.textContent='[ copiado ✓ ]';b.classList.add('ok');
+  setTimeout(()=>{b.textContent='[ copiar prompt ]';b.classList.remove('ok')},1800);
 });
 $('#fechar').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});

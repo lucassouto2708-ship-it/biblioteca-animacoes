@@ -24,7 +24,8 @@
   ],
   "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/cracha.html",
   "previa": "demos/cracha.html",
-  "tweet": "https://x.com/amananimates/status/2133362264380170335"
+  "tweet": "https://x.com/amananimates/status/2133362264380170335",
+  "prompt": "Crie um hero de tela cheia com fundo escuro e grade fina. Embaixo, o nome da pessoa gigante (serifa, ~17vw, segunda palavra em itálico na cor de acento) cortado pela borda inferior. No topo, logo à esquerda e botão [ menu ] à direita. À esquerda um selo pequeno com texto em mono; à direita uma bio curta alinhada à direita. No centro, um crachá de acrílico pendurado por um cordão vertical que vem do topo: cartão 240x340 com vidro fosco (backdrop-filter), borda translúcida, reflexo de luz que corre, foto/inicial, nome, cargo e código de barras; verso com o logo. Física: o crachá balança como pêndulo, gira no próprio eixo e tende a voltar mostrando a frente, inclina seguindo o mouse e pode ser arrastado (arrastar dá impulso no balanço e no giro). Loop com requestAnimationFrame. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "demo-pastas",
@@ -37,7 +38,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "pastas"
+  "demo": "pastas",
+  "prompt": "Crie 3 pastas lado a lado com aba no topo. Cada pasta tem duas folhas dentro (uma clara, uma na cor de acento) e uma frente de vidro fosco com o nome. No hover a frente inclina para trás em 3D (perspective + rotateX) e as folhas sobem girando levemente para lados opostos. Transição 0.25s ease. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "demo-slide",
@@ -50,7 +52,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "slide"
+  "demo": "slide",
+  "prompt": "Crie um botão 'deslize para confirmar': trilho retangular com texto central e um puxador quadrado à esquerda. Ao arrastar o puxador (pointer events), o fundo vai sendo preenchido com a cor de acento atrás dele; se soltar antes do fim, volta com transição; se chegar ao fim, trava, mostra 'confirmado ✓' e dispara um evento. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "demo-loader",
@@ -62,7 +65,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "pontos"
+  "demo": "pontos",
+  "prompt": "Crie um loader de 9 pontos quadrados numa grade 3x3. Cada ponto pulsa (scale e opacidade) com atrasos diferentes formando uma onda em espiral; o ponto central usa a cor de acento. Abaixo, um texto de estado em mono que troca entre 'lendo_', 'pensando_', 'escrevendo_' a cada 2s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "demo-tiles",
@@ -75,7 +79,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "tiles"
+  "demo": "tiles",
+  "prompt": "Crie uma imagem dividida em grade de 6x4 blocos. Em loop, os blocos viram em 3D (rotateY) em diagonal, um atrás do outro, revelando a próxima imagem no verso. Use animation-delay calculado pela linha e coluna. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cult-ilha",
@@ -88,7 +93,8 @@
   ],
   "fonte": "https://www.cult-ui.com/docs/components/dynamic-island",
   "tweet": "https://github.com/nolly-studio/cult-ui",
-  "demo": "ilha"
+  "demo": "ilha",
+  "prompt": "Crie uma 'ilha dinâmica' estilo iPhone: pílula preta pequena que, ao receber um evento (ou em loop de demo), expande com mola suave para um cartão maior com ícone e texto, segura 2s e volta a ser pílula. O conteúdo aparece com fade só depois de expandir. Use transição em width/height/border-radius. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cult-abas",
@@ -101,7 +107,8 @@
   ],
   "fonte": "https://www.cult-ui.com/docs/components/direction-aware-tabs",
   "tweet": "https://github.com/nolly-studio/cult-ui",
-  "demo": "abas"
+  "demo": "abas",
+  "prompt": "Crie abas (início, projetos, contato) com um indicador de fundo que desliza até a aba clicada, com easing cubic-bezier(.7,0,.2,1). O conteúdo da aba entra deslizando vindo do lado da direção do clique (esquerda ou direita, conforme a aba anterior). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cult-feixe",
@@ -114,7 +121,8 @@
   ],
   "fonte": "https://www.cult-ui.com/docs/components/border-beam-button",
   "tweet": "https://github.com/nolly-studio/cult-ui",
-  "demo": "feixe"
+  "demo": "feixe",
+  "prompt": "Crie um botão com um feixe de luz que corre em volta da borda sem parar: use um pseudo-elemento com conic-gradient girando atrás e uma camada interna que cobre tudo menos 2px da borda. Feixe na cor de acento, volta completa em 2.4s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cult-terminal",
@@ -127,7 +135,8 @@
   ],
   "fonte": "https://www.cult-ui.com/docs/components/terminal-animation",
   "tweet": "https://github.com/nolly-studio/cult-ui",
-  "demo": "terminal"
+  "demo": "terminal",
+  "prompt": "Crie uma janela de terminal com barra ●○○ e título. Linhas aparecem digitadas uma por vez (efeito máquina de escrever), com cursor piscando no fim; a última linha na cor de acento. Ao terminar, espera 3s e reinicia. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cult-numero",
@@ -140,7 +149,8 @@
   ],
   "fonte": "https://www.cult-ui.com/docs/components/rolling-number",
   "tweet": "https://github.com/nolly-studio/cult-ui",
-  "demo": "numero"
+  "demo": "numero",
+  "prompt": "Crie um contador com números rolando: cada dígito é uma coluna de 0 a 9 dentro de uma máscara; ao mudar o valor, cada coluna desliza verticalmente até o dígito certo com easing suave e pequeno atraso entre colunas. Prefixo 'R$' na cor de acento. Expor uma função setValor(n). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "cult-dock",
@@ -153,7 +163,8 @@
   ],
   "fonte": "https://www.cult-ui.com/docs/components/dock",
   "tweet": "https://github.com/nolly-studio/cult-ui",
-  "demo": "dock"
+  "demo": "dock",
+  "prompt": "Crie uma dock horizontal de ícones estilo macOS: ao passar o mouse, o ícone sob o cursor cresce bastante e os vizinhos crescem um pouco, calculado pela distância do mouse até o centro de cada ícone. Ícones alinhados pela base, transição suave ao sair. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "st-toasts",
@@ -165,7 +176,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "toasts"
+  "demo": "toasts",
+  "prompt": "Crie uma pilha de notificações: a mais nova entra por baixo, as anteriores sobem, diminuem de escala e perdem opacidade, mostrando só uma tira de cada (até 3). No hover a pilha se abre mostrando todas inteiras. Cada notificação tem um quadradinho na cor de acento e some sozinha após 5s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "st-carteira",
@@ -177,7 +189,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "carteira"
+  "demo": "carteira",
+  "prompt": "Crie uma carteira de passes (embarque, ingresso, cartão) empilhados mostrando só a faixa do topo de cada um. No hover eles se espaçam em leque vertical; ao clicar em um, ele sobe e abre inteiro enquanto os outros descem. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "st-flap",
@@ -189,7 +202,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "flap"
+  "demo": "flap",
+  "prompt": "Crie um letreiro split-flap de estação: cada letra numa placa escura com uma linha horizontal no meio. Ao trocar a palavra, cada placa gira a metade de cima para baixo (rotateX) passando por letras aleatórias até parar na certa, com atraso entre placas. Expor setTexto('...'). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "st-holo",
@@ -201,7 +215,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "holo"
+  "demo": "holo",
+  "prompt": "Crie uma carta colecionável holográfica: ela inclina em 3D seguindo o mouse (rotateX/rotateY pelo ponto do cursor) e um brilho em faixa diagonal desliza pela superfície conforme a inclinação. Sem mouse, balança devagar sozinha. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "st-persiana",
@@ -213,7 +228,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "persiana"
+  "demo": "persiana",
+  "prompt": "Crie um switch de 'modo foco' cujo trilho é uma janela com persiana: ao ligar, as lâminas descem e fecham uma a uma (scaleY com atraso) escurecendo a janela; ao desligar, abrem de novo. Rótulo ao lado troca 'foco: on/off'. Acessível como role='switch'. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "st-parede",
@@ -225,7 +241,8 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "demo": "parede"
+  "demo": "parede",
+  "prompt": "Crie uma parede de imagens em colunas, inclinada em 3D (perspective, rotateX e rotateZ leves). Colunas pares rolam para cima e ímpares para baixo, em loop infinito sem emenda (conteúdo duplicado e translateY -50%). Velocidade diminui no hover. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
   "id": "ivan-transition",
