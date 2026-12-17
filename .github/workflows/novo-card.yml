@@ -15,7 +15,7 @@ concurrency:
 jobs:
   criar:
     # repositório é público: só o dono pode criar cards
-    if: (startsWith(github.event.issue.title, 'novo card') || startsWith(github.event.issue.title, 'editar card')) && github.event.issue.user.login == github.repository_owner
+    if: (startsWith(github.event.issue.title, 'novo card') || startsWith(github.event.issue.title, 'editar card') || startsWith(github.event.issue.title, 'ordenar cards')) && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +32,7 @@ jobs:
         run: |
           case "$TITULO" in
             "editar card"*) python scripts/editar_card.py ;;
+            "ordenar cards"*) python scripts/ordenar_cards.py ;;
             *) python scripts/adicionar_card.py ;;
           esac
 

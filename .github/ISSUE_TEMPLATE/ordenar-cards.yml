@@ -1,0 +1,16 @@
+name: "ordenar cards"
+description: Gerado pela barra "salvar no github" do site (modo admin). Confira e clique em Create.
+title: "ordenar cards"
+body:
+  - type: textarea
+    id: ordem
+    attributes:
+      label: Ordem
+      description: IDs dos cards na ordem desejada, separados por vírgula.
+    validations:
+      required: true
+  - type: textarea
+    id: fixados
+    attributes:
+      label: Fixados
+      description: IDs dos cards fixados, separados por vírgula (pode ficar vazio).

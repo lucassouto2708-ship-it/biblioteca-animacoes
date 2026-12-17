@@ -112,6 +112,22 @@ h1 em,h2 em{color:var(--blue)}
 #edicao .nota{font:400 11px var(--font-ui);color:var(--muted)}
 #edicao .botoes{display:flex;justify-content:space-between;gap:10px}
 #edicao .copiar{padding:10px 14px}
+/* fixar e ordenar */
+.selo-fixo{font-style:normal;color:var(--blue);margin-left:6px}
+.card.fixado{box-shadow:8px 8px 0 var(--blue)}
+.janela .adm{display:flex;gap:4px;align-items:center}
+.janela .adm button{font:400 11px var(--font-ui);background:none;border:1px solid var(--line);color:var(--ink);padding:2px 6px;cursor:pointer;border-radius:0}
+.janela .adm button:hover{border-color:var(--blue);color:var(--blue)}
+.janela .alca{cursor:grab;font-weight:400;padding:0 4px;color:var(--muted)}
+.card[draggable]{cursor:grab}
+.card.arrastando{opacity:.4}
+.card.alvo{outline:2px dashed var(--blue);outline-offset:6px}
+#barra-ordem{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;gap:12px;align-items:center;background:var(--paper);border:var(--border);box-shadow:var(--shadow-hover);padding:10px 14px;font:400 12px var(--font-ui)}
+#barra-ordem[hidden]{display:none}
+#barra-ordem .copiar{padding:8px 12px}
+#barra-ordem>*{white-space:nowrap}
+@media (max-width:640px){#barra-ordem{left:12px;right:12px;transform:none;flex-wrap:wrap}}
+
 /* ícones */
 svg .az{stroke:var(--blue)}
 button.preview{border:0;border-bottom:var(--border);width:100%;cursor:pointer;font:inherit;padding:0}
@@ -189,6 +205,11 @@ footer a:hover{color:var(--blue)}
   <iframe id="player" title="post no X" allow="autoplay; fullscreen"></iframe>
 </dialog>
 
+<div id="barra-ordem" hidden>
+  <span>// ordem ou fixados alterados_</span>
+  <button type="button" class="btn-sec" onclick="desfazerOrdem()">[ desfazer ]</button>
+  <button type="button" class="copiar" onclick="salvarOrdem()">[ salvar no github ] →</button>
+</div>
 <dialog id="edicao" aria-label="editar card">
   <form method="dialog" id="form-ed">
     <div class="barra-m"><span>●○○ editar card · <code id="ed-id"></code></span><button type="button" id="ed-fechar">[ fechar ✕ ]</button></div>
@@ -297,10 +318,12 @@ function chips(){
     const n=k==='todos'?itens.length:k==='icones'?(window.ICONES||[]).length+(window.MARCAS||[]).length:itens.filter(i=>i.categoria===k).length;
     return `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">[ ${v} ]<small>${n}</small></button>`}).join('');
 }
+// fixados primeiro; o resto mantém a ordem da lista
+const ordenados=()=>[...itens.filter(i=>i.fixado),...itens.filter(i=>!i.fixado)];
 function render(){
   const q=$('#busca').value.trim().toLowerCase();
   if(cat==='icones'){$('#grade').innerHTML=galeriaIcones(q);return}
-  const lista=itens.filter(i=>(cat==='todos'||i.categoria===cat)&&(!q||(i.titulo+' '+i.tags.join(' ')).toLowerCase().includes(q)));
+  const lista=ordenados().filter(i=>(cat==='todos'||i.categoria===cat)&&(!q||(i.titulo+' '+i.tags.join(' ')).toLowerCase().includes(q)));
   const ic=window.ICONES||[];
   const cardIcones=(cat==='todos'&&(!q||'ícones icones icons svg'.includes(q)))?`<article class="card">
       <div class="janela"><span class="bolas">●○○</span><span class="url">alexandria/ícones</span><span>↗</span></div>
@@ -314,11 +337,12 @@ function render(){
   $('#grade').innerHTML=cardIcones+(lista.length?lista.map((i,n)=>{
     const link=i.fonte&&i.fonte.startsWith('http')?i.fonte:null;
     const dom=link?dominio(link):'x.com';
-    return `<article class="card">
-      <div class="janela"><span class="bolas">●○○</span><span class="url">${esc(dom)}</span><span>↗</span></div>
+    const arrasta=ADMIN&&cat==='todos'&&!q;
+    return `<article class="card${i.fixado?' fixado':''}" data-id="${esc(i.id)}"${arrasta?' draggable="true"':''}>
+      <div class="janela"><span class="bolas">●○○</span><span class="url">${esc(dom)}</span>${ADMIN?`<span class="adm"><button type="button" class="fixar" data-id="${esc(i.id)}" title="${i.fixado?'desafixar':'fixar'}">${i.fixado?'[ desafixar ]':'[ fixar ]'}</button>${arrasta?`<button type="button" class="mover" data-id="${esc(i.id)}" data-d="-1" title="subir">↑</button><button type="button" class="mover" data-id="${esc(i.id)}" data-d="1" title="descer">↓</button><b class="alca" title="arraste">⠿</b>`:''}</span>`:''}<span>↗</span></div>
       <a class="preview" href="${esc(link||i.tweet)}" target="_blank" rel="noopener" aria-label="abrir ${esc(i.titulo)}">${previa(i,link)}</a>
       <div class="corpo">
-        <span class="rotulo"><b>${String(n+1).padStart(2,'0')}</b> / ${CATS[i.categoria]}</span>
+        <span class="rotulo"><b>${String(n+1).padStart(2,'0')}</b> / ${CATS[i.categoria]}${i.fixado?' <em class="selo-fixo">[ fixado ]</em>':''}</span>
         <h3>${esc(i.titulo)}</h3>
         <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}${i.prompt_pendente?'<span class="pendente">prompt pendente_</span>':''}</div>
         ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
@@ -335,6 +359,50 @@ function render(){
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;chips();render()});
 $('#busca').addEventListener('input',render);
+
+// ===== ordem e fixados (modo admin) =====
+// muda na hora aqui; "salvar no github" grava para todo mundo
+let original=null;
+function mexeu(){
+  if(!original)original=JSON.stringify(itens.map(i=>[i.id,!!i.fixado]));
+  const agora=JSON.stringify(itens.map(i=>[i.id,!!i.fixado]));
+  $('#barra-ordem').hidden=agora===original;
+  chips();render();
+}
+function moverPara(id,alvoId,depois){
+  const de=itens.findIndex(i=>i.id===id);if(de<0||id===alvoId)return;
+  const [c]=itens.splice(de,1);
+  let para=itens.findIndex(i=>i.id===alvoId);if(depois)para++;
+  itens.splice(para,0,c);
+}
+$('#grade').addEventListener('click',e=>{
+  const f=e.target.closest('.fixar');
+  if(f){const it=itens.find(i=>i.id===f.dataset.id);it.fixado=!it.fixado;if(!it.fixado)delete it.fixado;mexeu();return}
+  const m=e.target.closest('.mover');if(!m)return;
+  const vis=ordenados(),k=vis.findIndex(i=>i.id===m.dataset.id),viz=vis[k+(+m.dataset.d)];
+  if(!viz||!!viz.fixado!==!!vis[k].fixado)return; // não pula a fronteira entre fixados e o resto
+  moverPara(m.dataset.id,viz.id,+m.dataset.d>0);mexeu();
+});
+let arrastando=null;
+$('#grade').addEventListener('dragstart',e=>{const c=e.target.closest('.card[draggable]');if(!c)return;arrastando=c.dataset.id;c.classList.add('arrastando');e.dataTransfer.effectAllowed='move'});
+$('#grade').addEventListener('dragend',e=>{e.target.closest('.card')?.classList.remove('arrastando');document.querySelectorAll('.alvo').forEach(x=>x.classList.remove('alvo'));arrastando=null});
+$('#grade').addEventListener('dragover',e=>{const c=e.target.closest('.card[data-id]');if(!arrastando||!c)return;e.preventDefault();document.querySelectorAll('.alvo').forEach(x=>x!==c&&x.classList.remove('alvo'));c.classList.add('alvo')});
+$('#grade').addEventListener('drop',e=>{
+  const c=e.target.closest('.card[data-id]');if(!arrastando||!c)return;e.preventDefault();
+  const r=c.getBoundingClientRect(),depois=(e.clientY-r.top)>r.height/2||(e.clientX-r.left)>r.width/2&&(e.clientY-r.top)>r.height*.3;
+  const a=itens.find(i=>i.id===arrastando),b=itens.find(i=>i.id===c.dataset.id);
+  if(!!a.fixado!==!!b.fixado){a.fixado=b.fixado;if(!a.fixado)delete a.fixado} // soltar entre fixados fixa
+  moverPara(arrastando,c.dataset.id,depois);mexeu();
+});
+function salvarOrdem(){
+  const p=new URLSearchParams({template:'ordenar-cards.yml',title:'ordenar cards',
+    ordem:itens.map(i=>i.id).join(', '),fixados:itens.filter(i=>i.fixado).map(i=>i.id).join(', ')});
+  window.open(`https://github.com/${REPO}/issues/new?${p}`,'_blank','noopener');
+}
+function desfazerOrdem(){
+  const o=JSON.parse(original),pos=Object.fromEntries(o.map(([id],k)=>[id,k])),fx=Object.fromEntries(o);
+  itens.sort((a,b)=>pos[a.id]-pos[b.id]);itens.forEach(i=>{if(fx[i.id])i.fixado=true;else delete i.fixado});mexeu();
+}
 
 // ícones: card único leva para a aba; na aba, clique copia o svg
 $('#grade').addEventListener('click',async e=>{
