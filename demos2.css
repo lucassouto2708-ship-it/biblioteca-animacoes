@@ -96,3 +96,62 @@
 @keyframes subirP{to{transform:translateY(-50%)}}
 
 @media (prefers-reduced-motion:reduce){.demo *,.demo *::before{animation:none!important}}
+
+/* ===== Lote 3: mais versões nossas do Cult UI ===== */
+/* máquina de escrever */
+.tw{font:400 28px var(--font-display);white-space:nowrap;overflow:hidden;border-right:2px solid var(--blue);width:0;animation:tw 5s steps(12) infinite,cursorB .8s steps(1) infinite}
+.tw em{color:var(--blue)}
+@keyframes tw{0%{width:0}35%,80%{width:5.6em}100%{width:0}}
+@keyframes cursorB{50%{border-color:transparent}}
+/* botão metálico */
+.metal{padding:14px 26px;font-size:13px;color:#050506;border:1.5px solid #050506;background:linear-gradient(180deg,#f4f5f8,#b9bac2 48%,#e7e7ea 52%,#a0a0a8);background-size:100% 200%;animation:metal 3s ease-in-out infinite}
+@keyframes metal{50%{background-position:0 100%}}
+/* botão neumórfico */
+.neu{padding:16px 28px;font-size:13px;background:var(--soft);color:var(--ink);box-shadow:6px 6px 0 #0000001f,-6px -6px 0 #ffffffcc;animation:neu 2.4s ease-in-out infinite}
+@keyframes neu{50%{box-shadow:inset 5px 5px 0 #0000001f,inset -5px -5px 0 #ffffffcc;color:var(--blue)}}
+/* cartão dobrado */
+.dobra{width:150px;height:100px;background:var(--paper);border:1.5px solid var(--ink);position:relative;padding:10px;font-size:11px}
+.dobra::after{content:"";position:absolute;right:-1.5px;top:-1.5px;width:0;height:0;border-style:solid;border-width:0 var(--d) var(--d) 0;border-color:var(--soft) var(--soft) var(--blue) var(--blue);animation:dobra 3s ease-in-out infinite;--d:14px}
+@property --d{syntax:'<length>';inherits:false;initial-value:14px}
+@keyframes dobra{50%{--d:46px}}
+/* cartão que troca de lado */
+.shift{position:relative;width:170px;height:100px}
+.shift i{position:absolute;inset:0;border:1.5px solid var(--ink);display:grid;place-items:center;font:400 22px var(--font-display);animation:shift 4s cubic-bezier(.7,0,.2,1) infinite}
+.shift i:nth-child(1){background:var(--paper)}
+.shift i:nth-child(2){background:var(--blue);color:#050506;animation-delay:-2s}
+@keyframes shift{0%,40%{transform:translate(0,0);z-index:2}50%{transform:translate(60%,-14%) rotate(6deg);z-index:2}60%,100%{transform:translate(10px,10px);z-index:1}}
+/* carrossel 3D */
+.c3d{width:90px;height:60px;position:relative;transform-style:preserve-3d;animation:c3d 10s linear infinite}
+.preview:has(.c3d){perspective:600px}
+.c3d i{position:absolute;inset:0;border:1.5px solid var(--ink);background:var(--paper)}
+.c3d i:nth-child(odd){background:var(--blue)}
+@keyframes c3d{to{transform:rotateY(-1turn)}}
+/* faixa de logos */
+.logos{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.logos div{display:flex;gap:34px;width:max-content;animation:rolar 14s linear infinite;font:600 18px var(--font-ui);color:var(--muted)}
+.logos b:nth-child(4n){color:var(--blue)}
+/* seta rabiscada */
+.rabisco path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:rabisco 3s ease infinite}
+.rabisco text{font:400 italic 22px var(--font-display);fill:var(--ink)}
+@keyframes rabisco{0%{stroke-dashoffset:300}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-300}}
+/* barra de progresso com brilho */
+.prog{width:220px}
+.prog .tr{height:14px;border:1.5px solid var(--ink);position:relative;overflow:hidden}
+.prog .tr b{position:absolute;inset:0;background:var(--blue);transform-origin:left;animation:prog 4s cubic-bezier(.6,0,.2,1) infinite}
+.prog .tr b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff99,transparent);animation:luzP 1.2s linear infinite}
+.prog span{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+@keyframes prog{0%{transform:scaleX(0)}70%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes luzP{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* título em pixels */
+.pix{display:grid;grid-template-columns:repeat(16,9px);gap:2px}
+.pix i{height:9px;background:var(--ink);opacity:0;animation:pix 4s steps(1) infinite}
+.pix i.az{background:var(--blue)}
+@keyframes pix{0%{opacity:0}30%,80%{opacity:1}90%,100%{opacity:0}}
+/* botão copiar */
+.cp{display:flex;align-items:center;border:1.5px solid var(--ink);font-size:12px}
+.cp code{padding:10px 12px}
+.cp b{padding:10px 12px;border-left:1.5px solid var(--ink);font-weight:400;min-width:96px;text-align:center}
+.cp b::before{content:"copiar";animation:cp 3s steps(1) infinite}
+@keyframes cp{0%{content:"copiar"}40%{content:"copiado ✓"}80%{content:"copiar"}}
+.cp:has(b) b{animation:cpBg 3s steps(1) infinite}
+@keyframes cpBg{40%{background:var(--blue)}80%{background:transparent}}

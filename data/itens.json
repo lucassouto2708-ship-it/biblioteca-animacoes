@@ -167,6 +167,153 @@
   "prompt": "Crie uma dock horizontal de ícones estilo macOS: ao passar o mouse, o ícone sob o cursor cresce bastante e os vizinhos crescem um pouco, calculado pela distância do mouse até o centro de cada ícone. Ícones alinhados pela base, transição suave ao sair. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
  },
  {
+  "id": "cult-tw",
+  "titulo": "Texto em máquina de escrever (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "texto",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/typewriter",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "tw",
+  "prompt": "Crie um título que é digitado letra por letra, com cursor vertical piscando na cor de acento; segura a frase completa, apaga e digita a próxima de uma lista de frases. Uma palavra-chave da frase em itálico na cor de acento. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-metal",
+  "titulo": "Botão metálico com reflexo (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "botão",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/metal-button",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "metal",
+  "prompt": "Crie um botão com acabamento de metal escovado: gradiente vertical prateado com linha de reflexo no meio que se desloca devagar em loop; no hover o reflexo segue a posição vertical do mouse e no clique o botão afunda 2px. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-neu",
+  "titulo": "Botão neumórfico que afunda (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "botão",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/neumorph-button",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "neu",
+  "prompt": "Crie um botão neumórfico na cor de fundo da página, com sombra clara de um lado e escura do outro (parecendo saltado). Ao clicar, as sombras viram internas (inset) e o botão parece afundar; o texto muda para a cor de acento. Funciona como toggle. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-dobra",
+  "titulo": "Cartão com canto dobrando (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "card",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/folded-card",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "dobra",
+  "prompt": "Crie um cartão com o canto superior direito dobrado como papel. No hover, a dobra cresce suavemente (animar o tamanho com @property) mostrando o verso na cor de acento. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-shift",
+  "titulo": "Cartões que trocam de lugar (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "card",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/shift-card",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "shift",
+  "prompt": "Crie dois cartões empilhados com leve deslocamento. Ao clicar (ou em loop), o da frente sai para o lado girando um pouco, passa para trás e o de trás vem para frente, com easing cubic-bezier(.7,0,.2,1). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-c3d",
+  "titulo": "Carrossel 3D girando (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "3d",
+   "carrossel",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/three-d-carousel",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "c3d",
+  "prompt": "Crie um carrossel 3D: 8 cartões dispostos em círculo (rotateY a cada 45° + translateZ) dentro de um container com perspective. Ele gira sozinho; arrastar com o mouse controla a rotação com inércia e o cartão da frente fica 100% opaco, os de trás mais apagados. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-logos",
+  "titulo": "Faixa de logos infinita (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "marquee",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/logo-carousel",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "logos",
+  "prompt": "Crie uma faixa horizontal de logos rolando em loop infinito sem emenda (lista duplicada e translateX -50%), com as bordas esmaecidas por mask-image. Pausa no hover; logos em cinza que ficam na cor do texto no hover. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-rabisco",
+  "titulo": "Seta rabiscada desenhando (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "svg",
+   "ilustração",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/squiggle-arrow",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "rabisco",
+  "prompt": "Crie uma seta desenhada à mão em SVG (caminho curvo com ponta) que se desenha sozinha usando stroke-dasharray/dashoffset quando entra na tela, apontando de um texto manuscrito para um botão. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-prog",
+  "titulo": "Barra de progresso com brilho (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "progresso",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/halo-progress",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "prog",
+  "prompt": "Crie uma barra de progresso retangular com preenchimento na cor de acento e um brilho que corre por cima sem parar. Mostrar porcentagem e texto de estado; expor setProgresso(0-100) com transição suave. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-pix",
+  "titulo": "Título aparecendo em pixels (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "texto",
+   "pixel",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/pixel-heading-word",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "pix",
+  "prompt": "Crie um título que se forma em blocos de pixel: cada letra é uma matriz de quadradinhos que acendem em ordem diagonal com pequeno atraso, montando a palavra; a última palavra na cor de acento. Gere as matrizes a partir de um mapa simples de letras. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
+  "id": "cult-cp",
+  "titulo": "Botão de copiar com confirmação (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "botão",
+   "código",
+   "cult ui"
+  ],
+  "fonte": "https://www.cult-ui.com/docs/components/copy-button",
+  "tweet": "https://github.com/nolly-studio/cult-ui",
+  "demo": "cp",
+  "prompt": "Crie um campo de comando (texto em mono) com botão 'copiar' grudado à direita. Ao clicar, copia para a área de transferência, o botão fica na cor de acento com 'copiado ✓' por 1,5s e volta. Com fallback para execCommand. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+ },
+ {
   "id": "st-toasts",
   "titulo": "Pilha de notificações (versão nossa)",
   "categoria": "componentes",

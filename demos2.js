@@ -15,5 +15,16 @@ window.DEMOS_EXTRA = (() => {
     holo: () => `<div class="holo"><small>Nº 027 · raro</small><span>L.</span></div>`,
     persiana: () => `<div class="persiana"><div class="janela-p">${rep(6, k => `<i style="top:${k * 10}px"></i>`)}</div><span class="estado-p"></span></div>`,
     parede: () => `<div class="parede">${rep(6, () => `<div class="coluna">${rep(8, () => '<i></i>')}</div>`)}</div>`,
+    tw: () => `<div class="tw">feito à <em>mão</em>.</div>`,
+    metal: () => `<div class="metal">[ comprar agora ] →</div>`,
+    neu: () => `<div class="neu">[ aperte ]</div>`,
+    dobra: () => `<div class="dobra">// nota<br>canto que dobra</div>`,
+    shift: () => `<div class="shift"><i>antes</i><i>depois</i></div>`,
+    c3d: () => `<div class="c3d">${rep(8, k => `<i style="transform:rotateY(${k*45}deg) translateZ(120px)"></i>`)}</div>`,
+    logos: () => { const l = ['acme', 'nóvo', 'kilo', 'orbe', 'pulso', 'vela', 'trama', 'grão']; const h = l.map(t => `<b>${t}</b>`).join(''); return `<div class="logos"><div>${h}${h}</div></div>`; },
+    rabisco: () => `<svg class="rabisco" viewBox="0 0 240 110" width="240"><text x="8" y="34">olha aqui</text><path d="M20 50 C 60 110, 120 20, 150 70 S 200 90, 220 60 M 206 52 L 221 60 L 210 74"/></svg>`,
+    prog: () => `<div class="prog"><div class="tr"><b></b></div><span>enviando arquivos_</span></div>`,
+    pix: () => { const m = ['0110100101101110','1000101010101000','1011101010101110','1001101010100010','0110100101101110']; return `<div class="pix">${m.map((r, y) => r.split('').map((c, x) => c === '1' ? `<i class="${x > 9 ? 'az' : ''}" style="animation-delay:${(x * .04 + y * .05).toFixed(2)}s"></i>` : '<i style="visibility:hidden"></i>').join('')).join('')}</div>`; },
+    cp: () => `<div class="cp"><code>npx criar-site</code><b></b></div>`,
   };
 })();
