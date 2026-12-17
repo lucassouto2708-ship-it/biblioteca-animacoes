@@ -177,7 +177,7 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/Y0urDumble/status/2119023461267833047",
-  "demo": "timeline"
+  "video": "https://video.twimg.com/amplify_video/2119020717698142208/vid/avc1/480x600/gpNGB4WKXr73ZTVp.mp4"
  },
  {
   "id": "edit-kit-astra",
@@ -200,19 +200,7 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/magdiel_rb/status/2127483539469848856",
-  "demo": "timeline"
- },
- {
-  "id": "tutorial-editar-video-claude",
-  "titulo": "Tutorial: editar vídeo com o Claude",
-  "categoria": "repos-skills",
-  "tags": [
-   "vídeo",
-   "tutorial"
-  ],
-  "fonte": null,
-  "tweet": "https://x.com/Matheusgobbi/status/2120299371984048471",
-  "demo": "timeline"
+  "video": "https://video.twimg.com/amplify_video/2127337158956744704/vid/avc1/640x360/mWCAfBqtzJwqSlsK.mp4"
  },
  {
   "id": "after-effects-mcp",

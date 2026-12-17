@@ -5,6 +5,9 @@
 .vivo{position:absolute;top:0;left:0;width:1280px;height:640px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
 .carregando{font:400 12px var(--font-ui);color:var(--muted)}
 
+/* vídeo do post rodando no card (servido pelo próprio X) */
+.clipe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050506}
+
 /* pastas */
 .pastas{display:flex;gap:18px}
 .pasta{position:relative;width:78px;height:58px;cursor:pointer}
