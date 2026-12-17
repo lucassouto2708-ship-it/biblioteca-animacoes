@@ -37,11 +37,14 @@ jobs:
 
       - name: Publicar
         if: success()
+        env:
+          TITULO: ${{ github.event.issue.title }}
+          NUM: ${{ github.event.issue.number }}
         run: |
           git config user.name "alexandria-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/itens.json
-          git diff --cached --quiet || git commit -m "${{ github.event.issue.title }} (issue #${{ github.event.issue.number }})"
+          git diff --cached --quiet || git commit -m "$TITULO (issue #$NUM)"
           git pull --rebase
           git push
 
