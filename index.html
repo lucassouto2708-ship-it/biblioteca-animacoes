@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demos.css">
 <style>
 :root{
   color-scheme:light;
@@ -69,7 +70,7 @@ h1 em,h2 em{color:var(--blue)}
 .janela{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:var(--border);font:400 12px var(--font-ui)}
 .janela .bolas{letter-spacing:1px}
 .janela .url{flex:1;background:var(--soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.preview{aspect-ratio:16/8;background:var(--soft);display:grid;place-items:center;position:relative}
+.preview{aspect-ratio:16/8;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden;text-decoration:none;color:var(--ink)}
 .preview .ini{font:400 64px/1 var(--font-display);font-style:italic;color:var(--blue)}
 .preview img{width:40px;height:40px;position:absolute;right:14px;bottom:14px;border:1px solid var(--line);background:#fff;padding:5px}
 .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -152,6 +153,38 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dominio=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return null}};
 
+const SEM_IFRAME=/github\.com|recordmee\.com/;
+const rep=(n,s)=>Array.from({length:n},(_,k)=>typeof s==='function'?s(k):s).join('');
+const DEMOS={
+  pastas:()=>`<div class="pastas">${['estudos','provas','noite'].map(t=>`<div class="pasta"><div class="fundo"></div><div class="folha"></div><div class="folha"></div><div class="frente"><span>${t}</span></div></div>`).join('')}</div>`,
+  slide:()=>`<div class="trilho"><div class="enche"></div><div class="txt">deslize para confirmar →</div><div class="botao">→</div></div>`,
+  pontos:()=>`<div class="pontos">${rep(9,'<i></i>')}</div><span class="estado">lendo_</span>`,
+  tiles:()=>`<div class="tiles">${rep(24,k=>`<i style="animation-delay:${((k%6)+Math.floor(k/6))*.08}s"></i>`)}</div>`,
+  transicao:()=>`<div class="painel a">antes</div><div class="painel b">depois<em>.</em></div>`,
+  like:()=>`<div class="like">${rep(6,'<i></i>')}♥</div>`,
+  kinetic:()=>`<div class="kinetic"><span>lança</span><span>o</span><span>filme</span></div>`,
+  bento:()=>`<div class="bento">${rep(5,'<i></i>')}</div>`,
+  formas:()=>`<div class="formas">${rep(4,'<i></i>')}</div>`,
+  timeline:()=>`<div class="timeline"><div class="tc">00:00:12:08</div><div class="cabeca"></div><div class="faixa-v"><b style="flex:3"></b><b class="az" style="flex:2"></b><b style="flex:4"></b><b class="az" style="flex:1"></b></div><div class="faixa-v audio"><b style="flex:5"></b><b style="flex:5"></b></div></div>`
+};
+function previa(i,link){
+  if(i.demo&&DEMOS[i.demo]) return `<div class="demo">${DEMOS[i.demo]()}</div>`;
+  if(link&&!SEM_IFRAME.test(link)) return `<div class="demo" data-vivo="${esc(link)}"><span class="carregando">carregando prévia_</span></div>`;
+  return `<span class="ini">${esc(i.titulo[0])}</span>`;
+}
+// carrega o site ao vivo só quando o card aparece na tela e descarrega quando sai
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  const box=e.target;
+  if(e.isIntersecting&&!box.querySelector('iframe')){
+    const f=document.createElement('iframe');
+    f.className='vivo';f.src=box.dataset.vivo;f.loading='lazy';f.tabIndex=-1;f.title='prévia';
+    f.setAttribute('sandbox','allow-scripts allow-same-origin');
+    f.style.transform=`scale(${box.clientWidth/1280})`;
+    box.appendChild(f);
+  }else if(!e.isIntersecting){box.querySelector('iframe')?.remove()}
+}),{rootMargin:'200px'});
+addEventListener('resize',()=>document.querySelectorAll('.vivo').forEach(f=>f.style.transform=`scale(${f.parentElement.clientWidth/1280})`));
+
 function chips(){
   $('#chips').innerHTML=Object.entries(CATS).map(([k,v])=>{
     const n=k==='todos'?itens.length:itens.filter(i=>i.categoria===k).length;
@@ -165,10 +198,7 @@ function render(){
     const dom=link?dominio(link):'x.com';
     return `<article class="card">
       <div class="janela"><span class="bolas">●○○</span><span class="url">${esc(dom)}</span><span>↗</span></div>
-      <div class="preview">
-        <span class="ini">${esc(i.titulo[0])}</span>
-        ${link?`<img src="https://www.google.com/s2/favicons?domain=${dom}&sz=64" alt="" loading="lazy">`:''}
-      </div>
+      <a class="preview" href="${esc(link||i.tweet)}" target="_blank" rel="noopener" aria-label="abrir ${esc(i.titulo)}">${previa(i,link)}</a>
       <div class="corpo">
         <span class="rotulo"><b>${String(n+1).padStart(2,'0')}</b> / ${CATS[i.categoria]}</span>
         <h3>${esc(i.titulo)}</h3>
@@ -179,6 +209,7 @@ function render(){
           <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ver post ↗</a>
         </div>
       </div></article>`}).join(''):'<p class="vazio">// nada encontrado_</p>';
+  document.querySelectorAll('[data-vivo]').forEach(b=>obs.observe(b));
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;chips();render()});
 $('#busca').addEventListener('input',render);

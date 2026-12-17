@@ -1,0 +1,88 @@
+/* Demos originais feitas à mão (paleta da marca). Cada uma vive dentro de .preview */
+.demo{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font-family:var(--font-ui)}
+
+/* prévia ao vivo do site */
+.vivo{position:absolute;top:0;left:0;width:1280px;height:640px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.carregando{font:400 12px var(--font-ui);color:var(--muted)}
+
+/* pastas */
+.pastas{display:flex;gap:18px}
+.pasta{position:relative;width:78px;height:58px;cursor:pointer}
+.pasta .fundo{position:absolute;inset:0;background:var(--ink);opacity:.85}
+.pasta .fundo::before{content:"";position:absolute;top:-8px;left:0;width:34px;height:10px;background:var(--ink);opacity:.85}
+.pasta .folha{position:absolute;left:8px;right:8px;height:44px;bottom:8px;background:var(--paper);border:1px solid var(--line);transition:transform .25s ease}
+.pasta .folha:nth-child(2){background:var(--blue)}
+.pasta .frente{position:absolute;inset:16px 0 0;background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(6px);border:1.5px solid var(--ink);transition:transform .25s ease}
+.pasta .frente span{position:absolute;left:6px;bottom:4px;font-size:9px}
+.pasta:hover .folha:nth-child(2),.card:hover .pasta:nth-child(2) .folha:nth-child(2){transform:translateY(-22px) rotate(-6deg)}
+.pasta:hover .folha:nth-child(3),.card:hover .pasta:nth-child(2) .folha:nth-child(3){transform:translateY(-14px) rotate(5deg)}
+.pasta:hover .frente,.card:hover .pasta:nth-child(2) .frente{transform:perspective(200px) rotateX(-14deg)}
+
+/* slide to confirm */
+.trilho{position:relative;width:200px;height:44px;border:1.5px solid var(--ink);background:var(--paper);overflow:hidden}
+.trilho .enche{position:absolute;inset:0;background:var(--blue);transform-origin:left;animation:encher 3s ease-in-out infinite}
+.trilho .txt{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.trilho .botao{position:absolute;top:3px;left:3px;width:36px;height:34px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;animation:deslizar 3s ease-in-out infinite}
+@keyframes deslizar{0%,10%{left:3px}55%,85%{left:calc(100% - 39px)}100%{left:3px}}
+@keyframes encher{0%,10%{transform:scaleX(0)}55%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+
+/* loader 9 pontos */
+.pontos{display:grid;grid-template-columns:repeat(3,12px);gap:8px}
+.pontos i{width:12px;height:12px;background:var(--ink);animation:ponto 1.6s ease-in-out infinite}
+.pontos i:nth-child(1){animation-delay:0s}.pontos i:nth-child(2){animation-delay:.1s}.pontos i:nth-child(3){animation-delay:.2s}
+.pontos i:nth-child(4){animation-delay:.7s}.pontos i:nth-child(5){animation-delay:.4s;background:var(--blue)}.pontos i:nth-child(6){animation-delay:.3s}
+.pontos i:nth-child(7){animation-delay:.6s}.pontos i:nth-child(8){animation-delay:.5s}.pontos i:nth-child(9){animation-delay:.4s}
+@keyframes ponto{0%,100%{transform:scale(.4);opacity:.3}40%{transform:scale(1);opacity:1}}
+.pontos+.estado{position:absolute;bottom:12px;font-size:11px;color:var(--muted)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,26px);gap:2px}
+.tiles i{height:26px;background:var(--ink);animation:virar 4s ease-in-out infinite}
+@keyframes virar{0%,20%{transform:rotateY(0);background:var(--ink)}35%,70%{transform:rotateY(180deg);background:var(--blue)}85%,100%{transform:rotateY(360deg);background:var(--ink)}}
+
+/* transição wipe */
+.painel{position:absolute;inset:0;display:grid;place-items:center;font:400 34px var(--font-display);font-style:italic}
+.painel.a{background:var(--soft);color:var(--ink)}
+.painel.b{background:var(--ink);color:var(--paper);clip-path:inset(0 100% 0 0);animation:wipe 3.2s cubic-bezier(.7,0,.2,1) infinite}
+.painel.b em{color:var(--blue)}
+@keyframes wipe{0%,15%{clip-path:inset(0 100% 0 0)}45%,65%{clip-path:inset(0 0 0 0)}95%,100%{clip-path:inset(0 0 0 100%)}}
+
+/* like microinteração */
+.like{position:relative;font-size:38px;color:var(--blue);animation:pulsar 1.8s ease-in-out infinite}
+.like i{position:absolute;left:50%;top:50%;width:6px;height:6px;background:var(--blue);animation:faisca 1.8s ease-out infinite}
+.like i:nth-child(1){--x:-34px;--y:-26px}.like i:nth-child(2){--x:34px;--y:-26px}.like i:nth-child(3){--x:-38px;--y:16px}
+.like i:nth-child(4){--x:38px;--y:16px}.like i:nth-child(5){--x:0;--y:-40px}.like i:nth-child(6){--x:0;--y:36px}
+@keyframes pulsar{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.35)}}
+@keyframes faisca{0%,10%{transform:translate(-50%,-50%) scale(0);opacity:1}45%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}100%{opacity:0}}
+
+/* kinetic type */
+.kinetic{font:400 40px/1 var(--font-display);letter-spacing:-.03em;display:flex;gap:4px;overflow:hidden}
+.kinetic span{display:inline-block;animation:subir 3s cubic-bezier(.2,.8,.2,1) infinite}
+.kinetic span:nth-child(2){animation-delay:.08s}.kinetic span:nth-child(3){animation-delay:.16s;color:var(--blue);font-style:italic}
+@keyframes subir{0%{transform:translateY(110%)}20%,75%{transform:translateY(0)}95%,100%{transform:translateY(-110%)}}
+
+/* bento montando */
+.bento{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,36px);gap:6px}
+.bento i{border:1.5px solid var(--ink);background:var(--paper);animation:montar 3.4s ease infinite}
+.bento i:nth-child(1){grid-column:span 2;background:var(--blue)}.bento i:nth-child(4){grid-column:span 2}
+.bento i:nth-child(2){animation-delay:.12s}.bento i:nth-child(3){animation-delay:.24s}.bento i:nth-child(4){animation-delay:.36s}
+@keyframes montar{0%{opacity:0;transform:translateY(24px)}20%,80%{opacity:1;transform:none}100%{opacity:0}}
+
+/* formas (libs de animação) */
+.formas{position:relative;width:220px;height:90px}
+.formas i{position:absolute;bottom:0;width:26px;height:26px;background:var(--ink);animation:quicar 1.4s cubic-bezier(.3,0,.3,1) infinite alternate}
+.formas i:nth-child(1){left:10px}.formas i:nth-child(2){left:70px;border-radius:50%;background:var(--blue);animation-delay:.2s}
+.formas i:nth-child(3){left:130px;animation-delay:.4s;clip-path:polygon(50% 0,100% 100%,0 100%)}.formas i:nth-child(4){left:184px;animation-delay:.6s}
+@keyframes quicar{to{transform:translateY(-60px) rotate(180deg)}}
+
+/* timeline de vídeo */
+.timeline{width:240px}
+.timeline .faixa-v{height:16px;margin-top:6px;display:flex;gap:3px}
+.timeline .faixa-v b{background:var(--ink);opacity:.85}.timeline .faixa-v b.az{background:var(--blue)}
+.timeline .faixa-v.audio b{height:8px;margin-top:4px;opacity:.35}
+.timeline .cabeca{position:relative;height:0}
+.timeline .cabeca::after{content:"";position:absolute;top:-4px;left:0;width:2px;height:52px;background:var(--blue);animation:play 3s linear infinite}
+.timeline .tc{font-size:11px;color:var(--muted);margin-bottom:4px}
+@keyframes play{to{left:100%}}
+
+@media (prefers-reduced-motion:reduce){.demo *{animation:none!important}}
