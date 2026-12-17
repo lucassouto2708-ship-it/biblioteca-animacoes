@@ -1,0 +1,33 @@
+name: "+ novo card"
+description: Cole o link de um post do X e o card é criado sozinho na biblioteca.
+title: "novo card"
+labels: ["novo-card"]
+body:
+  - type: input
+    id: tweet
+    attributes:
+      label: Link do post no X
+      placeholder: https://x.com/usuario/status/1234567890
+    validations:
+      required: true
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria
+      options:
+        - componentes
+        - efeitos
+        - repos-skills
+        - colecoes
+    validations:
+      required: true
+  - type: input
+    id: titulo
+    attributes:
+      label: Título do card (opcional)
+      description: Se deixar vazio, uso o começo do texto do post.
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (opcional)
+      placeholder: hover, 3d, scroll

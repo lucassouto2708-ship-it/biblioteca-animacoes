@@ -82,6 +82,7 @@ h1 em,h2 em{color:var(--blue)}
 .corpo h3{font:400 24px/1.15 var(--font-display);font-variation-settings:"SOFT" 50;letter-spacing:-.02em}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font:400 11px var(--font-ui);border:1px solid var(--line);padding:3px 8px;color:var(--muted)}
+.tags span.pendente{border:1px dashed var(--blue);color:var(--blue)}
 .cmd{font:400 12px var(--font-ui);background:var(--soft);padding:8px 10px;word-break:break-all;color:var(--muted)}
 .acoes{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:6px;font:400 13px var(--font-ui)}
 .acoes a{text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:2px;transition:color var(--ease),border-color var(--ease)}
@@ -228,7 +229,7 @@ function render(){
       <div class="corpo">
         <span class="rotulo"><b>${String(n+1).padStart(2,'0')}</b> / ${CATS[i.categoria]}</span>
         <h3>${esc(i.titulo)}</h3>
-        <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+        <div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}${i.prompt_pendente?'<span class="pendente">prompt pendente_</span>':''}</div>
         ${i.fonte&&!link?`<code class="cmd">$ ${esc(i.fonte)}</code>`:''}
         <div class="acoes">
           ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
