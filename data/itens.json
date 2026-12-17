@@ -1,5 +1,28 @@
 [
  {
+  "id": "x-2133546476580344163",
+  "titulo": "Vidro congelado que desembaça (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "glass",
+   "canvas",
+   "interação"
+  ],
+  "fonte": null,
+  "tweet": "https://x.com/amananimates/status/2133546476580344163",
+  "previa": "demos/vidro.html",
+  "video": "https://video.twimg.com/amplify_video/2133546383437352960/vid/avc1/576x360/WWg07xaggDMStDjP.mp4",
+  "prompt": "Crie um card de previsão do tempo em vidro congelado sobre uma paisagem de inverno ao entardecer. O vidro mostra o fundo borrado (blur ~14px) com uma textura de geada: cristais que se ramificam e pontinhos brancos. Ao passar o mouse, um pincel redondo e macio desembaça o vidro e revela o fundo nítido; nas bordas do rastro surgem gotinhas com brilho, que somem aos poucos, e a geada volta devagar. Faça tudo num <canvas>: paisagem nítida, versão borrada com a geada por cima, e uma máscara onde o pincel apaga com destination-out e que se recompõe a cada quadro. O texto do card fica em HTML por cima: temperatura grande, condição, gráfico de linha em SVG, hora e um alerta. Cursor circular próprio. Sem interação por 2,5s, o card se desembaça sozinho num caminho suave. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "Frosted glass is finally solved!\n\nThanks Claude",
+   "data": "2026-12-17T12:54:54.000Z"
+  },
+  "nossa_demo": "demos/vidro.html"
+ },
+ {
   "id": "x-2075640600951468078",
   "titulo": "criança feia pa krl",
   "categoria": "efeitos",
