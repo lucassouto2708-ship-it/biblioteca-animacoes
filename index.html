@@ -163,6 +163,40 @@ footer a:hover{color:var(--blue)}
 .cursor{animation:piscar 1s steps(1) infinite}
 @keyframes piscar{50%{opacity:0}}
 
+/* ===== visual simples (para leigos) ===== */
+:root.simples{--font-ui:"Inter",sans-serif;--font-display:"Inter",sans-serif;--border:1px solid var(--line);--shadow:0 2px 10px rgba(5,5,6,.07);--shadow-hover:0 10px 30px rgba(5,5,6,.12)}
+:root.simples.escuro{--shadow:0 2px 10px rgba(0,0,0,.5);--shadow-hover:0 10px 30px rgba(0,0,0,.6)}
+.simples .eyebrow,.simples .faixa,.simples .janela .bolas,.simples .janela .url,.simples .rotulo b,.simples .cursor{display:none}
+.simples h1{font-weight:600;letter-spacing:-.03em;font-size:clamp(34px,4.6vw,56px)}
+.simples h1 em{font-style:normal}
+.simples .hero{padding-top:64px;padding-bottom:28px}
+.simples .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;max-width:820px}
+.simples .passos div{background:var(--soft);border-radius:14px;padding:16px;font-size:14px;line-height:1.45}
+.simples .passos b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-bottom:8px}
+.passos{display:none}
+.simples .ferramentas{padding-top:20px}
+.simples .busca,.simples .chip,.simples .btn-sec,.simples .personal{border-radius:999px;font-size:14px}
+.simples .busca{padding:12px 18px}
+.simples .chip{padding:9px 16px;color:var(--ink)}
+.simples .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.simples .chip small{color:inherit;opacity:.7}
+.simples .card{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.simples .card.fixado{box-shadow:0 0 0 2px var(--blue)}
+.simples .card:hover{transform:translateY(-3px)}
+.simples .janela{border-bottom:0;justify-content:flex-end;padding:6px 10px;min-height:0}
+.simples .janela:not(:has(.adm)){display:none}
+.simples .corpo h3{font-weight:600;font-size:19px;line-height:1.3}
+.simples .rotulo{text-transform:capitalize;font-size:12px}
+.simples .tags span{border-radius:999px;font-size:11px}
+.simples .acoes{gap:10px;font-size:14px}
+.simples .acoes a,.simples .ver-video{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink)}
+.simples .acoes a:hover,.simples .ver-video:hover{border-color:var(--blue);color:var(--blue)}
+.simples .acoes a.prim{border-color:var(--blue);color:var(--blue)}
+.simples .copiar{border-radius:999px;padding:8px 16px;background:var(--blue);color:#fff;font-weight:500}
+.simples .copiar:hover{background:var(--ink)}
+.simples .ic,.simples .cmd{border-radius:10px}
+@media (max-width:640px){.simples .passos{grid-template-columns:1fr}}
+
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .hero{padding-top:70px;padding-bottom:40px}
@@ -179,7 +213,7 @@ footer a:hover{color:var(--blue)}
 <header class="topo">
   <div class="wrap">
     <a class="logo" href="https://lucassouto2708-ship-it.github.io/lucas-souto-sites" target="_blank" rel="noopener">&gt; lucas_souto<span>.sites</span></a>
-    <button class="btn-sec" id="tema" type="button">[ modo escuro ]</button>
+    <div style="display:flex;gap:8px"><button class="btn-sec" id="visual" type="button">[ visual simples ]</button><button class="btn-sec" id="tema" type="button">[ modo escuro ]</button></div>
   </div>
 </header>
 
@@ -188,6 +222,7 @@ footer a:hover{color:var(--blue)}
     <p class="eyebrow">// <b>alexandria</b> · biblioteca de animações</p>
     <h1>Referências que fazem um site ser <em>lembrado</em>.</h1>
     <p class="lead">Componentes, efeitos, repositórios e coleções de design, escolhidos a dedo. Bateu o olho, clicou, tá na fonte.</p>
+    <div class="passos"><div><b>1</b>Escolha uma animação que você gostou. Ela já aparece se mexendo no cartão.</div><div><b>2</b>Clique em <strong>Copiar instruções</strong>. O texto vai para a sua área de transferência.</div><div><b>3</b>Cole no Claude ou no ChatGPT e peça para colocar no seu site.</div></div>
   </section>
 
   <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa"></div></div>
@@ -478,7 +513,24 @@ modal.addEventListener('close',()=>player.src='about:blank');
 const raiz=document.documentElement,btn=$('#tema');
 function tema(escuro){raiz.classList.toggle('escuro',escuro);btn.textContent=escuro?'[ modo claro ]':'[ modo escuro ]';localStorage.setItem('tema',escuro?'escuro':'claro')}
 tema(localStorage.getItem('tema')?localStorage.getItem('tema')==='escuro':matchMedia('(prefers-color-scheme: dark)').matches);
-btn.onclick=()=>tema(!raiz.classList.contains('escuro'));
+btn.onclick=()=>{tema(!raiz.classList.contains('escuro'));traduz(document.querySelector('.topo'))};
+// ===== visual simples: troca o visual e deixa os textos fáceis =====
+const TROCA={'[ copiar prompt ]':'Copiar instruções','copiado ✓':'Copiado ✓','> ver post ↗':'Ver no X','> nossa demo ↗':'Testar ao vivo','> inspiração ↗':'Ver original','> ver demo ↗':'Abrir demonstração','> abrir fonte ↗':'Abrir site','> ver repo ↗':'Ver no GitHub','[ ▶ vídeo ]':'▶ Assistir vídeo','[ ver ícones ] →':'Ver ícones','[ todos ]':'Todos','[ componentes ]':'Peças de site','[ efeitos ]':'Efeitos','[ repos & skills ]':'Ferramentas','[ coleções ]':'Listas de sites','[ ícones ]':'Ícones','[ editar ]':'Editar','[ fixar ]':'Fixar','[ desafixar ]':'Desafixar','prompt pendente_':'instruções em breve','[ fixado ]':'· Fixado','[ modo escuro ]':'Modo escuro','[ modo claro ]':'Modo claro'};
+const ORIG={};
+function traduz(raiz){if(!document.documentElement.classList.contains('simples'))return;
+  [raiz,...raiz.querySelectorAll('button,a,.tags span,.selo-fixo')].filter(el=>el.matches&&el.matches('button,a,.tags span,.selo-fixo')).forEach(el=>{if(el.children.length&&!el.matches('.chip'))return;
+    const n=[...el.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(!n)return;const v=n.nodeValue.trim();if(TROCA[v]){n.nodeValue=TROCA[v];}});
+  raiz.querySelectorAll('.rotulo').forEach(r=>r.childNodes.forEach(x=>{if(x.nodeType===3)x.nodeValue=x.nodeValue.replace(/^\s*\/\s*/,'')}))}
+const visBtn=document.getElementById('visual');
+function visual(simples){document.documentElement.classList.toggle('simples',simples);localStorage.setItem('visual',simples?'simples':'original');
+  visBtn.textContent=simples?'Visual original':'[ visual simples ]';
+  document.querySelector('.busca').placeholder=simples?'Buscar animação, efeito ou ferramenta…':'> buscar por nome ou tag_';
+  if(simples)traduz(document.body);else if(window._renderOk)location.reload()}
+new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1?traduz(n):n.parentElement&&traduz(n.parentElement)))).observe(document.body,{childList:true,subtree:true,characterData:false});
+const qv=new URLSearchParams(location.search).get('visual');
+visual(qv?qv==='simples':localStorage.getItem('visual')==='simples');window._renderOk=true;
+visBtn.onclick=()=>visual(!document.documentElement.classList.contains('simples'));
+
 
 const frase=['componentes','efeitos visuais','repositórios','skills de motion','coleções de design','feito à mão'].map(t=>`<span>${t}</span><i>✦</i>`).join('');
 $('#faixa').innerHTML=frase+frase+frase+frase;
