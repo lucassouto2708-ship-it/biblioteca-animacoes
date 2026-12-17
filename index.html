@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="demos2.css">
 <script src="demos2.js"></script>
 <script src="icones.js"></script>
+<script src="marcas.js"></script>
 <style>
 :root{
   color-scheme:light;
@@ -126,6 +127,11 @@ button.preview{border:0;border-bottom:var(--border);width:100%;cursor:pointer;fo
 .ic svg{transition:transform var(--ease)}
 .ic:hover{background:var(--soft)}.ic:hover svg{transform:translateY(-3px)}
 .ic.ok{background:var(--blue);color:#050506}.ic.ok span{color:#050506}.ic.ok .az{stroke:#050506}
+.ic.marca i{width:28px;height:28px;background:var(--cor);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;transition:transform var(--ease)}
+:root.escuro .ic.marca i{background:var(--ink)}
+:root.escuro .ic.marca:hover i{background:var(--cor)}
+.ic.marca:hover i{transform:translateY(-3px)}
+.ic-marcas{margin-top:48px}.ic-marcas a{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){.ic-mini svg{animation:none}}
 .vazio{font:400 14px var(--font-ui);color:var(--muted);padding:40px 0}
 
@@ -216,7 +222,16 @@ function galeriaIcones(q){
   const lista=(window.ICONES||[]).filter(([n])=>!q||n.includes(q));
   return `<div class="icones-galeria">
     <p class="ic-info">// ${lista.length} ícones desenhados à mão · grade 24px · traço 1.5 · clique para copiar o svg_</p>
-    <div class="ic-grade">${lista.map(([n,s],k)=>`<button class="ic" type="button" data-k="${(window.ICONES).findIndex(x=>x[0]===n)}" title="copiar ${esc(n)}">${svgIcone(s,28)}<span>${esc(n)}</span></button>`).join('')}</div></div>`;
+    <div class="ic-grade">${lista.map(([n,s],k)=>`<button class="ic" type="button" data-k="${(window.ICONES).findIndex(x=>x[0]===n)}" title="copiar ${esc(n)}">${svgIcone(s,28)}<span>${esc(n)}</span></button>`).join('')}</div>
+    ${galeriaMarcas(q)}</div>`;
+}
+// logos de marca (Simple Icons, CC0) carregados do CDN; clique copia o svg já na cor da marca
+const urlMarca=s=>`https://cdn.jsdelivr.net/npm/simple-icons@${window.MARCAS_VERSAO}/icons/${s}.svg`;
+function galeriaMarcas(q){
+  const lista=(window.MARCAS||[]).filter(([s,t])=>!q||(s+' '+t).toLowerCase().includes(q));
+  if(!lista.length)return '';
+  return `<p class="ic-info ic-marcas">// ${lista.length} logos de marca · cor oficial · clique para copiar o svg · <a href="https://simpleicons.org" target="_blank" rel="noopener">simple icons ↗</a>_</p>
+    <div class="ic-grade">${lista.map(([s,t,cor])=>`<button class="ic marca" type="button" data-slug="${esc(s)}" data-cor="${esc(cor)}" title="copiar ${esc(t)}" style="--cor:${esc(cor)}"><i style="-webkit-mask-image:url(${urlMarca(s)});mask-image:url(${urlMarca(s)})"></i><span>${esc(t.toLowerCase())}</span></button>`).join('')}</div>`;
 }
 let itens=[],cat='todos';
 const $=s=>document.querySelector(s);
@@ -279,7 +294,7 @@ addEventListener('resize',()=>document.querySelectorAll('.vivo').forEach(f=>f.st
 
 function chips(){
   $('#chips').innerHTML=Object.entries(CATS).map(([k,v])=>{
-    const n=k==='todos'?itens.length:k==='icones'?(window.ICONES||[]).length:itens.filter(i=>i.categoria===k).length;
+    const n=k==='todos'?itens.length:k==='icones'?(window.ICONES||[]).length+(window.MARCAS||[]).length:itens.filter(i=>i.categoria===k).length;
     return `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">[ ${v} ]<small>${n}</small></button>`}).join('');
 }
 function render(){
@@ -292,8 +307,8 @@ function render(){
       <button class="preview ir-icones" type="button" aria-label="ver ícones"><div class="demo"><div class="ic-mini">${ic.slice(0,12).map(([,s])=>svgIcone(s,26)).join('')}</div></div></button>
       <div class="corpo">
         <span class="rotulo"><b>✦</b> / ícones</span>
-        <h3>Pacote de ícones Alexandria (${ic.length})</h3>
-        <div class="tags"><span>svg</span><span>24px</span><span>arquivos</span><span>interface</span><span>motion</span></div>
+        <h3>Pacote de ícones Alexandria (${ic.length} + ${(window.MARCAS||[]).length} marcas)</h3>
+        <div class="tags"><span>svg</span><span>24px</span><span>interface</span><span>motion</span><span>logos de marca</span></div>
         <div class="acoes"><button class="copiar ir-icones" type="button">[ ver ícones ] →</button></div>
       </div></article>`:'';
   $('#grade').innerHTML=cardIcones+(lista.length?lista.map((i,n)=>{
@@ -325,7 +340,11 @@ $('#busca').addEventListener('input',render);
 $('#grade').addEventListener('click',async e=>{
   if(e.target.closest('.ir-icones')){cat='icones';chips();render();$('.ferramentas').scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('.ic');if(!b)return;
-  const svg=svgCopia(window.ICONES[+b.dataset.k][1]);
+  let svg;
+  if(b.dataset.slug){
+    try{svg=(await (await fetch(urlMarca(b.dataset.slug))).text()).replace('<svg ',`<svg fill="${b.dataset.cor}" width="24" height="24" `)}
+    catch{return}
+  }else svg=svgCopia(window.ICONES[+b.dataset.k][1]);
   try{await navigator.clipboard.writeText(svg)}
   catch{const t=document.createElement('textarea');t.value=svg;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
   const s=b.querySelector('span'),n=s.textContent;s.textContent='copiado ✓';b.classList.add('ok');
