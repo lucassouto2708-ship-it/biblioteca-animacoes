@@ -8,7 +8,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/roger_ffc/status/2075640600951468078",
-  "prompt_pendente": true
+  "prompt_pendente": true,
+  "post": {
+   "nome": "roger",
+   "usuario": "roger_ffc",
+   "avatar": "https://pbs.twimg.com/profile_images/1826055315030224896/tjxF0SzA_normal.jpg",
+   "texto": "fui na festa junina da minha sobrinha e caraca as crianças Estão mt feias . Aquelas feias que dá vontade de beliscar. Deus é mais parem d fazer filho",
+   "data": "2026-07-10"
+  }
  },
  {
   "id": "scrolltide-components",
@@ -21,7 +28,14 @@
   ],
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "video": "https://video.twimg.com/amplify_video/2133362180162781184/vid/avc1/576x360/ed5MCalPIXRD896m.mp4"
+  "video": "https://video.twimg.com/amplify_video/2133362180162781184/vid/avc1/576x360/ed5MCalPIXRD896m.mp4",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "demo-cracha",
@@ -36,7 +50,14 @@
   "fonte": "https://lucassouto2708-ship-it.github.io/biblioteca-animacoes/demos/cracha.html",
   "previa": "demos/cracha.html",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
-  "prompt": "Crie um hero de tela cheia com fundo escuro e grade fina. Embaixo, o nome da pessoa gigante (serifa, ~17vw, segunda palavra em itálico na cor de acento) cortado pela borda inferior. No topo, logo à esquerda e botão [ menu ] à direita. À esquerda um selo pequeno com texto em mono; à direita uma bio curta alinhada à direita. No centro, um crachá de acrílico pendurado por um cordão vertical que vem do topo: cartão 240x340 com vidro fosco (backdrop-filter), borda translúcida, reflexo de luz que corre, foto/inicial, nome, cargo e código de barras; verso com o logo. Física: o crachá balança como pêndulo, gira no próprio eixo e tende a voltar mostrando a frente, inclina seguindo o mouse e pode ser arrastado (arrastar dá impulso no balanço e no giro). Loop com requestAnimationFrame. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um hero de tela cheia com fundo escuro e grade fina. Embaixo, o nome da pessoa gigante (serifa, ~17vw, segunda palavra em itálico na cor de acento) cortado pela borda inferior. No topo, logo à esquerda e botão [ menu ] à direita. À esquerda um selo pequeno com texto em mono; à direita uma bio curta alinhada à direita. No centro, um crachá de acrílico pendurado por um cordão vertical que vem do topo: cartão 240x340 com vidro fosco (backdrop-filter), borda translúcida, reflexo de luz que corre, foto/inicial, nome, cargo e código de barras; verso com o logo. Física: o crachá balança como pêndulo, gira no próprio eixo e tende a voltar mostrando a frente, inclina seguindo o mouse e pode ser arrastado (arrastar dá impulso no balanço e no giro). Loop com requestAnimationFrame. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "demo-pastas",
@@ -50,7 +71,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "pastas",
-  "prompt": "Crie 3 pastas lado a lado com aba no topo. Cada pasta tem duas folhas dentro (uma clara, uma na cor de acento) e uma frente de vidro fosco com o nome. No hover a frente inclina para trás em 3D (perspective + rotateX) e as folhas sobem girando levemente para lados opostos. Transição 0.25s ease. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie 3 pastas lado a lado com aba no topo. Cada pasta tem duas folhas dentro (uma clara, uma na cor de acento) e uma frente de vidro fosco com o nome. No hover a frente inclina para trás em 3D (perspective + rotateX) e as folhas sobem girando levemente para lados opostos. Transição 0.25s ease. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "demo-slide",
@@ -64,7 +92,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "slide",
-  "prompt": "Crie um botão 'deslize para confirmar': trilho retangular com texto central e um puxador quadrado à esquerda. Ao arrastar o puxador (pointer events), o fundo vai sendo preenchido com a cor de acento atrás dele; se soltar antes do fim, volta com transição; se chegar ao fim, trava, mostra 'confirmado ✓' e dispara um evento. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um botão 'deslize para confirmar': trilho retangular com texto central e um puxador quadrado à esquerda. Ao arrastar o puxador (pointer events), o fundo vai sendo preenchido com a cor de acento atrás dele; se soltar antes do fim, volta com transição; se chegar ao fim, trava, mostra 'confirmado ✓' e dispara um evento. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "demo-loader",
@@ -77,7 +112,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "pontos",
-  "prompt": "Crie um loader de 9 pontos quadrados numa grade 3x3. Cada ponto pulsa (scale e opacidade) com atrasos diferentes formando uma onda em espiral; o ponto central usa a cor de acento. Abaixo, um texto de estado em mono que troca entre 'lendo_', 'pensando_', 'escrevendo_' a cada 2s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um loader de 9 pontos quadrados numa grade 3x3. Cada ponto pulsa (scale e opacidade) com atrasos diferentes formando uma onda em espiral; o ponto central usa a cor de acento. Abaixo, um texto de estado em mono que troca entre 'lendo_', 'pensando_', 'escrevendo_' a cada 2s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "demo-tiles",
@@ -91,7 +133,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "tiles",
-  "prompt": "Crie uma imagem dividida em grade de 6x4 blocos. Em loop, os blocos viram em 3D (rotateY) em diagonal, um atrás do outro, revelando a próxima imagem no verso. Use animation-delay calculado pela linha e coluna. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma imagem dividida em grade de 6x4 blocos. Em loop, os blocos viram em 3D (rotateY) em diagonal, um atrás do outro, revelando a próxima imagem no verso. Use animation-delay calculado pela linha e coluna. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "cult-ilha",
@@ -335,7 +384,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "toasts",
-  "prompt": "Crie uma pilha de notificações: a mais nova entra por baixo, as anteriores sobem, diminuem de escala e perdem opacidade, mostrando só uma tira de cada (até 3). No hover a pilha se abre mostrando todas inteiras. Cada notificação tem um quadradinho na cor de acento e some sozinha após 5s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma pilha de notificações: a mais nova entra por baixo, as anteriores sobem, diminuem de escala e perdem opacidade, mostrando só uma tira de cada (até 3). No hover a pilha se abre mostrando todas inteiras. Cada notificação tem um quadradinho na cor de acento e some sozinha após 5s. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "st-carteira",
@@ -348,7 +404,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "carteira",
-  "prompt": "Crie uma carteira de passes (embarque, ingresso, cartão) empilhados mostrando só a faixa do topo de cada um. No hover eles se espaçam em leque vertical; ao clicar em um, ele sobe e abre inteiro enquanto os outros descem. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma carteira de passes (embarque, ingresso, cartão) empilhados mostrando só a faixa do topo de cada um. No hover eles se espaçam em leque vertical; ao clicar em um, ele sobe e abre inteiro enquanto os outros descem. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "st-flap",
@@ -361,7 +424,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "flap",
-  "prompt": "Crie um letreiro split-flap de estação: cada letra numa placa escura com uma linha horizontal no meio. Ao trocar a palavra, cada placa gira a metade de cima para baixo (rotateX) passando por letras aleatórias até parar na certa, com atraso entre placas. Expor setTexto('...'). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um letreiro split-flap de estação: cada letra numa placa escura com uma linha horizontal no meio. Ao trocar a palavra, cada placa gira a metade de cima para baixo (rotateX) passando por letras aleatórias até parar na certa, com atraso entre placas. Expor setTexto('...'). Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "st-holo",
@@ -374,7 +444,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "holo",
-  "prompt": "Crie uma carta colecionável holográfica: ela inclina em 3D seguindo o mouse (rotateX/rotateY pelo ponto do cursor) e um brilho em faixa diagonal desliza pela superfície conforme a inclinação. Sem mouse, balança devagar sozinha. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma carta colecionável holográfica: ela inclina em 3D seguindo o mouse (rotateX/rotateY pelo ponto do cursor) e um brilho em faixa diagonal desliza pela superfície conforme a inclinação. Sem mouse, balança devagar sozinha. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "st-persiana",
@@ -387,7 +464,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "persiana",
-  "prompt": "Crie um switch de 'modo foco' cujo trilho é uma janela com persiana: ao ligar, as lâminas descem e fecham uma a uma (scaleY com atraso) escurecendo a janela; ao desligar, abrem de novo. Rótulo ao lado troca 'foco: on/off'. Acessível como role='switch'. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie um switch de 'modo foco' cujo trilho é uma janela com persiana: ao ligar, as lâminas descem e fecham uma a uma (scaleY com atraso) escurecendo a janela; ao desligar, abrem de novo. Rótulo ao lado troca 'foco: on/off'. Acessível como role='switch'. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "st-parede",
@@ -400,7 +484,14 @@
   "fonte": "https://scrolltide.co/components",
   "tweet": "https://x.com/amananimates/status/2133362264380170335",
   "demo": "parede",
-  "prompt": "Crie uma parede de imagens em colunas, inclinada em 3D (perspective, rotateX e rotateZ leves). Colunas pares rolam para cima e ímpares para baixo, em loop infinito sem emenda (conteúdo duplicado e translateY -50%). Velocidade diminui no hover. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português."
+  "prompt": "Crie uma parede de imagens em colunas, inclinada em 3D (perspective, rotateX e rotateZ leves). Colunas pares rolam para cima e ímpares para baixo, em loop infinito sem emenda (conteúdo duplicado e translateY -50%). Velocidade diminui no hover. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "The smoothest UI I've seen this year\n\nhttps://t.co/QU8JsMYhAT",
+   "data": "2026-12-17"
+  }
  },
  {
   "id": "ivan-transition",
@@ -411,7 +502,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/ivanboroja/status/2132486781241282925",
-  "video": "https://video.twimg.com/amplify_video/2132486609300045824/vid/avc1/684x360/epv2aTRis1TeIT-A.mp4"
+  "video": "https://video.twimg.com/amplify_video/2132486609300045824/vid/avc1/684x360/epv2aTRis1TeIT-A.mp4",
+  "post": {
+   "nome": "Ivan Boroja",
+   "usuario": "ivanboroja",
+   "avatar": "https://pbs.twimg.com/profile_images/2030314601737297921/7LjfKHrn_normal.jpg",
+   "texto": "This transition is one of the coolest things i shipped recently",
+   "data": "2026-12-14"
+  }
  },
  {
   "id": "cutout-ui",
@@ -423,7 +521,14 @@
   ],
   "fonte": "https://cutout-ui.vercel.app",
   "tweet": "https://x.com/crtvTeknologist/status/2131889164475867177",
-  "video": "https://video.twimg.com/amplify_video/2131889131508670464/vid/avc1/640x360/xDmVhHNBAXabMR-C.mp4"
+  "video": "https://video.twimg.com/amplify_video/2131889131508670464/vid/avc1/640x360/xDmVhHNBAXabMR-C.mp4",
+  "post": {
+   "nome": "FinkTheArtist",
+   "usuario": "crtvTeknologist",
+   "avatar": "https://pbs.twimg.com/profile_images/2118116898822914048/v7KtqBqf_normal.jpg",
+   "texto": "I just open sourced Cutout, a collection of 12 web components inspired by the menus in Persona 5.\n\nI wanted to see how much personality I could give everyday UI interactions.\n\nI may have gotten a little carried away with the undo button.\n\nhttps://t.co/v9jhxqcAsF",
+   "data": "2026-12-12"
+  }
  },
  {
   "id": "microinteracoes-guanmo",
@@ -435,7 +540,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/guanmo_ai/status/2124714808779972850",
-  "video": "https://video.twimg.com/amplify_video/2124527917980065792/vid/avc1/480x600/peW1YurPjGrjC_lg.mp4"
+  "video": "https://video.twimg.com/amplify_video/2124527917980065792/vid/avc1/480x600/peW1YurPjGrjC_lg.mp4",
+  "post": {
+   "nome": "观默",
+   "usuario": "guanmo_ai",
+   "avatar": "https://pbs.twimg.com/profile_images/2097326344552202241/H4M-WYFm_normal.jpg",
+   "texto": "建议直接抄作业！全新顶级 UI微交互动效合集（第 4 期）⚡️\n\n当物理法则遇上极简美学，每一次点击都有了生命：\nPaper Plane / Swipe Confirm / Download Ring / Checklist...\n\n丝滑的缓动轨迹 + 极具巧思的动态隐喻，每一帧都自带呼吸感\n\n好产品的灵魂，就栖居在这些转瞬即逝的微光里 ✨",
+   "data": "2026-11-23"
+  }
  },
  {
   "id": "ditther",
@@ -448,7 +560,14 @@
   ],
   "fonte": "https://ditther.com",
   "tweet": "https://x.com/blurrhaus/status/2133114188453290481",
-  "video": "https://video.twimg.com/amplify_video/2133113769073283072/vid/avc1/540x360/wCvwV6Vur5emSVud.mp4"
+  "video": "https://video.twimg.com/amplify_video/2133113769073283072/vid/avc1/540x360/wCvwV6Vur5emSVud.mp4",
+  "post": {
+   "nome": "Blurr",
+   "usuario": "blurrhaus",
+   "avatar": "https://pbs.twimg.com/profile_images/2123169997296189441/4MOEdGIx_normal.jpg",
+   "texto": "Ditther 3D ASCII is here 🪼\n\nAnimated 3D models, drawn in characters.\n\n→ 21 3D models\n→ 12 styles\n→ your own logo, word or photo\n→ seamless 60fps loops\n→ copy any frame as text\n\nPress Space. Watch it change.\nhttps://t.co/LUFyO8hA51",
+   "data": "2026-12-16"
+  }
  },
  {
   "id": "cinetic",
@@ -461,7 +580,14 @@
   ],
   "fonte": "https://github.com/Leonxlnx/cinetic",
   "tweet": "https://x.com/LexnLin/status/2133244779928703325",
-  "video": "https://video.twimg.com/amplify_video/2133242544754434049/vid/avc1/640x360/D-v9qTByB-URLnQ9.mp4"
+  "video": "https://video.twimg.com/amplify_video/2133242544754434049/vid/avc1/640x360/D-v9qTByB-URLnQ9.mp4",
+  "post": {
+   "nome": "Leon Lin",
+   "usuario": "LexnLin",
+   "avatar": "https://pbs.twimg.com/profile_images/2030215945751248896/UIEzJ9Vq_normal.jpg",
+   "texto": "I used Cinetic v3 to make this launch video.\n\nJust give your agent a prompt or a brief and get a film in code.",
+   "data": "2026-12-16"
+  }
  },
  {
   "id": "stageshow",
@@ -473,7 +599,14 @@
   ],
   "fonte": "npx skills add benjitaylor/skills --skill stageshow",
   "tweet": "https://x.com/benjitaylor/status/2116593247854453244",
-  "video": "https://video.twimg.com/amplify_video/2116591037816971264/vid/avc1/514x360/TO75-pXklE2m-Jl_.mp4"
+  "video": "https://video.twimg.com/amplify_video/2116591037816971264/vid/avc1/514x360/TO75-pXklE2m-Jl_.mp4",
+  "post": {
+   "nome": "Benji Taylor",
+   "usuario": "benjitaylor",
+   "avatar": "https://pbs.twimg.com/profile_images/1485350275372048384/FwGgXuTk_normal.png",
+   "texto": "Stageshow: a skill that helps your agent make better faux UI stills, animations, bento grids, and more. \n\nnpx skills add benjitaylor/skills --skill stageshow",
+   "data": "2026-10-31"
+  }
  },
  {
   "id": "scrolltide-ai-skill",
@@ -485,7 +618,14 @@
   ],
   "fonte": "https://scrolltide.co",
   "tweet": "https://x.com/amananimates/status/2130557239794794876",
-  "video": "https://video.twimg.com/amplify_video/2130556018749067264/vid/avc1/606x360/VXWpU2IL4qmdLJIo.mp4"
+  "video": "https://video.twimg.com/amplify_video/2130556018749067264/vid/avc1/606x360/VXWpU2IL4qmdLJIo.mp4",
+  "post": {
+   "nome": "Aman Singh",
+   "usuario": "amananimates",
+   "avatar": "https://pbs.twimg.com/profile_images/2097892612330127360/2AzTFKeJ_normal.jpg",
+   "texto": "Nano Banana 3 + Claude is an insane upgrade for web design\n\ngoodbye figma. goodbye webflow.\n\nNano Banana 3 makes the visuals, Claude turns them into a live site\n\ni open sourced the skill that teaches Claude how ↓\n\nskill - https://t.co/GPkvjqATY0\n\nlibrary -",
+   "data": "2026-12-09"
+  }
  },
  {
   "id": "repos-animacao-agentes",
@@ -497,7 +637,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/Hartdrawss/status/2131758675211468849",
-  "video": "https://video.twimg.com/ext_tw_video/2131758657847095296/pu/vid/avc1/480x360/IrQRGjQOZ9bwmeEF.mp4?tag=12"
+  "video": "https://video.twimg.com/ext_tw_video/2131758657847095296/pu/vid/avc1/480x360/IrQRGjQOZ9bwmeEF.mp4?tag=12",
+  "post": {
+   "nome": "Harshil Tomar",
+   "usuario": "Hartdrawss",
+   "avatar": "https://pbs.twimg.com/profile_images/2117585082869530624/qygcHEJr_normal.jpg",
+   "texto": "GOATED open-source animation repos for AI agents:\n\n1. https://t.co/YYW6uI2ZQo\n2. https://t.co/kNONL3uBZV\n3. https://t.co/KNqaM70ifl\n4. https://t.co/xsYCfRCRTG\n5. https://t.co/NsDlUbNsex\n6. https://t.co/1WxxUzV1bw\n7. https://t.co/r4d5x6Wh93\n8. https://t.co/Qt60VIUBN1\n9.",
+   "data": "2026-12-12"
+  }
  },
  {
   "id": "openmotion-skill",
@@ -509,7 +656,14 @@
   ],
   "fonte": "https://gabrielzim.com.br",
   "tweet": "https://x.com/ogabezim/status/2124244025255297310",
-  "video": "https://video.twimg.com/amplify_video/2124036145830903809/vid/avc1/480x852/jNbcVhdc8BvaM_AP.mp4"
+  "video": "https://video.twimg.com/amplify_video/2124036145830903809/vid/avc1/480x852/jNbcVhdc8BvaM_AP.mp4",
+  "post": {
+   "nome": "Gabriel Zim → DougBot.app",
+   "usuario": "ogabezim",
+   "avatar": "https://pbs.twimg.com/profile_images/2113224259958923265/d0BAC62p_normal.jpg",
+   "texto": "Como eu sei que tem gente que não sabe direcionar bem sua IA pra criar vídeos assim, segue a skill 4free desse vídeo:\n\nhttps://t.co/icuBkeIfyW\n\nDropa o follow e me marca quando fizer o seu",
+   "data": "2026-11-21"
+  }
  },
  {
   "id": "hyperframes-reverse",
@@ -521,7 +675,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/Y0urDumble/status/2119023461267833047",
-  "video": "https://video.twimg.com/amplify_video/2119020717698142208/vid/avc1/480x600/gpNGB4WKXr73ZTVp.mp4"
+  "video": "https://video.twimg.com/amplify_video/2119020717698142208/vid/avc1/480x600/gpNGB4WKXr73ZTVp.mp4",
+  "post": {
+   "nome": "Dumble",
+   "usuario": "Y0urDumble",
+   "avatar": "https://pbs.twimg.com/profile_images/2103962793485475840/yB2v8EZQ_normal.jpg",
+   "texto": "Video editors are cooked. Claude Opus 5.5 just learned to steal any video you show it...\n\nhyperframes just dropped /reverse-any-video. plus 10,000+ music tracks, sfx, 75,000+ stock images and tts. free\n\nthis is the 3D + video skill stack i pair it with:\n\nVIDEO\n┣ hyperframes ·",
+   "data": "2026-11-07"
+  }
  },
  {
   "id": "edit-kit-astra",
@@ -532,7 +693,14 @@
    "edit"
   ],
   "fonte": "https://sauce.maubaron.com/r/edits",
-  "tweet": "https://x.com/0xtobiet_/status/2131987934261723388"
+  "tweet": "https://x.com/0xtobiet_/status/2131987934261723388",
+  "post": {
+   "nome": "𝗧𝗼𝗯𝗶",
+   "usuario": "0xtobiet_",
+   "avatar": "https://pbs.twimg.com/profile_images/2061662353523892224/45Q0jKaP_normal.jpg",
+   "texto": "this is f**cking insane\n\nthese edits pulled 752M views combined, with none below 24M all made with gpt 6.3 Astra \n\nhere's the prompt + skill you need to recreate them \nhttps://t.co/bblahj0TO6\n\nbookmark &amp; thank me later",
+   "data": "2026-12-13"
+  }
  },
  {
   "id": "video-agencia-ffmpeg",
@@ -544,7 +712,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/magdiel_rb/status/2127483539469848856",
-  "video": "https://video.twimg.com/amplify_video/2127337158956744704/vid/avc1/640x360/mWCAfBqtzJwqSlsK.mp4"
+  "video": "https://video.twimg.com/amplify_video/2127337158956744704/vid/avc1/640x360/mWCAfBqtzJwqSlsK.mp4",
+  "post": {
+   "nome": "Magdiel Silva → IA na Prática",
+   "usuario": "magdiel_rb",
+   "avatar": "https://pbs.twimg.com/profile_images/2065241054866010112/NpHV8Zhn_normal.jpg",
+   "texto": "Esse vídeo parece de agência e dá pra fazer IGUAL com Claude + ffmpeg kkk\n\n&gt; Pede pro Claude recriar cada tela em HTML, não grava a tela\n&gt; Toda animação com ease-out e um item entrando de cada vez\n&gt; Renderiza cada cena em PNG com Playwright\n&gt; Moeda e cartão 3D você gera numa IA",
+   "data": "2026-11-30"
+  }
  },
  {
   "id": "after-effects-mcp",
@@ -556,7 +731,14 @@
   ],
   "fonte": null,
   "tweet": "https://x.com/krauio/status/2131819566443425887",
-  "video": "https://video.twimg.com/amplify_video/2131819285383188480/vid/avc1/640x360/c0OcX0tVfNh7aQkB.mp4?tag=14"
+  "video": "https://video.twimg.com/amplify_video/2131819285383188480/vid/avc1/640x360/c0OcX0tVfNh7aQkB.mp4?tag=14",
+  "post": {
+   "nome": "Kranio",
+   "usuario": "krauio",
+   "avatar": "https://pbs.twimg.com/profile_images/2052881707418759169/wCrrfQza_normal.jpg",
+   "texto": "Testei o GPT-Astra 6.3 com um MCP no After Effects...\n\nSimplesmente surreal o que ele consegue fazer do zero.\n\nEle é meio ruim ainda de timing de edição, mas simplesmente fez um trampo de umas 5 horas em 20 minutos.\n\nEsse é o futuro da edição e do Motion???",
+   "data": "2026-12-12"
+  }
  },
  {
   "id": "tivollem-20-sites",
@@ -568,7 +750,14 @@
   ],
   "fonte": "https://tivollem.com/res/d3qjc8d",
   "tweet": "https://x.com/tivollem/status/2132928685867237489",
-  "video": "https://video.twimg.com/amplify_video/2132785635064680448/vid/avc1/430x360/ZZkHkWSS3sB3O2z5.mp4"
+  "video": "https://video.twimg.com/amplify_video/2132785635064680448/vid/avc1/430x360/ZZkHkWSS3sB3O2z5.mp4",
+  "post": {
+   "nome": "Tiv",
+   "usuario": "tivollem",
+   "avatar": "https://pbs.twimg.com/profile_images/2073043539240366080/HbbDiYaU_normal.jpg",
+   "texto": "20 sites de design que j'aurais vraiment voulu trouver plus tôt 😭\n\nTout ce qu'il faut pour que ton site ait l'air pro, et la plupart sont gratuits\n\nhttps://t.co/oiKky0KweK",
+   "data": "2026-12-15"
+  }
  },
  {
   "id": "libs-componentes",
@@ -580,7 +769,14 @@
   ],
   "fonte": "https://reactbits.dev",
   "tweet": "https://x.com/Ethanm876/status/2132752793404682523",
-  "video": "https://video.twimg.com/amplify_video/2132752618804166656/vid/avc1/480x600/PG6zDZOQNrYmTZNY.mp4"
+  "video": "https://video.twimg.com/amplify_video/2132752618804166656/vid/avc1/480x600/PG6zDZOQNrYmTZNY.mp4",
+  "post": {
+   "nome": "Ethan",
+   "usuario": "Ethanm876",
+   "avatar": "https://pbs.twimg.com/profile_images/2127643491501273088/ZZOyKJcX_normal.jpg",
+   "texto": "Fresh NEW component libraries. 🔥\n\nhttps://t.co/GHJOll4PxG\nhttps://t.co/5Q5clBpPL0\nhttps://t.co/1UKxbj5M5f\nhttps://t.co/PmzCMB7Aaq\nhttps://t.co/cs8Y7znCXs\nhttps://t.co/FkiHtO58fP\nhttps://t.co/Me6Rm8vhHt\nhttps://t.co/nZhZsrLrSG\nhttps://t.co/VBttPnKo0q",
+   "data": "2026-12-15"
+  }
  },
  {
   "id": "recordmee",
@@ -593,7 +789,14 @@
   ],
   "fonte": "https://recordmee.com",
   "tweet": "https://x.com/Ethanm876/status/2132922112998515055",
-  "video": "https://video.twimg.com/amplify_video/2132922063262543872/vid/avc1/720x720/tiraHNmyQNHfLbZf.mp4"
+  "video": "https://video.twimg.com/amplify_video/2132922063262543872/vid/avc1/720x720/tiraHNmyQNHfLbZf.mp4",
+  "post": {
+   "nome": "Ethan",
+   "usuario": "Ethanm876",
+   "avatar": "https://pbs.twimg.com/profile_images/2127643491501273088/ZZOyKJcX_normal.jpg",
+   "texto": "UI/UX designers, thank me later.\n\nhttps://t.co/m00QV2FWhT — Design inspiration library packed with premium designs and prompts.\n\nhttps://t.co/Uv5w2f0kw3 — 3D website designs and scroll animation inspiration.\n\nhttps://t.co/H6UazriQxu — Exclusive enterprise skills. Invite-only",
+   "data": "2026-12-15"
+  }
  },
  {
   "id": "lista-lucass0x",
@@ -604,7 +807,14 @@
   ],
   "fonte": "https://recent.design",
   "tweet": "https://x.com/lucass0x/status/2131897682016784785",
-  "video": "https://video.twimg.com/amplify_video/2131897625066541056/vid/avc1/480x546/82RXZsvv14mIlp_k.mp4"
+  "video": "https://video.twimg.com/amplify_video/2131897625066541056/vid/avc1/480x546/82RXZsvv14mIlp_k.mp4",
+  "post": {
+   "nome": "Lucas",
+   "usuario": "lucass0x",
+   "avatar": "https://pbs.twimg.com/profile_images/2117233860064735232/_MUb1Vgu_normal.jpg",
+   "texto": "¿Diseñas con IA? Esto es todo lo que necesitas\n\n1. https://t.co/RZyA3I6AU4: prompts premium para webs en 3D\n\n2. https://t.co/WV6UrtHap8: webs premiadas\n\n3. https://t.co/bnmyt3izNv: 300 skills, mejor que lovable\n\n4. https://t.co/wC4J2FTX8Y: galería genial para inspirarte en diseño",
+   "data": "2026-12-12"
+  }
  },
  {
   "id": "viktor-7-sites",
@@ -616,7 +826,14 @@
   ],
   "fonte": "https://60fps.design",
   "tweet": "https://x.com/viktoroddy/status/2127568531659330044",
-  "video": "https://video.twimg.com/amplify_video/2127567512338571264/vid/avc1/386x360/saLGNB_o4i4rn2SX.mp4"
+  "video": "https://video.twimg.com/amplify_video/2127567512338571264/vid/avc1/386x360/saLGNB_o4i4rn2SX.mp4",
+  "post": {
+   "nome": "Viktor Oddy",
+   "usuario": "viktoroddy",
+   "avatar": "https://pbs.twimg.com/profile_images/2124455194163605504/xkA0EBhD_normal.jpg",
+   "texto": "I make websites that don't look like AI.\n\nthese 7 are my secret:\n\n1. https://t.co/kIbjPV7NDu\n2. https://t.co/STEiyiv7Kc\n3. https://t.co/ycAKIM9Bdf\n4. https://t.co/tYKXmuYpXQ\n5. https://t.co/gsoxPwionR\n6. https://t.co/YTelyluhyW\n7. https://t.co/XBo7Aql09f",
+   "data": "2026-12-01"
+  }
  },
  {
   "id": "marco-ui-lista",
@@ -628,6 +845,13 @@
   ],
   "fonte": "https://scrollshaders.com",
   "tweet": "https://x.com/maarcoofdezz/status/2127356599379325199",
-  "video": "https://video.twimg.com/amplify_video/2127356570866421760/vid/avc1/720x720/LeluXi3II9juH9uK.mp4"
+  "video": "https://video.twimg.com/amplify_video/2127356570866421760/vid/avc1/720x720/LeluXi3II9juH9uK.mp4",
+  "post": {
+   "nome": "Marco",
+   "usuario": "maarcoofdezz",
+   "avatar": "https://pbs.twimg.com/profile_images/2083300050961092608/Qn_fvLPD_normal.jpg",
+   "texto": "Si eres diseñador UI/UX, guárdate esto 👇\n\n1. https://t.co/lepGxRNBLl → más de 600 prompts de diseño y 200+ componentes con código completo para webs 3D y con scroll\n2. https://t.co/Mz9kwI9wDs → 117 shaders animados en 11 estilos\n3. https://t.co/FBJeMKdwcR → footers mejores\n4.",
+   "data": "2026-11-30"
+  }
  }
 ]

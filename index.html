@@ -99,6 +99,17 @@ h1 em,h2 em{color:var(--blue)}
 #modal .barra-m button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer}
 #modal .barra-m button:hover{color:var(--blue)}
 #modal iframe{display:block;width:100%;height:min(720px,78vh);border:0;background:var(--paper)}
+#edicao{margin:auto;border:var(--border);border-radius:0;padding:0;background:var(--paper);color:var(--ink);width:min(520px,94vw);box-shadow:var(--shadow-hover)}
+#edicao::backdrop{background:#050506cc}
+#edicao .barra-m{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:var(--border);font:400 12px var(--font-ui)}
+#edicao .barra-m button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer}
+#edicao .campos{padding:18px;display:flex;flex-direction:column;gap:12px}
+#edicao label{display:flex;flex-direction:column;gap:5px;font:400 12px var(--font-ui);color:var(--muted)}
+#edicao input,#edicao select,#edicao textarea{font:400 14px var(--font-body);color:var(--ink);background:var(--paper);border:var(--border);border-radius:0;padding:9px 10px}
+#edicao textarea{font:400 12px var(--font-ui);resize:vertical}
+#edicao .nota{font:400 11px var(--font-ui);color:var(--muted)}
+#edicao .botoes{display:flex;justify-content:space-between;gap:10px}
+#edicao .copiar{padding:10px 14px}
 .vazio{font:400 14px var(--font-ui);color:var(--muted);padding:40px 0}
 
 /* rodapé */
@@ -155,6 +166,20 @@ footer a:hover{color:var(--blue)}
   <iframe id="player" title="post no X" allow="autoplay; fullscreen"></iframe>
 </dialog>
 
+<dialog id="edicao" aria-label="editar card">
+  <form method="dialog" id="form-ed">
+    <div class="barra-m"><span>●○○ editar card · <code id="ed-id"></code></span><button type="button" id="ed-fechar">[ fechar ✕ ]</button></div>
+    <div class="campos">
+      <label>título<input name="titulo"></label>
+      <label>categoria<select name="categoria"><option value="componentes">componentes</option><option value="efeitos">efeitos</option><option value="repos-skills">repos & skills</option><option value="colecoes">coleções</option></select></label>
+      <label>tags <small>(separe por vírgula)</small><input name="tags"></label>
+      <label>link da fonte<input name="fonte" type="url"></label>
+      <label>prompt<textarea name="prompt" rows="6" placeholder="cole aqui o prompt quando tiver"></textarea></label>
+      <p class="nota">// salvar abre o GitHub com tudo preenchido: é só clicar em <b>Create</b>. o site atualiza em 1 a 2 min_</p>
+      <div class="botoes"><button type="button" id="ed-excluir" class="btn-sec">[ excluir ]</button><button type="button" id="ed-salvar" class="copiar">[ salvar no github ] →</button></div>
+    </div>
+  </form>
+</dialog>
 <footer>
   <div class="wrap">
     <span class="caixa">tem uma referência boa? manda pro lucas</span>
@@ -173,6 +198,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dominio=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return null}};
 
+// modo admin: abra o site com ?admin=1 uma vez (e ?admin=0 para sair)
+const qa=new URLSearchParams(location.search).get('admin');
+if(qa!==null)localStorage.setItem('admin',qa==='1'?'1':'0');
+const ADMIN=localStorage.getItem('admin')==='1';
+const REPO='lucassouto2708-ship-it/biblioteca-animacoes';
 const SEM_IFRAME=/github\.com|recordmee\.com/;
 const rep=(n,s)=>Array.from({length:n},(_,k)=>typeof s==='function'?s(k):s).join('');
 const DEMOS={
@@ -188,11 +218,21 @@ const DEMOS={
   ...(window.DEMOS_EXTRA||{}),
   timeline:()=>`<div class="timeline"><div class="tc">00:00:12:08</div><div class="cabeca"></div><div class="faixa-v"><b style="flex:3"></b><b class="az" style="flex:2"></b><b style="flex:4"></b><b class="az" style="flex:1"></b></div><div class="faixa-v audio"><b style="flex:5"></b><b style="flex:5"></b></div></div>`
 };
+// post só de texto: desenha o tweet dentro do card
+function tweetHtml(p){
+  const data=p.data?new Date(p.data+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'';
+  return `<div class="tweet">
+    <div class="tw-cab">${p.avatar?`<img src="${esc(p.avatar.replace('_normal','_bigger'))}" alt="">`:''}
+      <div><b>${esc(p.nome)}</b><span>@${esc(p.usuario)}</span></div><i>𝕏</i></div>
+    <p>${esc(p.texto)}</p>
+    <small>${esc(data)}</small></div>`;
+}
 function previa(i,link){
   if(i.previa) return `<div class="demo" data-vivo="${esc(i.previa)}"><span class="carregando">carregando prévia_</span></div>`;
   if(i.video) return `<video class="clipe" src="${esc(i.video)}" muted loop playsinline preload="none"></video>`;
   if(i.demo&&DEMOS[i.demo]) return `<div class="demo">${DEMOS[i.demo]()}</div>`;
   if(link&&!SEM_IFRAME.test(link)) return `<div class="demo" data-vivo="${esc(link)}"><span class="carregando">carregando prévia_</span></div>`;
+  if(i.post&&i.post.texto) return tweetHtml(i.post);
   return `<span class="ini">${esc(i.titulo[0])}</span>`;
 }
 // carrega o site ao vivo só quando o card aparece na tela e descarrega quando sai
@@ -234,6 +274,7 @@ function render(){
         <div class="acoes">
           ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
           ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
+          ${ADMIN?`<button class="ver-video editar" type="button" data-id="${esc(i.id)}">[ editar ]</button>`:''}
           ${/status\/\d+/.test(i.tweet)?`<button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>`:''}
           <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>
         </div>
@@ -262,6 +303,25 @@ $('#grade').addEventListener('click',async e=>{
   b.textContent='[ copiado ✓ ]';b.classList.add('ok');
   setTimeout(()=>{b.textContent='[ copiar prompt ]';b.classList.remove('ok')},1800);
 });
+// edição (modo admin): monta a issue "editar card" já preenchida
+const ed=$('#edicao'),fe=$('#form-ed');let emEdicao=null;
+$('#grade').addEventListener('click',e=>{
+  const b=e.target.closest('.editar');if(!b)return;
+  emEdicao=itens.find(x=>x.id===b.dataset.id);if(!emEdicao)return;
+  $('#ed-id').textContent=emEdicao.id;
+  fe.titulo.value=emEdicao.titulo;fe.categoria.value=emEdicao.categoria;
+  fe.tags.value=(emEdicao.tags||[]).join(', ');fe.fonte.value=emEdicao.fonte||'';fe.prompt.value=emEdicao.prompt||'';
+  ed.showModal();
+});
+function abrirIssue(acao){
+  const p=new URLSearchParams({template:'editar-card.yml',title:'editar card',id:emEdicao.id,acao,
+    titulo:fe.titulo.value,categoria:fe.categoria.value,tags:fe.tags.value,fonte:fe.fonte.value,prompt:fe.prompt.value});
+  window.open(`https://github.com/${REPO}/issues/new?${p}`,'_blank','noopener');
+  ed.close();
+}
+$('#ed-salvar').onclick=()=>abrirIssue('salvar');
+$('#ed-excluir').onclick=()=>{if(confirm(`Excluir "${emEdicao.titulo}"?`))abrirIssue('excluir')};
+$('#ed-fechar').onclick=()=>ed.close();
 $('#fechar').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal.addEventListener('close',()=>player.src='about:blank');

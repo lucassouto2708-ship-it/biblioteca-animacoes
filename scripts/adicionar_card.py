@@ -52,6 +52,19 @@ def fonte_de(post):
     return None
 
 
+def post_resumo(post):
+    """Dados para desenhar o tweet no card quando não há vídeo."""
+    u = post.get("user", {})
+    texto = re.sub(r"\s*https://t\.co/\S+$", "", post.get("text", "")).strip()
+    return {
+        "nome": u.get("name", ""),
+        "usuario": u.get("screen_name", ""),
+        "avatar": u.get("profile_image_url_https", ""),
+        "texto": texto,
+        "data": post.get("created_at", "")[:10],
+    }
+
+
 def sair(msg, codigo=1):
     open("resultado.txt", "w", encoding="utf-8").write(msg)
     print(msg)
@@ -81,7 +94,7 @@ def main():
     categoria = f.get("categoria", "componentes")
     if categoria not in CATEGORIAS:
         categoria = "componentes"
-    tags = [t.strip().lower() for t in f.get("tags (opcional)", "").split(",") if t.strip()]
+    tags = [t.strip().lower() for t in f.get("tags (opcional)", "").replace(";", ",").split(",") if t.strip()]
 
     card = {
         "id": f"x-{tid}",
@@ -91,6 +104,7 @@ def main():
         "fonte": fonte_de(post),
         "tweet": tweet,
         "prompt_pendente": True,
+        "post": post_resumo(post),
     }
     video = video_de(post)
     if video:
