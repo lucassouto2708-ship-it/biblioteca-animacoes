@@ -47,7 +47,7 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 .detalhe button{align-self:flex-start;font:13px 'JetBrains Mono',monospace;background:#050506;color:#fff;border:0;padding:10px 14px;cursor:pointer}
 
 /* ---------- 3. menu recorte ---------- */
-#recorte{background:#c8102e;overflow:hidden}
+#recorte{background:#c8102e;overflow:clip}
 #recorte::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(-30deg,#0000 0 40px,#0002 40px 80px)}
 .menu-r{list-style:none;position:relative;display:flex;flex-direction:column;gap:6px;transform:rotate(-6deg)}
 .menu-r li{font:800 clamp(32px,7vw,76px)/1 Inter,sans-serif;font-style:italic;text-transform:uppercase;color:#fff;padding:4px 30px;position:relative;cursor:pointer;transition:transform .15s;width:max-content}
@@ -56,6 +56,37 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 .menu-r li.sel::before{background:#fff;animation:treme .24s steps(1) infinite;box-shadow:none}
 .menu-r li.sel::after{content:"";position:absolute;inset:6px -8px -8px 8px;z-index:-2;background:#050506;clip-path:polygon(0 8%,100% 0,94% 100%,6% 96%)}
 @keyframes treme{0%{clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)}33%{clip-path:polygon(0 6%,97% 0,100% 94%,3% 100%)}66%{clip-path:polygon(2% 3%,100% 0,95% 97%,0 100%)}}
+
+
+#recorte::before{animation:listras 6s linear infinite}
+@keyframes listras{to{transform:translateX(92px)}}
+.menu-r li{animation:entra-r .5s cubic-bezier(.2,1.4,.4,1) both}
+.menu-r li:nth-child(2){animation-delay:.07s}.menu-r li:nth-child(3){animation-delay:.14s}.menu-r li:nth-child(4){animation-delay:.21s}
+@keyframes entra-r{from{transform:translateX(-120vw) skewX(-20deg)}}
+.menu-r.sai li{animation:sai-r .35s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes sai-r{to{transform:translateX(120vw) skewX(-20deg)}}
+.estrela{position:absolute;right:6%;top:8%;width:120px;aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:gira 8s linear infinite;opacity:.9}
+.estrela.b{left:5%;right:auto;top:auto;bottom:10%;width:70px;background:#050506;animation-duration:5s;animation-direction:reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* corte diagonal que cobre a tela */
+.corte{position:absolute;inset:-30%;background:#050506;transform:translateX(-140%) skewX(-24deg);z-index:6;pointer-events:none}
+.corte::after{content:"";position:absolute;inset:0 0 0 auto;width:6%;background:#fff}
+.corte.vai{animation:corte .7s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes corte{45%,55%{transform:translateX(0) skewX(-24deg)}100%{transform:translateX(140%) skewX(-24deg)}}
+/* tela de cada item */
+.tela-r{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:#050506;color:#fff;overflow:hidden}
+.tela-r.on{display:grid}
+.tela-r::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(60deg,#c8102e 0 30px,#a50d26 30px 60px);clip-path:polygon(0 0,58% 0,38% 100%,0 100%);animation:listras 4s linear infinite}
+.tela-r h2{position:absolute;left:4%;top:6%;font:800 italic clamp(40px,10vw,120px)/.9 Inter;text-transform:uppercase;transform:rotate(-8deg);color:#fff;text-shadow:6px 6px 0 #050506;animation:carimbo .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes carimbo{from{transform:rotate(-8deg) scale(2.4);opacity:0}}
+.cartas{position:relative;display:flex;gap:18px;margin-left:30%}
+.carta{width:clamp(110px,16vw,170px);aspect-ratio:3/4;background:#fff;color:#050506;padding:12px;clip-path:polygon(6% 0,100% 4%,94% 100%,0 96%);font:800 italic 15px Inter;text-transform:uppercase;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s;animation:carta .5s cubic-bezier(.2,1.5,.4,1) both}
+.carta:nth-child(1){transform:rotate(-7deg);animation-delay:.15s}.carta:nth-child(2){transform:rotate(4deg) translateY(20px);animation-delay:.25s}.carta:nth-child(3){transform:rotate(-3deg);animation-delay:.35s}
+.carta:hover{transform:rotate(0) scale(1.08);background:#c8102e;color:#fff}
+.carta b{font-size:38px;line-height:1}
+@keyframes carta{from{opacity:0;translate:0 80px}}
+.voltar-r{position:absolute;right:4%;bottom:6%;font:800 italic 18px Inter;text-transform:uppercase;background:#fff;color:#050506;border:0;padding:10px 22px;clip-path:polygon(6% 0,100% 10%,94% 100%,0 90%);cursor:pointer}
+.voltar-r:hover{background:#c8102e;color:#fff}
 
 /* ---------- 4. microinterações ---------- */
 #micro{background:#F4F5F8;color:#050506}
@@ -169,8 +200,11 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 </section>
 
 <section class="cena" id="recorte">
+  <i class="estrela"></i><i class="estrela b"></i>
   <ul class="menu-r"><li class="sel">Começar</li><li>Projetos</li><li>Equipe</li><li>Contato</li></ul>
-  <span class="tag" style="color:#fff">// ↑ ↓ ou mouse</span>
+  <div class="tela-r"><h2></h2><div class="cartas"></div><button class="voltar-r">← voltar</button></div>
+  <div class="corte"></div>
+  <span class="tag" style="color:#fff">// ↑ ↓ e enter, ou clique</span>
 </section>
 
 <section class="cena" id="micro">
@@ -246,6 +280,17 @@ if(cena.id==='recorte'){
   const sel=n=>{s=(n+li.length)%li.length;li.forEach((l,k)=>l.classList.toggle('sel',k===s))};
   addEventListener('keydown',e=>{if(e.key==='ArrowDown')sel(s+1);if(e.key==='ArrowUp')sel(s-1)});
   li.forEach((l,k)=>l.addEventListener('pointerenter',()=>sel(k)));
+  // abrir: corte diagonal cobre a tela, troca para a tela do item e revela
+  const ul=cena.querySelector('.menu-r'),tela=cena.querySelector('.tela-r'),corte=cena.querySelector('.corte'),cartas=tela.querySelector('.cartas');
+  const CONTEUDO={'Começar':[['01','novo jogo'],['02','continuar'],['03','opções']],'Projetos':[['27','sites'],['12','marcas'],['08','motion']],'Equipe':[['L','lucas'],['C','claude'],['+','você?']],'Contato':[['@','e-mail'],['☎','whatsapp'],['✦','instagram']]};
+  let aberto=false,ocupado=false;
+  const cortar=meio=>{if(ocupado)return;ocupado=true;corte.classList.remove('vai');void corte.offsetWidth;corte.classList.add('vai');setTimeout(meio,330);setTimeout(()=>ocupado=false,720)};
+  const abrir=()=>{if(aberto)return;const nome=li[s].textContent;ul.classList.add('sai');
+    cortar(()=>{tela.querySelector('h2').textContent=nome;cartas.innerHTML=CONTEUDO[nome].map(([n,t])=>`<div class="carta"><b>${n}</b>${t}</div>`).join('');tela.classList.add('on');aberto=true})};
+  const fechar=()=>{if(!aberto)return;cortar(()=>{tela.classList.remove('on');ul.classList.remove('sai');li.forEach(l=>{l.style.animation='none';void l.offsetWidth;l.style.animation=''});aberto=false})};
+  li.forEach((l,k)=>l.addEventListener('click',()=>{sel(k);abrir()}));
+  tela.querySelector('.voltar-r').onclick=fechar;
+  addEventListener('keydown',e=>{if(e.key==='Enter')abrir();if(e.key==='Escape'||e.key==='Backspace')fechar()});
 }
 
 /* 4. microinterações */
