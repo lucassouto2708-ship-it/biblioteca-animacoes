@@ -525,7 +525,12 @@ const visBtn=document.getElementById('visual');
 function visual(simples){document.documentElement.classList.toggle('simples',simples);localStorage.setItem('visual',simples?'simples':'original');
   visBtn.textContent=simples?'Visual original':'[ visual simples ]';
   document.querySelector('.busca').placeholder=simples?'Buscar animação, efeito ou ferramenta…':'> buscar por nome ou tag_';
-  if(simples)traduz(document.body);else if(window._renderOk)location.reload()}
+  if(simples)traduz(document.body);else if(window._renderOk){
+    // volta ao original: refaz os cards e desfaz as trocas fora deles
+    const INV=Object.fromEntries(Object.entries(TROCA).map(([a,b])=>[b,a]));
+    document.querySelectorAll('button,a').forEach(el=>{const n=[...el.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(n&&INV[n.nodeValue.trim()])n.nodeValue=INV[n.nodeValue.trim()]});
+    if(typeof render==='function')render();
+    if(new URLSearchParams(location.search).has('visual'))history.replaceState(null,'',location.pathname)}}
 new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1?traduz(n):n.parentElement&&traduz(n.parentElement)))).observe(document.body,{childList:true,subtree:true,characterData:false});
 const qv=new URLSearchParams(location.search).get('visual');
 visual(qv?qv==='simples':localStorage.getItem('visual')==='simples');window._renderOk=true;
