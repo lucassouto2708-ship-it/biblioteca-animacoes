@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demos.css?v=202612171710">
-<link rel="stylesheet" href="demos2.css?v=202612171710">
-<script src="demos2.js?v=202612171710"></script>
-<script src="icones.js?v=202612171710"></script>
-<script src="marcas.js?v=202612171710"></script>
+<link rel="stylesheet" href="demos.css?v=202612181200">
+<link rel="stylesheet" href="demos2.css?v=202612181200">
+<script src="demos2.js?v=202612181200"></script>
+<script src="icones.js?v=202612181200"></script>
+<script src="marcas.js?v=202612181200"></script>
 <style>
 :root{
   color-scheme:light;
@@ -290,7 +290,7 @@ function galeriaMarcas(q){
   return `<p class="ic-info ic-marcas">// ${lista.length} logos de marca · cor oficial · clique para copiar o svg · <a href="https://simpleicons.org" target="_blank" rel="noopener">simple icons ↗</a>_</p>
     <div class="ic-grade">${lista.map(([s,t,cor])=>`<button class="ic marca" type="button" data-slug="${esc(s)}" data-cor="${esc(cor)}" title="copiar ${esc(t)}" style="--cor:${esc(cor)}"><i style="-webkit-mask-image:url(${urlMarca(s)});mask-image:url(${urlMarca(s)})"></i><span>${esc(t.toLowerCase())}</span></button>`).join('')}</div>`;
 }
-let itens=[],cat='todos';
+let itens=[],cat=new URLSearchParams(location.search).get('cat')||'todos';if(!CATS[cat])cat='todos';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dominio=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return null}};

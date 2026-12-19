@@ -84,6 +84,8 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 .carta:nth-child(1){transform:rotate(-7deg);animation-delay:.15s}.carta:nth-child(2){transform:rotate(4deg) translateY(20px);animation-delay:.25s}.carta:nth-child(3){transform:rotate(-3deg);animation-delay:.35s}
 .carta:hover{transform:rotate(0) scale(1.08);background:#c8102e;color:#fff}
 .carta b{font-size:38px;line-height:1}
+.carta{border:0;text-decoration:none;text-align:left;word-break:normal;hyphens:auto}.carta i{font:700 10px 'JetBrains Mono',monospace;opacity:.6;font-style:normal;overflow-wrap:anywhere;text-transform:none}
+.cartas.muitas{flex-wrap:wrap;max-width:62%;gap:12px}.cartas.muitas .carta{width:clamp(100px,13vw,140px);font-size:11px}.cartas.muitas .carta b{font-size:26px}
 @keyframes carta{from{opacity:0;translate:0 80px}}
 .voltar-r{position:absolute;right:4%;bottom:6%;font:800 italic 18px Inter;text-transform:uppercase;background:#fff;color:#050506;border:0;padding:10px 22px;clip-path:polygon(6% 0,100% 10%,94% 100%,0 90%);cursor:pointer}
 .voltar-r:hover{background:#c8102e;color:#fff}
@@ -282,12 +284,24 @@ if(cena.id==='recorte'){
   li.forEach((l,k)=>l.addEventListener('pointerenter',()=>sel(k)));
   // abrir: corte diagonal cobre a tela, troca para a tela do item e revela
   const ul=cena.querySelector('.menu-r'),tela=cena.querySelector('.tela-r'),corte=cena.querySelector('.corte'),cartas=tela.querySelector('.cartas');
-  const CONTEUDO={'Começar':[['01','novo jogo'],['02','continuar'],['03','opções']],'Projetos':[['27','sites'],['12','marcas'],['08','motion']],'Equipe':[['L','lucas'],['C','claude'],['+','você?']],'Contato':[['@','e-mail'],['☎','whatsapp'],['✦','instagram']]};
-  let aberto=false,ocupado=false;
+  // cada carta: [número, nome, destino]; destino = outra tela (texto) ou link (começa com http, ../ ou mailto)
+  const SITE='https://lucas-souto-sites.vercel.app/',GH='https://lucassouto2708-ship-it.github.io/';
+  const CONTEUDO={
+    'Começar':[['01','novo jogo','Projetos'],['02','continuar','Motion'],['03','opções','Contato']],
+    'Projetos':[['06','sites','Sites'],['✦','ícones','../index.html?cat=icones'],['08','motion','Motion']],
+    'Sites':[['01','lagoa odonto',GH+'lagoa-odontologia/'],['02','wp contabilidade','https://wpcontabilidade.vercel.app/'],['03','câmara alpercata',GH+'camara-alpercata/'],['04','carrossel fábrica',GH+'carrossel-fabrica/'],['05','calculadora nfs-e',GH+'calculadora-nfse-gov/'],['06','controle viagens',GH+'controle-viagens/']],
+    'Motion':[['01','pastas','lab.html?d=pastas'],['02','transição','lab.html?d=transicao'],['03','micro','lab.html?d=micro'],['04','ascii','lab.html?d=ascii'],['05','cubo 3d','lab.html?d=scroll3d'],['06','vidro','vidro.html'],['07','aurora','shader.html?s=aurora'],['08','meio-tom','shader.html?s=meiotom']],
+    'Equipe':[['L','lucas',SITE],['C','claude','https://claude.ai/'],['+','você?','Contato']],
+    'Contato':[['@','e-mail','mailto:lucassouto2708@gmail.com'],['✦','@lucasou37','https://instagram.com/lucasou37'],['↗','meu site',SITE]]};
+  let aberto=false,ocupado=false,pilha=[];
   const cortar=meio=>{if(ocupado)return;ocupado=true;corte.classList.remove('vai');void corte.offsetWidth;corte.classList.add('vai');setTimeout(meio,330);setTimeout(()=>ocupado=false,720)};
-  const abrir=()=>{if(aberto)return;const nome=li[s].textContent;ul.classList.add('sai');
-    cortar(()=>{tela.querySelector('h2').textContent=nome;cartas.innerHTML=CONTEUDO[nome].map(([n,t])=>`<div class="carta"><b>${n}</b>${t}</div>`).join('');tela.classList.add('on');aberto=true})};
-  const fechar=()=>{if(!aberto)return;cortar(()=>{tela.classList.remove('on');ul.classList.remove('sai');li.forEach(l=>{l.style.animation='none';void l.offsetWidth;l.style.animation=''});aberto=false})};
+  const mostrar=nome=>{tela.querySelector('h2').textContent=nome;const c=CONTEUDO[nome];cartas.classList.toggle('muitas',c.length>3);
+    cartas.innerHTML=c.map(([n,t,d])=>CONTEUDO[d]?`<button class="carta" data-vai="${d}"><b>${n}</b>${t}<i>abrir →</i></button>`:`<a class="carta" href="${d}" target="_blank" rel="noopener"><b>${n}</b>${t}<i>${d.startsWith('mailto')?d.slice(7):'visitar ↗'}</i></a>`).join('')};
+  const abrir=()=>{if(aberto)return;const nome=li[s].textContent;ul.classList.add('sai');pilha=[nome];
+    cortar(()=>{mostrar(nome);tela.classList.add('on');aberto=true})};
+  cartas.addEventListener('click',e=>{const b=e.target.closest('[data-vai]');if(!b)return;pilha.push(b.dataset.vai);cortar(()=>mostrar(b.dataset.vai))});
+  const fechar=()=>{if(!aberto)return;if(pilha.length>1){pilha.pop();cortar(()=>mostrar(pilha.at(-1)));return}
+    cortar(()=>{tela.classList.remove('on');ul.classList.remove('sai');li.forEach(l=>{l.style.animation='none';void l.offsetWidth;l.style.animation=''});aberto=false})};
   li.forEach((l,k)=>l.addEventListener('click',()=>{sel(k);abrir()}));
   tela.querySelector('.voltar-r').onclick=fechar;
   addEventListener('keydown',e=>{if(e.key==='Enter')abrir();if(e.key==='Escape'||e.key==='Backspace')fechar()});
