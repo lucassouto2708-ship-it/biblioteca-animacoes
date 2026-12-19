@@ -1057,7 +1057,7 @@
    "texto": "Si eres diseñador UI/UX, guárdate esto 👇\n\n1. https://t.co/lepGxRNBLl → más de 600 prompts de diseño y 200+ componentes con código completo para webs 3D y con scroll\n2. https://t.co/Mz9kwI9wDs → 117 shaders animados en 11 estilos\n3. https://t.co/FBJeMKdwcR → footers mejores\n4.",
    "data": "2026-11-30"
   },
-  "prompt": "Crie uma seção de CTA final de alto impacto: fundo com shader WebGL de gradiente animado e granulado (fragment shader próprio, cores da marca), título grande em serifa, botão com hover que inverte cores e seta que desliza, e logo abaixo um rodapé tipográfico com o nome da marca gigante cortado na borda. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "prompt": "Crie uma seção de CTA final de alto impacto: fundo com shader WebGL de gradiente animado e granulado (fragment shader próprio, cores da marca), título grande em serifa, botão com hover que inverte cores e seta que desliza, e logo abaixo um rodapé tipográfico com o nome da marca gigante cortado na borda. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.\n\nAo clicar no botão: o bloco sobe com blur e entra um briefing em 4 etapas (tipo de site, prazo, o que não pode faltar, nome), com barra de progresso, contador 01/04, opções em grade de 2 colunas que avançam sozinhas ao escolher, ← voltar e Esc. No fim: resumo em fonte mono, confete, botão que abre e-mail já preenchido com as respostas e link pro Instagram.",
   "nossa_demo": "demos/lab.html?d=cta"
  }
 ]

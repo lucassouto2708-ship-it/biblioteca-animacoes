@@ -157,12 +157,12 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 #scroll3d{display:none;overflow-y:auto;height:100%}
 #scroll3d.on{display:block}
 .pin{height:400vh;position:relative}
-.palco{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:900px;overflow:hidden}
-.cubo{width:min(30vw,200px);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--p,0)*360deg - 20deg)) rotateY(calc(var(--p,0)*540deg)) scale(calc(.7 + var(--p,0)*1.1))}
+.palco{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:2000px;overflow:hidden}
+.cubo{width:min(34vmin,240px);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--p,0)*360deg - 20deg)) rotateY(calc(var(--p,0)*540deg)) scale(calc(.85 + var(--p,0)*.35))}
 .cubo i{position:absolute;inset:0;border:1.5px solid var(--acento);background:rgba(100,140,255,.08)}
-.cubo i:nth-child(1){transform:translateZ(calc(min(15vw,100px)))}.cubo i:nth-child(2){transform:rotateY(180deg) translateZ(calc(min(15vw,100px)))}
-.cubo i:nth-child(3){transform:rotateY(90deg) translateZ(calc(min(15vw,100px)))}.cubo i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(min(15vw,100px)))}
-.cubo i:nth-child(5){transform:rotateX(90deg) translateZ(calc(min(15vw,100px)))}.cubo i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(min(15vw,100px)))}
+.cubo i:nth-child(1){transform:translateZ(calc(min(17vmin,120px)))}.cubo i:nth-child(2){transform:rotateY(180deg) translateZ(calc(min(17vmin,120px)))}
+.cubo i:nth-child(3){transform:rotateY(90deg) translateZ(calc(min(17vmin,120px)))}.cubo i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(min(17vmin,120px)))}
+.cubo i:nth-child(5){transform:rotateX(90deg) translateZ(calc(min(17vmin,120px)))}.cubo i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(min(17vmin,120px)))}
 .txt{position:absolute;z-index:2;font:400 clamp(28px,5vw,64px)/1.05 Fraunces,serif;max-width:40vw;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .txt.e{left:6vw;transform:translateX(-60px)}.txt.d{right:6vw;text-align:right;transform:translateX(60px)}
 .txt.on{opacity:1;transform:none}
@@ -177,6 +177,31 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 .bt-cta{font:700 14px 'JetBrains Mono',monospace;background:#fff;color:#050506;border:1.5px solid #fff;padding:16px 26px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:background .2s,color .2s}
 .bt-cta span{transition:transform .25s}
 .bt-cta:hover{background:transparent;color:#fff}.bt-cta:hover span{transform:translateX(8px)}
+.cta-box,.brief{transition:opacity .45s,transform .55s cubic-bezier(.7,0,.2,1),filter .45s}
+#cta.passo .cta-box{opacity:0;transform:translateY(-60px) scale(.96);filter:blur(8px);pointer-events:none}
+.brief{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(60px);pointer-events:none;color:#fff}
+#cta.passo .brief{opacity:1;transform:none;pointer-events:auto}
+.brief-in{width:min(620px,88vw);display:flex;flex-direction:column;gap:22px}
+.brief-topo{display:flex;justify-content:space-between;align-items:center;font:500 12px 'JetBrains Mono',monospace}
+.brief-topo button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.7}.brief-topo button:hover{opacity:1}
+.barra-b{height:3px;background:rgba(255,255,255,.18)}.barra-b i{display:block;height:100%;width:0;background:var(--acento);transition:width .5s cubic-bezier(.7,0,.2,1)}
+.brief h2{font:400 clamp(30px,5vw,58px)/1 Fraunces,serif}.brief h2 em{color:var(--acento)}
+.etapa{display:flex;flex-direction:column;gap:22px;animation:etapa .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes etapa{from{opacity:0;transform:translateX(50px)}}
+.opcs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opc{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.35);color:#fff;padding:16px;text-align:left;font:600 15px Inter;cursor:pointer;display:flex;gap:12px;align-items:center;transition:background .2s,border-color .2s,transform .15s;animation:etapa .45s both}
+.opc:nth-child(2){animation-delay:.05s}.opc:nth-child(3){animation-delay:.1s}.opc:nth-child(4){animation-delay:.15s}
+.opc small{display:block;font:400 12px Inter;opacity:.65;margin-top:3px}.opc b{font:700 20px 'JetBrains Mono',monospace;color:var(--acento)}
+.opc:hover{border-color:#fff;transform:translateY(-2px)}.opc[aria-pressed=true]{background:#fff;color:#050506;border-color:#fff}
+.campo-b{background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.5);color:#fff;font:400 clamp(22px,3.4vw,34px) Fraunces,serif;padding:8px 0;outline:none}.campo-b:focus{border-color:var(--acento)}
+.seguir{align-self:flex-start}.seguir:disabled{opacity:.35;cursor:not-allowed}
+.resumo{font:500 14px/1.9 'JetBrains Mono',monospace;border-left:3px solid var(--acento);padding-left:16px}
+.acoes-b{display:flex;gap:12px;flex-wrap:wrap}.acoes-b a{text-decoration:none}
+.bt-cta.fant{background:transparent;color:#fff}.bt-cta.fant:hover{background:#fff;color:#050506}
+.confete{position:absolute;width:8px;height:14px;top:-20px;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:560px){.opcs{grid-template-columns:1fr}}
+
 .marca-g{position:absolute;bottom:-.22em;left:0;right:0;text-align:center;font:400 22vw/1 Fraunces,serif;color:rgba(255,255,255,.06);pointer-events:none}
 </style>
 </head>
@@ -242,6 +267,9 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 
 <section class="cena" id="cta"><canvas></canvas>
   <div class="cta-box"><span class="mono">[ próximo passo ]</span><h1>Vamos fazer<br>o seu <em>site.</em></h1><button class="bt-cta">&gt; começar projeto <span>→</span></button></div>
+  <div class="brief" aria-live="polite"><div class="brief-in">
+    <div class="brief-topo"><button class="volta-b" type="button">← voltar</button><span class="cont-b">01 / 04</span></div>
+    <div class="barra-b"><i></i></div><div class="corpo-b"></div></div></div>
   <div class="marca-g">lucas.</div>
 </section>
 
@@ -386,6 +414,36 @@ if(cena.id==='scroll3d'){
 
 /* 7. CTA: gradiente com granulado em WebGL */
 if(cena.id==='cta'){
+
+  // fluxo do briefing: 4 etapas + resumo
+  const box=cena.querySelector('.bt-cta'),corpo=cena.querySelector('.corpo-b'),cont=cena.querySelector('.cont-b'),barra=cena.querySelector('.barra-b i');
+  const ETAPAS=[
+    {t:'Que tipo de <em>site</em>?',k:'tipo',o:[['◧','Institucional','empresa, escritório, clínica'],['◎','Landing page','uma página que vende'],['▦','Loja','catálogo e pedidos'],['⌘','Sistema','painel, login, dados']]},
+    {t:'Qual a <em>pressa</em>?',k:'prazo',o:[['01','Pra ontem','até 1 semana'],['02','Este mês','2 a 4 semanas'],['03','Sem pressa','faço com calma'],['??','Não sei','me ajuda a decidir']]},
+    {t:'O que não pode <em>faltar</em>?',k:'extra',o:[['✦','Animações','movimento que prende'],['☎','WhatsApp','botão direto pro contato'],['◐','Modo escuro','claro e escuro'],['⚑','Aparecer no Google','SEO caprichado']]},
+    {t:'Como você <em>se chama</em>?',k:'nome',campo:true}];
+  const r={};let i=0;
+  const pinta=()=>{cont.textContent=String(Math.min(i+1,4)).padStart(2,'0')+' / 04';barra.style.width=(i/4*100)+'%';
+    if(i>=4){barra.style.width='100%';cont.textContent='pronto';
+      const txt=`Oi Lucas! Sou ${r.nome}. Quero um site do tipo ${r.tipo}, prazo: ${r.prazo}, e não pode faltar: ${r.extra}.`;
+      corpo.innerHTML=`<div class="etapa"><h2>Fechado, <em>${r.nome.replace(/[<>&]/g,'')}.</em></h2>
+        <div class="resumo">tipo ...... ${r.tipo}<br>prazo ..... ${r.prazo}<br>extra ..... ${r.extra}</div>
+        <div class="acoes-b"><a class="bt-cta" href="mailto:lucassouto2708@gmail.com?subject=${encodeURIComponent('Novo projeto de site')}&body=${encodeURIComponent(txt)}">&gt; enviar pedido <span>→</span></a>
+        <a class="bt-cta fant" href="https://www.instagram.com/lucassouto27/" target="_blank" rel="noopener">instagram ↗</a></div></div>`;
+      confete();return}
+    const e=ETAPAS[i];
+    corpo.innerHTML=e.campo?`<div class="etapa"><h2>${e.t}</h2><input class="campo-b" maxlength="30" placeholder="seu nome" aria-label="seu nome"><button class="bt-cta seguir" disabled>&gt; ver resumo <span>→</span></button></div>`
+      :`<div class="etapa"><h2>${e.t}</h2><div class="opcs">${e.o.map(([b,n,d])=>`<button class="opc" type="button" data-v="${n}" aria-pressed="${r[e.k]===n}"><b>${b}</b><span>${n}<small>${d}</small></span></button>`).join('')}</div></div>`;
+    if(e.campo){const c=corpo.querySelector('input'),b=corpo.querySelector('.seguir');c.value=r.nome||'';b.disabled=!c.value.trim();setTimeout(()=>c.focus(),300);
+      const ok=()=>{if(!c.value.trim())return;r.nome=c.value.trim();i++;pinta()};
+      c.oninput=()=>b.disabled=!c.value.trim();c.onkeydown=ev=>{if(ev.key==='Enter')ok()};b.onclick=ok}};
+  corpo.addEventListener('click',ev=>{const o=ev.target.closest('.opc');if(!o)return;const e=ETAPAS[i];r[e.k]=o.dataset.v;
+    corpo.querySelectorAll('.opc').forEach(x=>x.setAttribute('aria-pressed',x===o));setTimeout(()=>{i++;pinta()},280)});
+  const confete=()=>{if(reduz)return;const cores=['#648CFF','#fff','#050506'];for(let k=0;k<60;k++){const c=document.createElement('i');c.className='confete';
+    c.style.cssText=`left:${Math.random()*100}%;background:${cores[k%3]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s`;cena.appendChild(c);setTimeout(()=>c.remove(),3600)}};
+  box.onclick=()=>{i=0;cena.classList.add('passo');pinta()};
+  cena.querySelector('.volta-b').onclick=()=>{if(i===0){cena.classList.remove('passo');return}i--;pinta()};
+  addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cena.classList.contains('passo'))cena.classList.remove('passo')});
   const cv=cena.querySelector('canvas'),gl=cv.getContext('webgl');
   if(gl){
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
