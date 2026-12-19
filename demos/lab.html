@@ -384,29 +384,50 @@ if(cena.id==='micro'){
 /* 5. ASCII: toro girando, luminância → caracteres */
 if(cena.id==='ascii'){
   const pre=cena.querySelector('pre');const rampas=[' .:-=+*#%@',' ░▒▓█',' .oO@',' _/|\\#'];let r=0,pausa=reduz,A=1,B=1;
-  // foto do Lucas vira um relevo 3D: cada pixel é um ponto numa cúpula, o brilho escolhe o caractere
-  const W=110,H=62,GW=200,GH=266;let pts=null,T=0;
-  const img=new Image();img.src='img/lucas.jpg';
-  img.onload=()=>{const c=document.createElement('canvas');c.width=GW;c.height=GH;const g=c.getContext('2d',{willReadFrequently:true});
-    g.drawImage(img,0,0,GW,GH);const d=g.getImageData(0,0,GW,GH).data;pts=[];
-    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
-      const u=(i/GW-.5)/.36,v=(j/GH-.44)/.40,rr=u*u+v*v;if(rr>1)continue; // recorte oval no rosto
-      const k=(j*GW+i)*4,l=(.3*d[k]+.59*d[k+1]+.11*d[k+2])/255;
-      pts.push([u*.85,v,Math.sqrt(1-rr)*.75+l*.12,l,1-rr])}
-    const ls=pts.map(q=>q[3]).sort((a,b)=>a-b),lo=ls[0|ls.length*.04],hi=ls[0|ls.length*.97];
-    pts.forEach(q=>q[3]=Math.pow(Math.min(1,Math.max(0,(q[3]-lo)/(hi-lo))),.8))};
+  // cabeça 3D do Lucas modelada com SDF (distâncias) e desenhada por raymarching em caracteres
+  const W=110,H=62;let T=0;
+  const L=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const elip=(x,y,z,rx,ry,rz)=>{const k0=L(x/rx,y/ry,z/rz),k1=L(x/rx/rx,y/ry/ry,z/rz/rz);return k0*(k0-1)/(k1||1e-6)};
+  const cap=(x,y,z,ax,ay,az,bx,by,bz,r)=>{const px=x-ax,py=y-ay,pz=z-az,dx=bx-ax,dy=by-ay,dz=bz-az,h=cl((px*dx+py*dy+pz*dz)/(dx*dx+dy*dy+dz*dz),0,1);return L(px-dx*h,py-dy*h,pz-dz*h)-r};
+  const su=(a,b,k)=>{const h=cl(.5+.5*(b-a)/k,0,1);return b+(a-b)*h-k*h*(1-h)};
+  const sd=(a,b,k)=>-su(-a,b,k); // subtração suave: tira b de a
+  let mat=0; // 0 pele, 1 cabelo, 2 barba, 3 olho, 4 camiseta, 5 brinco
+  const cena3=(x,y,z,comMat)=>{
+    const ax=Math.abs(x);
+    let pele=elip(x,y-.12,z,.6,.78,.68);
+    pele=su(pele,elip(x,y+.3,z-.08,.48,.5,.55),.2);                 // queixo
+    pele=su(pele,cap(x,y,z,0,.12,.6,0,-.1,.76,.085),.06);           // nariz
+    pele=su(pele,elip(ax-.6,y-.04,z,.08,.17,.12),.04);              // orelhas
+    pele=sd(pele,L(ax-.21,y-.16,z-.66)-.12,.05);                    // órbitas
+    pele=sd(pele,cap(x,y,z,-.15,-.3,.66,.15,-.3,.66,.022),.02);     // boca
+    pele=su(pele,cap(x,y,z,0,-.55,-.05,0,-1.2,-.05,.3),.12);        // pescoço
+    const olho=L(ax-.21,y-.15,z-.56)-.085;
+    const curl=.045*Math.sin(x*17)*Math.sin(y*15+1)*Math.sin(z*16+2);
+    let cabelo=Math.max(elip(x,y-.42,z+.06,.7,.56,.74)+curl,.18-y+.9*Math.max(0,z-.12)); // cacheado, topo e laterais
+    cabelo=Math.min(cabelo,cap(x,y,z,-.42,.34,.64,-.1,.36,.69,.04),cap(x,y,z,.42,.34,.64,.1,.36,.69,.04)); // sobrancelhas
+    const barba=Math.max(pele-.035+.012*Math.sin(x*40)*Math.sin(y*40),y+.02,.05-z,-(L(x,y+.3,z-.66)-.07)); // casca na mandíbula
+    const camisa=su(elip(x,y+1.42,z,1.25,.45,.62),cap(x,y,z,0,-1.05,0,0,-1.25,0,.36),.1);
+    const brinco=L(x+.65,y+.16,z-.04)-.04;
+    let d=Math.min(pele,olho,cabelo,barba,camisa,brinco);
+    if(comMat)mat=d===cabelo?1:d===barba?2:d===olho?3:d===camisa?4:d===brinco?5:0;
+    return d};
+  const TONS=[1.12,.5,.62,.08,.4,1.4];
   const quadro=()=>{
-    const out=Array(W*H).fill(' '),z=Array(W*H).fill(-9),R=rampas[r];
-    if(pts){const ay=Math.sin(T)*.75,ax=Math.sin(T*.6)*.18,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
-      for(const[x0,y0,z0,l,borda]of pts){
-        const x1=x0*cy+z0*sy,z1=-x0*sy+z0*cy,y1=y0*cx-z1*sx,z2=y0*sx+z1*cx,D=3/(3.4-z2);
-        const x=0|(W/2+x1*D*W*.46),y=0|(H/2+y1*D*H*.64),o=x+W*y;
-        if(x<0||x>=W||y<0||y>=H||z2<=z[o])continue;z[o]=z2;
-        const luz=l*(.55+.45*Math.max(0,cy*.6+z0*.6))*Math.min(1,borda*4);
-        out[o]=R[Math.min(R.length-1,Math.round(luz*(R.length-1)))]}}
+    const R=rampas[r],out=new Array(W*H),ang=T,ca=Math.cos(ang),sa=Math.sin(ang),tb=Math.sin(T*.7)*.12,cb=Math.cos(tb),sb=Math.sin(tb);
+    const lx=-.42,ly=.42,lz=.8; // luz
+    const f=(x,y,z,m)=>{const x1=x*ca-z*sa,z1=x*sa+z*ca,y1=y*cb-z1*sb,z2=y*sb+z1*cb;return cena3(x1,y1,z2,m)};
+    for(let j=0;j<H;j++){const py=(H/2-j)*.04-.22;
+      for(let i=0;i<W;i++){const px=(i-W/2)*.024;let ch=' ';
+        if(px*px+(py+.3)*(py+.3)<3.4){let z=1.6;
+          for(let k=0;k<48&&z>-1.6;k++){const d=f(px,py,z,false);if(d<.004){
+            const e=.003,nx=f(px+e,py,z)-f(px-e,py,z),ny=f(px,py+e,z)-f(px,py-e,z),nz=f(px,py,z+e)-f(px,py,z-e),nl=L(nx,ny,nz)||1;
+            f(px,py,z,true);const dif=Math.max(0,(nx*lx+ny*ly+nz*lz)/nl),rim=Math.pow(1-Math.max(0,nz/nl),3)*.35;
+            const v=cl(Math.pow((.12+.88*dif)*TONS[mat],.8)+rim,0,1);ch=R[Math.max(1,Math.round(v*(R.length-1)))];break}
+            z-=Math.max(d,.01)}}
+        out[j*W+i]=ch}}
     let s='';for(let y=0;y<H;y++)s+=out.slice(y*W,y*W+W).join('')+'\n';pre.textContent=s;
   };
-  const loop=()=>{if(!pausa){T+=.018;quadro()}requestAnimationFrame(loop)};quadro();loop();
+  const loop=()=>{if(!pausa){T+=.015;quadro()}requestAnimationFrame(loop)};quadro();loop();
   const acao=a=>{if(a==='rampa'){r=(r+1)%rampas.length;quadro()}if(a==='pausa')pausa=!pausa;if(a==='copiar')navigator.clipboard?.writeText(pre.textContent)};
   cena.querySelector('.ctl').onclick=e=>{const b=e.target.closest('button');if(b)acao(b.dataset.a)};
   addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();acao('pausa')}});
