@@ -148,7 +148,7 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 .pedras i.on{background:var(--acento);transform:translateY(-4px) scale(1.15)}
 
 /* ---------- 5. ascii 3d ---------- */
-#ascii pre{font:clamp(7px,1.15vw,13px)/1 'JetBrains Mono',monospace;color:var(--acento);letter-spacing:.05em}
+#ascii pre{font:min(1.45vh,.82vw)/1 'JetBrains Mono',monospace;color:var(--acento);letter-spacing:.05em}
 .ctl{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;z-index:9}
 .ctl button{font:12px 'JetBrains Mono',monospace;background:none;color:#fff;border:1.5px solid var(--linha);padding:6px 10px;cursor:pointer}
 .ctl button:hover{border-color:var(--acento)}
@@ -384,18 +384,29 @@ if(cena.id==='micro'){
 /* 5. ASCII: toro girando, luminância → caracteres */
 if(cena.id==='ascii'){
   const pre=cena.querySelector('pre');const rampas=[' .:-=+*#%@',' ░▒▓█',' .oO@',' _/|\\#'];let r=0,pausa=reduz,A=1,B=1;
-  const W=80,H=40;
+  // foto do Lucas vira um relevo 3D: cada pixel é um ponto numa cúpula, o brilho escolhe o caractere
+  const W=110,H=62,GW=200,GH=266;let pts=null,T=0;
+  const img=new Image();img.src='img/lucas.jpg';
+  img.onload=()=>{const c=document.createElement('canvas');c.width=GW;c.height=GH;const g=c.getContext('2d',{willReadFrequently:true});
+    g.drawImage(img,0,0,GW,GH);const d=g.getImageData(0,0,GW,GH).data;pts=[];
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
+      const u=(i/GW-.5)/.36,v=(j/GH-.44)/.40,rr=u*u+v*v;if(rr>1)continue; // recorte oval no rosto
+      const k=(j*GW+i)*4,l=(.3*d[k]+.59*d[k+1]+.11*d[k+2])/255;
+      pts.push([u*.85,v,Math.sqrt(1-rr)*.75+l*.12,l,1-rr])}
+    const ls=pts.map(q=>q[3]).sort((a,b)=>a-b),lo=ls[0|ls.length*.04],hi=ls[0|ls.length*.97];
+    pts.forEach(q=>q[3]=Math.pow(Math.min(1,Math.max(0,(q[3]-lo)/(hi-lo))),.8))};
   const quadro=()=>{
-    const out=Array(W*H).fill(' '),z=Array(W*H).fill(0),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),R=rampas[r];
-    for(let t=0;t<6.28;t+=.07)for(let p=0;p<6.28;p+=.02){
-      const ct=Math.cos(t),st=Math.sin(t),cp=Math.cos(p),sp=Math.sin(p),h=ct+2,D=1/(sp*h*sA+st*cA+5),q=sp*h*cA-st*sA;
-      const x=0|(W/2+30*D*(cp*h*cB-q*sB)),y=0|(H/2+15*D*(cp*h*sB+q*cB)),o=x+W*y;
-      const L=(st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB;
-      if(y>=0&&y<H&&x>=0&&x<W&&D>z[o]){z[o]=D;out[o]=R[Math.max(0,Math.min(R.length-1,0|(L*(R.length-1)/1.5)))]||R[1]}
-    }
+    const out=Array(W*H).fill(' '),z=Array(W*H).fill(-9),R=rampas[r];
+    if(pts){const ay=Math.sin(T)*.75,ax=Math.sin(T*.6)*.18,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+      for(const[x0,y0,z0,l,borda]of pts){
+        const x1=x0*cy+z0*sy,z1=-x0*sy+z0*cy,y1=y0*cx-z1*sx,z2=y0*sx+z1*cx,D=3/(3.4-z2);
+        const x=0|(W/2+x1*D*W*.46),y=0|(H/2+y1*D*H*.64),o=x+W*y;
+        if(x<0||x>=W||y<0||y>=H||z2<=z[o])continue;z[o]=z2;
+        const luz=l*(.55+.45*Math.max(0,cy*.6+z0*.6))*Math.min(1,borda*4);
+        out[o]=R[Math.min(R.length-1,Math.round(luz*(R.length-1)))]}}
     let s='';for(let y=0;y<H;y++)s+=out.slice(y*W,y*W+W).join('')+'\n';pre.textContent=s;
   };
-  const loop=()=>{if(!pausa){A+=.04;B+=.02;quadro()}requestAnimationFrame(loop)};quadro();loop();
+  const loop=()=>{if(!pausa){T+=.018;quadro()}requestAnimationFrame(loop)};quadro();loop();
   const acao=a=>{if(a==='rampa'){r=(r+1)%rampas.length;quadro()}if(a==='pausa')pausa=!pausa;if(a==='copiar')navigator.clipboard?.writeText(pre.textContent)};
   cena.querySelector('.ctl').onclick=e=>{const b=e.target.closest('button');if(b)acao(b.dataset.a)};
   addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();acao('pausa')}});
