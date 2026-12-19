@@ -1,5 +1,21 @@
 [
  {
+  "id": "pack-nativo",
+  "titulo": "Pack nativo: 55 componentes prontos (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "botões",
+   "texto",
+   "campos",
+   "gráfico",
+   "fundos"
+  ],
+  "fonte": "https://spell.sh/docs/components",
+  "previa": "pack.html",
+  "nossa_demo": "pack.html",
+  "prompt": "Monte uma página de catálogo de componentes em HTML, CSS e JS puros. Cada componente é um registro com id, nome, categoria, descrição, html, css e uma função js; a página desenha cada um num cartão com Shadow DOM (para o CSS não vazar), só monta quando chega perto da tela e pausa as animações fora dela. Cada cartão tem três botões: copiar código (um .html completo que funciona sozinho), copiar prompt e abrir em nova aba. Inclua busca sem acento, filtro por categoria (gráficos, componentes, textos animados, botões, campos, retorno, fundos, interativos), tema claro e escuro aplicado também aos componentes, uso por teclado e toque e prefers-reduced-motion. Cores em variáveis CSS, código comentado em português."
+ },
+ {
   "id": "motion-dimension",
   "titulo": "Anel de cartas que vira corrente no scroll (versão nossa)",
   "categoria": "componentes",
