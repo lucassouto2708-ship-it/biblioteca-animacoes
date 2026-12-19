@@ -1,5 +1,19 @@
 [
  {
+  "id": "motion-helix",
+  "titulo": "Hélice infinita de painéis (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "3d",
+   "galeria",
+   "hover"
+  ],
+  "fonte": "https://motionin.design/gallery/helix",
+  "previa": "demos/helice.html",
+  "prompt": "Crie uma galeria em hélice 3D infinita, em tela cheia e fundo escuro quente. Cerca de 25 painéis (320x240, cantos de 14px, conteúdo vivo ou imagens) ficam numa espiral vertical: 9 por volta, raio de 560px, cada um 46px abaixo do anterior, virados para fora com rotateY, perspective de 1300px. A espiral gira devagar sem parar e a lista emenda sem salto (posição com módulo, opacidade zero nas pontas). Profundidade: os painéis da frente ficam nítidos; os de trás escurecem (brightness, não transparência) e ganham blur até 7px, com as animações internas pausadas; os de trás não podem aparecer espelhados. Ao passar o mouse num painel, a hélice desacelera e traz ele ao centro com amortecimento exponencial, mostrando embaixo número, título e link; só troca de painel depois de chegar ao centro, para não disparar em sequência. Ao sair, volta a girar. Roda do mouse dá impulso, no celular arrasta com o dedo, setas passam de um em um e Esc solta. A cena escala com a tela. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/helice.html"
+ },
+ {
   "id": "x-2133546476580344163",
   "titulo": "Vidro congelado que desembaça (versão nossa)",
   "categoria": "componentes",

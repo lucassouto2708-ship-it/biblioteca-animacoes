@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hélice de painéis · Alexandria</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demos.css?v=202612190200">
+<link rel="stylesheet" href="../demos2.css?v=202612190200">
+<script src="../demos2.js?v=202612190200"></script>
+<style>
+:root{--font-display:"Fraunces",serif;--font-body:"Inter",sans-serif;--font-ui:"JetBrains Mono",monospace;--ease:.25s ease;--border:1.5px solid var(--ink);--shadow:6px 6px 0 var(--ink);--shadow-hover:8px 8px 0 var(--blue)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 42%,#1d1a17,#0b0a09 70%);color:#f4f1ec;font-family:Inter,sans-serif;overflow:hidden;touch-action:none}
+#palco{position:fixed;left:50%;top:46%;width:0;height:0;perspective:1300px}
+.painel-h{position:absolute;left:-160px;top:-120px;width:320px;height:240px;border-radius:14px;overflow:hidden;background:var(--paper);color:var(--ink);cursor:pointer;will-change:transform,opacity}
+.painel-h .demo{pointer-events:none}
+/* painel fora de foco fica congelado: economiza processador */
+.painel-h.longe *,.painel-h.longe *::before,.painel-h.longe *::after{animation-play-state:paused!important}
+/* cada painel ganha um fundo, como se fossem fotos diferentes */
+.f0{--paper:#f5efe4;--ink:#1c1712;--soft:#e9dfce;--line:#d8cab3;--muted:#786b5a;--blue:#d5532b}
+.f1{--paper:#15233b;--ink:#f1f5ff;--soft:#1d3050;--line:#35507c;--muted:#9fb3d6;--blue:#7fb0ff}
+.f2{--paper:#f2b63c;--ink:#231603;--soft:#f8cb6c;--line:#c98d18;--muted:#6b4a0c;--blue:#b3321b}
+.f3{--paper:#123a33;--ink:#eafff6;--soft:#1a4c43;--line:#2f7163;--muted:#9ccabb;--blue:#5fe0b0}
+.f4{--paper:#e8ebf2;--ink:#0d1020;--soft:#d7dceb;--line:#bcc4da;--muted:#5b637c;--blue:#4468f2}
+.f5{--paper:#7a1f2b;--ink:#fff0ee;--soft:#93303d;--line:#b65561;--muted:#eab6b6;--blue:#ffb27a}
+#legenda{position:fixed;left:50%;top:46%;width:min(440px,90vw);text-align:center;opacity:0;translate:-50% 12px;transition:opacity .35s,translate .35s;pointer-events:none}
+#legenda.on{opacity:1;translate:-50% 0}
+#legenda small{display:block;font-size:12px;color:#b5aca0;font-variant-numeric:tabular-nums}
+#legenda b{display:block;font-size:20px;font-weight:600;line-height:1.25;margin:4px 0 8px;text-wrap:balance}
+#legenda a{pointer-events:auto;color:inherit;font-size:13px;text-underline-offset:3px}
+#dica{position:fixed;bottom:24px;left:0;right:0;text-align:center;font-size:13px;color:#9b9186;transition:opacity .3s}
+a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.mini #dica,.mini #legenda{display:none}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<div id="legenda" aria-live="polite"><small></small><b></b><a target="_top">ver na biblioteca</a></div>
+<p id="dica">passe o mouse num painel, role ou use as setas ← →</p>
+<script>
+const D=window.DEMOS_EXTRA,chaves=Object.keys(D),N=chaves.length;
+const POR_VOLTA=9,PASSO=2*Math.PI/POR_VOLTA,RAIO=560,DESCE=46; // forma da hélice
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const palco=document.getElementById('palco'),leg=document.getElementById('legenda'),dica=document.getElementById('dica');
+const nomes={};
+fetch('../data/itens.json').then(r=>r.json()).then(l=>l.forEach(i=>{if(i.demo)nomes[i.demo]=i.titulo})).catch(()=>{});
+const paineis=chaves.map((k,i)=>{const e=document.createElement('div');e.className='painel-h f'+i%6;e.dataset.i=i;
+  e.innerHTML=`<div class="demo" inert>${D[k]()}</div>`;palco.append(e);return{e,blur:-1,longe:null}});
+let pos=0,alvo=null,sel=-1,vel=reduz?0:.45,escala=1,solta=0,ux=-1,uy=-1;
+const mod=(a,n)=>((a%n)+n)%n;
+const rel=i=>mod(i-pos+N/2,N)-N/2; // distância do painel i até o centro, em painéis
+function medir(){escala=Math.max(.34,Math.min(1.15,innerWidth/1050,innerHeight/640));document.body.classList.toggle('mini',innerHeight<330);
+  palco.style.transform=`scale(${escala})`;leg.style.marginTop=140*escala+'px'}
+function escolher(i){clearTimeout(solta);solta=0;if(i===sel)return;sel=i;alvo=pos+rel(i);
+  const t=(nomes[chaves[i]]||chaves[i]).replace(' (versão nossa)','');
+  leg.querySelector('small').textContent=`painel ${i+1} de ${N}`;leg.querySelector('b').textContent=t;
+  leg.querySelector('a').href='../index.html?q='+encodeURIComponent(t);leg.classList.add('on');dica.style.opacity=0}
+function soltar(){solta=0;sel=-1;alvo=null;leg.classList.remove('on');dica.style.opacity=1}
+function desenhar(){
+  paineis.forEach((p,i)=>{const t=rel(i),a=t*PASSO,c=Math.cos(a),frente=(c+1)/2;
+    const x=RAIO*Math.sin(a),z=RAIO*(c-1),y=t*DESCE;
+    const giro=c<0?a+Math.PI:a; // atrás, vira o painel para não ficar espelhado
+    const ponta=Math.min(1,(N/2-Math.abs(t))/1.5); // some nas pontas, onde a lista emenda
+    p.e.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${giro}rad)`;
+    p.e.style.opacity=Math.max(0,ponta);
+    const b=Math.round((1-frente)*7+Math.max(0,Math.abs(t)-4)*.5);
+    const luz=Math.round((.16+.84*Math.pow(frente,1.3))*20)/20,chave=b+luz*100; // escurece em vez de ficar transparente
+    if(chave!==p.blur){p.blur=chave;p.e.style.filter=(b?`blur(${b}px) `:'')+`brightness(${luz})`}
+    const longe=b>1;if(longe!==p.longe){p.longe=longe;p.e.classList.toggle('longe',longe)}
+    p.e.style.pointerEvents=c>.2&&Math.abs(t)<POR_VOLTA/2?'auto':'none';
+  })}
+let antes=performance.now();
+function quadro(agora){const dt=Math.min(.1,(agora-antes)/1000);antes=agora;
+  if(alvo!==null)pos=reduz?alvo:pos+(alvo-pos)*(1-Math.exp(-5*dt));
+  else{vel+=((reduz?0:.45)-vel)*(1-Math.exp(-2*dt));pos-=vel*dt}
+  desenhar();requestAnimationFrame(quadro)}
+addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||(e.clientX===ux&&e.clientY===uy))return;ux=e.clientX;uy=e.clientY;
+  if(alvo!==null&&Math.abs(alvo-pos)>.06)return; // espera chegar ao centro antes de trocar
+  const p=e.target.closest?.('.painel-h');
+  if(p)escolher(+p.dataset.i);
+  else if(e.target.closest?.('#legenda')){clearTimeout(solta);solta=0}
+  else if(sel>=0&&!solta)solta=setTimeout(soltar,900)});
+document.documentElement.addEventListener('pointerleave',()=>{if(sel>=0&&!solta)solta=setTimeout(soltar,300)});
+addEventListener('click',e=>{const p=e.target.closest('.painel-h');if(p)escolher(+p.dataset.i);else if(!e.target.closest('#legenda'))soltar()});
+addEventListener('wheel',e=>{if(sel>=0)soltar();if(reduz)pos+=Math.sign(e.deltaY)*.5;else vel=Math.max(-9,Math.min(9,vel-e.deltaY*.02))},{passive:true});
+// arrastar com o dedo
+let dedo=null;
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')dedo=e.clientX});
+addEventListener('pointermove',e=>{if(dedo===null)return;const d=e.clientX-dedo;if(Math.abs(d)<3)return;if(sel>=0)soltar();dedo=e.clientX;pos-=d/(230*escala);vel=0});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>dedo=null);
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  if(d){e.preventDefault();escolher(mod((sel>=0?sel:Math.round(pos))+d,N))}if(e.key==='Escape')soltar()});
+addEventListener('resize',medir);medir();requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

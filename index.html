@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demos.css?v=202612181200">
-<link rel="stylesheet" href="demos2.css?v=202612181200">
-<script src="demos2.js?v=202612181200"></script>
-<script src="icones.js?v=202612181200"></script>
-<script src="marcas.js?v=202612181200"></script>
+<link rel="stylesheet" href="demos.css?v=202612190200">
+<link rel="stylesheet" href="demos2.css?v=202612190200">
+<script src="demos2.js?v=202612190200"></script>
+<script src="icones.js?v=202612190200"></script>
+<script src="marcas.js?v=202612190200"></script>
 <style>
 :root{
   color-scheme:light;
@@ -397,17 +397,18 @@ function render(){
         ${i.demo&&EDITA[i.demo]?`<input class="personal" data-demo="${esc(i.demo)}" value="${esc(localStorage['txt-'+i.demo]||EDITA[i.demo])}" aria-label="texto da animação" title="${ESPECIAL.has(i.demo)?'escreva o texto':'separe os textos com |'}">`:''}
         <div class="acoes">
           ${i.prompt?`<button class="copiar" type="button" data-id="${esc(i.id)}">[ copiar prompt ]</button>`:''}
-          ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
+          ${link?`<a class="${i.prompt?'':'prim'}" href="${esc(link)}" target="_blank" rel="noopener">&gt; ${i.prompt?(i.previa&&!i.nossa_demo?'ver demo':'inspiração'):'abrir fonte'} ↗</a>`:''}
           ${i.nossa_demo?`<a href="${esc(i.nossa_demo)}" target="_blank" rel="noopener">&gt; nossa demo ↗</a>`:''}
           ${ADMIN?`<button class="ver-video editar" type="button" data-id="${esc(i.id)}">[ editar ]</button>`:''}
           ${/status\/\d+/.test(i.tweet)?`<button class="ver-video" type="button" data-tweet="${esc(i.tweet)}">[ ▶ vídeo ]</button>`:''}
-          <a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>
+          ${i.tweet?`<a class="${link?'':'prim'}" href="${esc(i.tweet)}" target="_blank" rel="noopener">&gt; ${/github\.com/.test(i.tweet)?'ver repo':'ver post'} ↗</a>`:''}
         </div>
       </div></article>`}).join(''):(cardIcones?'':'<p class="vazio">// nada encontrado_</p>'));
   document.querySelectorAll('[data-vivo]').forEach(b=>obs.observe(b));
   document.querySelectorAll('video.clipe').forEach(v=>obsVideo.observe(v));
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;chips();render()});
+$('#busca').value=new URLSearchParams(location.search).get('q')||'';
 $('#busca').addEventListener('input',render);
 
 // ===== ordem e fixados (modo admin) =====
