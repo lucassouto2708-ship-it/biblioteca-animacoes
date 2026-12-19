@@ -1,5 +1,19 @@
 [
  {
+  "id": "motion-loupe",
+  "titulo": "Lente de vidro que refrata o texto (versão nossa)",
+  "categoria": "efeitos",
+  "tags": [
+   "webgl",
+   "glass",
+   "cursor"
+  ],
+  "fonte": "https://motionin.design/gallery/loupe",
+  "previa": "demos/lente.html",
+  "prompt": "Crie um hero em tela cheia com uma palavra gigante e uma lente de vidro que segue o mouse e refrata tudo o que está atrás. Faça em WebGL puro, num único fragment shader: a cena é um degradê escuro em cima e quente embaixo, com ondas em linha em perspectiva no chão, e a palavra vem de um canvas 2D usado como textura. A lente é uma forma por distância (SDF) que muda devagar entre círculo e quadrado arredondado: no centro amplia cerca de 1,35x, perto da borda dobra e inverte a imagem. Separe as cores com 12 amostras, cada uma com um desvio um pouco maior, para nascer um arco-íris só nas bordas. Some aro claro iluminado de cima à esquerda, um ponto de brilho, película colorida leve e sombra embaixo. O movimento usa mola: a lente atrasa um pouco e estica na direção em que anda. Roda do mouse muda o tamanho, clicar aperta o vidro e amplia mais, e após 2,5s sem mouse ela passeia sozinha. Um campo no canto deixa trocar a palavra ao vivo, e o texto se ajusta à largura. Limite a densidade de pixels a 1,5 e mostre a palavra em HTML se não houver WebGL. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --brilho, --texto), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/lente.html"
+ },
+ {
   "id": "motion-helix",
   "titulo": "Hélice infinita de painéis (versão nossa)",
   "categoria": "componentes",

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lente de vidro · Alexandria</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#16081f;--brilho:#ff6a3d;--texto:#fff3e6}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:linear-gradient(var(--fundo) 40%,var(--brilho));color:var(--texto);font-family:"Bricolage Grotesque",sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+h1{position:fixed;inset:0;display:grid;place-items:center;font-size:14vw;font-weight:800}
+.gl h1{clip-path:inset(50%)}
+form{position:fixed;left:28px;bottom:24px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#2a0d12}
+input{font:800 22px "Bricolage Grotesque",sans-serif;color:#2a0d12;background:none;border:0;border-bottom:2px solid #2a0d12;padding:4px 0;width:min(240px,60vw);border-radius:0}
+input:focus{outline:none;border-bottom-width:4px;margin-bottom:-2px}
+.dica{position:fixed;right:28px;bottom:26px;font-size:14px;font-weight:500;color:#2a0d12}
+@media(max-width:620px){.dica{display:none}}
+@media(max-height:330px){form,.dica{display:none}}
+</style>
+</head>
+<body>
+<h1>Alexandria</h1>
+<canvas></canvas>
+<form onsubmit="return false"><label for="palavra">Escreva a sua palavra</label><input id="palavra" maxlength="14" value="Alexandria" autocomplete="off" spellcheck="false"></form>
+<p class="dica">mova o mouse, role para mudar o tamanho, clique para apertar</p>
+<script>
+const FRAG=`precision highp float;
+uniform vec2 res,c,vel;uniform float t,raio,forma,aperto;uniform sampler2D tex;uniform vec3 fundo,brilho,texto;
+// cena: degradê, ondas em linha e a palavra
+vec3 cena(vec2 p){
+  vec2 u=p/res;float y=clamp(u.y,0.,1.);
+  vec3 cor=mix(fundo,brilho,smoothstep(.38,1.,y));
+  float hor=.46,prof=max(y-hor,0.);
+  if(prof>0.){
+    float z=.16/(prof+.02),x=(u.x-.5)*res.x/res.y*z*3.;
+    float onda=z*5.+sin(x*1.1+t*.5)*.35+sin(x*.43-t*.3)*.6-t*.35;
+    float d=abs(fract(onda)-.5),esp=.012+z*5.*.9/res.y/(prof+.02);
+    cor+=brilho*.75*(1.-smoothstep(esp,esp*2.,d))*smoothstep(0.,.1,prof)*(1.-smoothstep(.2,.5,prof));
+  }
+  return mix(cor,texto,texture2D(tex,clamp(u,0.,1.)).a);
+}
+// contorno da lente: entre círculo e quadrado arredondado
+float sdf(vec2 q){float k=mix(2.,4.2,forma);vec2 a=abs(q)/raio+1e-4;return (pow(pow(a.x,k)+pow(a.y,k),1./k)-1.)*raio;}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y),q=p-c;
+  // estica na direção do movimento
+  float v=length(vel);vec2 dir=v>.001?vel/v:vec2(1.,0.);float s=1.+min(v,.28)-aperto*.12;
+  float a=dot(q,dir);vec2 lado=q-dir*a;vec2 w=dir*a/s+lado*s;
+  float d=sdf(w);
+  float sombra=1.-.5*exp(-max(sdf(w-vec2(0.,raio*.16)),0.)/(raio*.16));
+  vec3 fora=cena(p)*sombra;
+  if(d>1.5){gl_FragColor=vec4(fora,1.);return;}
+  float m=clamp(-d/raio,0.,1.),borda=pow(1.-m,4.5);
+  vec2 e=vec2(1.,0.);vec2 n=normalize(vec2(sdf(w+e)-sdf(w-e),sdf(w+e.yx)-sdf(w-e.yx))+1e-5);
+  // vidro: amplia no meio e vira a imagem perto da borda; cada cor desvia um pouco mais
+  vec3 soma=vec3(0.),peso=vec3(0.);
+  for(int i=0;i<12;i++){float f=float(i)/11.;
+    float dobra=borda*(1.2+f*.26)+(f-.5)*.02*(1.-m);
+    vec2 a2=c+q*(.74-aperto*.16)-n*raio*dobra;
+    vec3 k=clamp(1.-abs(f-vec3(.12,.5,.88))*2.6,0.,1.);
+    soma+=cena(a2)*k;peso+=k;}
+  vec3 cor=soma/peso;
+  // película colorida, aro e brilhos
+  cor+=(.5+.5*cos(6.28*(borda*1.4+vec3(0.,.33,.67)+n.x*.2)))*borda*.1;
+  float luz=dot(n,normalize(vec2(-.55,-.83)));
+  cor*=1.-.28*borda*smoothstep(-.2,.9,-luz);
+  cor+=smoothstep(3.5,0.,abs(d+2.))*(.25+.75*pow(max(luz,0.),2.)+.35*pow(max(-luz,0.),4.));
+  cor+=exp(-dot(w+raio*vec2(.38,.46),w+raio*vec2(.38,.46))/(raio*raio*.012))*.5;
+  gl_FragColor=vec4(mix(cor,fora,smoothstep(-.75,.75,d)),1.);
+}`;
+const $=s=>document.querySelector(s),cv=$('canvas'),gl=cv.getContext('webgl',{antialias:false}),campo=$('#palavra'),h1=$('h1');
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(gl)iniciar();else{cv.remove();campo.oninput=()=>h1.textContent=campo.value||'Alexandria'}
+function iniciar(){
+  const pr=gl.createProgram();
+  [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,FRAG]].forEach(([tipo,src])=>{const s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)});
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+  const U={};['res','c','vel','t','raio','forma','aperto','fundo','brilho','texto'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const css=getComputedStyle(document.documentElement);
+  ['fundo','brilho','texto'].forEach(n=>{const h=css.getPropertyValue('--'+n).trim();gl.uniform3f(U[n],...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255))});
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+  const papel=document.createElement('canvas'),g=papel.getContext('2d');
+  let dpr=1,W=1,H=1;
+  // a palavra é desenhada num canvas 2D e vira textura
+  function escrever(){const txt=campo.value.trim()||'Alexandria';h1.textContent=txt;papel.width=cv.width;papel.height=cv.height;
+    const fonte=n=>g.font=`800 ${n}px "Bricolage Grotesque",sans-serif`;g.letterSpacing='-0.03em';
+    fonte(100);const tam=Math.min(cv.width*.86/g.measureText(txt).width*100,cv.height*.5);fonte(tam);
+    g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillText(txt,cv.width/2,cv.height*.49+tam*.3);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,papel)}
+  function medir(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);escrever()}
+  let x=innerWidth*.62,y=innerHeight*.47,vx=0,vy=0,mx=x,my=y,ultimo=-1e9,tam=1,tamA=1,ap=0,apA=0,antes=performance.now();
+  function quadro(agora){const dt=Math.min(.033,(agora-antes)/1000),t=agora/1000;antes=agora;
+    if(agora-ultimo>2500&&!reduz){mx=W*(.5+.34*Math.sin(t*.55));my=H*(.47+.1*Math.sin(t*.9))} // sem mouse, passeia sozinha
+    if(reduz){x=mx;y=my;vx=vy=0}
+    else for(let i=0;i<2;i++){const h=dt/2;vx+=((mx-x)*90-vx*13)*h;vy+=((my-y)*90-vy*13)*h;x+=vx*h;y+=vy*h} // mola
+    tam+=(tamA-tam)*Math.min(1,dt*9);ap+=(apA-ap)*Math.min(1,dt*14);
+    const r=Math.min(W*.19,H*.24)*tam*(1-ap*.06);
+    gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,x*dpr,y*dpr);gl.uniform2f(U.vel,vx/5000,vy/5000);
+    gl.uniform1f(U.t,reduz?0:t%1000);gl.uniform1f(U.raio,r*dpr);gl.uniform1f(U.forma,reduz?.5:.5+.5*Math.sin(t*.7));gl.uniform1f(U.aperto,ap);
+    gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(quadro)}
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;ultimo=performance.now()});
+  cv.addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;ultimo=performance.now();apA=1});
+  for(const n of['pointerup','pointercancel'])addEventListener(n,()=>apA=0);
+  addEventListener('wheel',e=>{tamA=Math.max(.55,Math.min(1.7,tamA*Math.exp(-e.deltaY*.0012)))},{passive:true});
+  campo.oninput=escrever;addEventListener('resize',medir);medir();document.body.classList.add('gl');
+  document.fonts.load('800 100px "Bricolage Grotesque"').then(escrever);requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>
