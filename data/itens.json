@@ -1,5 +1,19 @@
 [
  {
+  "id": "motion-dimension",
+  "titulo": "Anel de cartas que vira corrente no scroll (versão nossa)",
+  "categoria": "componentes",
+  "tags": [
+   "3d",
+   "scroll",
+   "portfólio"
+  ],
+  "fonte": "https://motionin.design/gallery/dimension",
+  "previa": "demos/dimensao.html",
+  "prompt": "Crie um portfólio em tela cheia com dois estados ligados pelo scroll. Estado 1: 14 miniaturas (7 projetos repetidos 2 vezes) giram devagar num anel, com um título no centro. Estado 2: ao rolar, o anel gira como um redemoinho, se abre e as cartas crescem e se alinham numa corrente vertical infinita, as mais próximas saindo primeiro. A carta atual fica reta no centro; as vizinhas ficam acima e abaixo, inclinadas 9 graus em lados alternados e tombadas em perspectiva. Um fio curvo em SVG, na cor de cada projeto, liga a base de uma carta ao topo da próxima e balança com a velocidade do scroll. O fundo muda suavemente para uma cor escura do projeto atual. À esquerda ficam nome, descrição e link; à direita, a lista dos projetos, clicável, com o atual em destaque; no celular o texto vai para a base. Guarde tudo numa única posição numérica (0 = anel, 1, 2, 3... = cartas) com amortecimento exponencial e encaixe na carta mais próxima quando o scroll para. Roda do mouse, arrastar, setas e clique navegam; clicar na carta do centro abre o projeto; Esc volta ao anel. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "nossa_demo": "demos/dimensao.html"
+ },
+ {
   "id": "motion-loupe",
   "titulo": "Lente de vidro que refrata o texto (versão nossa)",
   "categoria": "efeitos",

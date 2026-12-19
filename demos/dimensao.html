@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anel que vira corrente · Alexandria</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#12161c;--texto:#f6f4ef}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--fundo);color:var(--texto);font-family:"Bricolage Grotesque",sans-serif;overflow:hidden;touch-action:none;transition:background-color .9s}
+#palco{position:fixed;inset:0;perspective:1400px}
+#fios{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fios path{fill:none;stroke-width:2;stroke-linecap:round}
+.carta{position:absolute;left:50%;top:50%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:block;will-change:transform;background:#222;user-select:none}
+.carta img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.carta:focus-visible{outline:4px solid #fff;outline-offset:6px}
+#titulo{position:fixed;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+#titulo h1{font-size:clamp(28px,4.4vw,60px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+#titulo p{margin-top:12px;font-size:16px;opacity:.75}
+#info{position:fixed;left:4vw;top:50%;width:19vw;translate:0 -50%;transition:opacity .25s,transform .4s}
+#info.troca{opacity:0;transform:translateY(14px)}
+#info h2{font-size:clamp(22px,2.1vw,32px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+#info p{margin:10px 0 14px;font-size:16px;line-height:1.45;opacity:.85}
+#info a{color:inherit;font-weight:500;text-underline-offset:4px}
+#lista{position:fixed;right:4vw;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#lista button{font:500 15px "Bricolage Grotesque",sans-serif;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;opacity:.5;transition:opacity .2s}
+#lista button:hover,#lista button[aria-current=true]{opacity:1}
+#lista button[aria-current=true]{font-weight:700}
+#info,#lista{visibility:hidden}.corrente #info,.corrente #lista{visibility:visible}
+@media(max-width:900px){
+  #lista{display:none}
+  #info{left:0;right:0;top:auto;bottom:0;width:auto;translate:none;padding:60px 24px 24px;background:linear-gradient(transparent,var(--fundo) 45%)}
+  #info p{margin:6px 0 8px}}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<svg id="fios" aria-hidden="true"></svg>
+<div id="titulo"><h1>Sites que eu fiz</h1><p>role para entrar</p></div>
+<div id="info" aria-live="polite"><h2></h2><p></p><a target="_blank" rel="noopener">abrir o site ↗</a></div>
+<nav id="lista" aria-label="Sites"></nav>
+<script>
+const G='https://lucassouto2708-ship-it.github.io/';
+// [imagem, nome, descrição, link, cor do fundo, cor do fio]
+const SITES=[
+ ['lagoa','Lagoa Odontologia','Página de clínica que leva direto para o agendamento.',G+'lagoa-odontologia/','#3d1026','#ff9dbb'],
+ ['wp','WP Contabilidade','Site institucional de escritório contábil.','https://wpcontabilidade.vercel.app/','#1f2358','#a3abff'],
+ ['camara','Câmara de Alpercata','Portal legislativo com busca de leis e transparência.',G+'camara-alpercata/','#0c3d27','#ffd23e'],
+ ['carrossel','Fábrica de carrosséis','Monta carrosséis para redes sociais no navegador.',G+'carrossel-fabrica/','#23262f','#7f9eff'],
+ ['nfse','Calculadora NFS-e','Simula os tributos da nota de serviço com a reforma.',G+'calculadora-nfse-gov/','#0e2c50','#74b6ff'],
+ ['portfolio','Lucas Souto Sites','O meu site, com trabalhos e contato.','https://lucas-souto-sites.vercel.app/','#36405f','#b9c8ff'],
+ ['alexandria','Alexandria','Biblioteca de animações, de onde veio este efeito.',G+'biblioteca-animacoes/','#1b1b33','#8ea8ff']];
+const S=SITES.length,N=S*2; // cada site aparece duas vezes para o anel ficar cheio
+const $=s=>document.querySelector(s),palco=$('#palco'),fios=$('#fios'),info=$('#info'),titulo=$('#titulo'),lista=$('#lista');
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches,demo=self!==top;
+const mod=(a,n)=>((a%n)+n)%n,lim=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t);
+const cartas=Array.from({length:N},(_,i)=>{const s=SITES[i%S],a=document.createElement('a');a.className='carta';a.href=s[3];a.target='_blank';a.rel='noopener';a.draggable=false;a.tabIndex=i<S?0:-1;
+  a.innerHTML=`<img src="img/sites/${s[0]}.webp" alt="Print do site ${s[1]}" draggable="false">`;a.onclick=e=>clicar(e,i);palco.append(a);return a});
+const linhas=Array.from({length:N},(_,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('stroke',SITES[i%S][5]);fios.append(p);return p});
+SITES.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>irPara(i);lista.append(b)});
+// alvo 0 = anel; 1, 2, 3... = cartas da corrente, sem fim
+let pos=0,alvo=0,giro=0,vento=0,W,H,CW,CH,atual=-2,sentido=0,parou=0,arrastou=false;
+function medir(){W=innerWidth;H=innerHeight;CW=Math.min(W>900?W*.46:W*.84,H*.92);CH=CW*.625;cartas.forEach(c=>{c.style.width=CW+'px';c.style.margin=`${-CH/2}px 0 0 ${-CW/2}px`})}
+function irPara(i,n=S){ // chega pelo caminho mais curto
+  const agora=Math.max(0,Math.round(alvo)-1);let d=mod(i-agora+n/2,n)-n/2;if(agora+d<0)d+=n;alvo=agora+d+1}
+function clicar(e,i){if(arrastou){e.preventDefault();return}
+  if(Math.round(pos)<1||mod(Math.round(pos)-1,N)!==i){e.preventDefault();irPara(i,N)}}
+function mostrar(k){if(k===atual)return;atual=k;clearTimeout(mostrar.t);info.classList.add('troca');
+  document.body.classList.toggle('corrente',k>=0);
+  document.body.style.backgroundColor=k>=0?SITES[k][4]:'';document.documentElement.style.setProperty('--fundo',k>=0?SITES[k][4]:'#12161c');
+  [...lista.children].forEach((b,i)=>b.setAttribute('aria-current',i===k));
+  if(k>=0)mostrar.t=setTimeout(()=>{const s=SITES[k];info.querySelector('h2').textContent=s[1];info.querySelector('p').textContent=s[2];info.querySelector('a').href=s[3];info.classList.remove('troca')},220)}
+let antes=performance.now();
+function quadro(agora){const dt=Math.min(.1,(agora-antes)/1000);antes=agora;
+  if(parou&&agora>parou){alvo=Math.max(0,Math.round(alvo+sentido*.35));parou=0} // encaixa na carta mais próxima
+  const ant=pos;pos=reduz?alvo:mix(pos,alvo,1-Math.exp(-4.5*dt));
+  vento=mix(vento,lim((pos-ant)/Math.max(dt,.001),-3,3),1-Math.exp(-6*dt));
+  const m=lim(pos),c=Math.max(0,pos-1);if(!reduz)giro+=dt*.16*(1-m);
+  const raio=Math.min(W*.4,H*.39),passo=CH*1.2,pts=[];
+  cartas.forEach((el,i)=>{
+    const r=mod(i-c+N/2,N)-N/2,ml=suave(lim(m*1.5-Math.abs(r)/N)); // as de perto saem do anel primeiro
+    const a=giro+i/N*Math.PI*2+m*2.6,ra=raio*(1+.35*Math.sin(ml*Math.PI)); // redemoinho
+    const x=mix(Math.cos(a)*ra,0,ml),y=mix(Math.sin(a)*ra,r*passo,ml),e=mix(Math.min(.2,raio*1.5/N*3.6/CW),1,ml);
+    const inclina=lim(r,-1.2,1.2)*(i%2?-9:9)*ml,tomba=lim(r,-1.5,1.5)*-16*ml;
+    el.style.transform=`translate3d(${x}px,${y}px,0) rotateX(${tomba}deg) rotateZ(${inclina}deg) scale(${e})`;
+    el.style.borderRadius=mix(18,18/e*.5,1-ml)+'px';
+    el.style.zIndex=100-Math.round(Math.abs(r)*4);
+    el.style.visibility=Math.abs(y)>H/2+CH?'hidden':'visible';
+    const g=inclina*Math.PI/180,h=CH*e/2*Math.cos(tomba*Math.PI/180)*.985;
+    pts[i]={r,ml,bx:W/2+x-Math.sin(g)*h,by:H/2+y+Math.cos(g)*h,tx:W/2+x+Math.sin(g)*h,ty:H/2+y-Math.cos(g)*h}});
+  // fio entre uma carta e a próxima: balança com a velocidade
+  linhas.forEach((l,i)=>{const p=pts[i],q=pts[(i+1)%N],ok=Math.abs(p.r)<2.5&&q.r>p.r&&p.ml>.9&&q.ml>.9;
+    l.style.opacity=ok?1:0;if(!ok)return;const d=Math.max(20,q.ty-p.by),b=Math.sin(agora/700+i*2)*(reduz?0:7)+vento*26;
+    l.setAttribute('d',`M${p.bx} ${p.by}C${p.bx+b} ${p.by+d*.45} ${q.tx-b*.8} ${q.ty-d*.45} ${q.tx} ${q.ty}`)});
+  titulo.style.opacity=1-lim(m*2.5);titulo.style.transform=`scale(${1-m*.3})`;
+  mostrar(pos<.6?-1:mod(Math.round(Math.max(pos,1))-1,S));
+  requestAnimationFrame(quadro)}
+const mover=d=>{sentido=Math.sign(d);alvo=Math.max(0,alvo+lim(d,-.6,.6));parou=performance.now()+140};
+addEventListener('wheel',e=>{e.preventDefault();mover(e.deltaY*(e.deltaMode?16:1)/400)},{passive:false});
+let dedo=null,inicio=0;
+addEventListener('pointerdown',e=>{dedo=inicio=e.clientY;arrastou=false});
+addEventListener('pointermove',e=>{if(dedo===null)return;if(!arrastou&&Math.abs(e.clientY-inicio)<8)return;arrastou=true;const d=dedo-e.clientY;dedo=e.clientY;if(d)mover(d/(CH*.8))});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>dedo=null);
+addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];
+  if(d){e.preventDefault();parou=0;alvo=Math.max(0,Math.round(alvo)+d)}if(e.key==='Escape'){parou=0;alvo=0}});
+addEventListener('resize',medir);medir();requestAnimationFrame(quadro);
+// na prévia do card, passeia sozinho
+if(demo&&!reduz)setInterval(()=>alvo=alvo>=5?0:Math.round(alvo)+1,2400);
+</script>
+</body>
+</html>
