@@ -148,7 +148,7 @@ body{background:var(--fundo);color:var(--texto);font-family:Inter,sans-serif;ove
 .pedras i.on{background:var(--acento);transform:translateY(-4px) scale(1.15)}
 
 /* ---------- 5. ascii 3d ---------- */
-#ascii pre{font:min(1.45vh,.82vw)/1 'JetBrains Mono',monospace;color:var(--acento);letter-spacing:.05em}
+#ascii pre{font:min(1.07vh,.6vw)/1 'JetBrains Mono',monospace;color:var(--acento);letter-spacing:.05em}
 .ctl{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;z-index:9}
 .ctl button{font:12px 'JetBrains Mono',monospace;background:none;color:#fff;border:1.5px solid var(--linha);padding:6px 10px;cursor:pointer}
 .ctl button:hover{border-color:var(--acento)}
@@ -385,8 +385,8 @@ if(cena.id==='micro'){
 if(cena.id==='ascii'){
   const pre=cena.querySelector('pre');const rampas=[' .:-=+*#%@',' ░▒▓█',' .oO@',' _/|\\#'];let r=0,pausa=reduz,A=1,B=1;
   // cabeça 3D do Lucas modelada com SDF (distâncias) e desenhada por raymarching em caracteres
-  const W=110,H=62;let T=0;
-  const L=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const W=150,H=84;let T=0;
+  const L=(a,b,c)=>Math.sqrt(a*a+b*b+c*c),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
   const elip=(x,y,z,rx,ry,rz)=>{const k0=L(x/rx,y/ry,z/rz),k1=L(x/rx/rx,y/ry/ry,z/rz/rz);return k0*(k0-1)/(k1||1e-6)};
   const cap=(x,y,z,ax,ay,az,bx,by,bz,r)=>{const px=x-ax,py=y-ay,pz=z-az,dx=bx-ax,dy=by-ay,dz=bz-az,h=cl((px*dx+py*dy+pz*dz)/(dx*dx+dy*dy+dz*dz),0,1);return L(px-dx*h,py-dy*h,pz-dz*h)-r};
   const su=(a,b,k)=>{const h=cl(.5+.5*(b-a)/k,0,1);return b+(a-b)*h-k*h*(1-h)};
@@ -398,10 +398,10 @@ if(cena.id==='ascii'){
     pele=su(pele,elip(x,y+.3,z-.08,.48,.5,.55),.2);                 // queixo
     pele=su(pele,cap(x,y,z,0,.12,.6,0,-.1,.76,.085),.06);           // nariz
     pele=su(pele,elip(ax-.6,y-.04,z,.08,.17,.12),.04);              // orelhas
-    pele=sd(pele,L(ax-.21,y-.16,z-.66)-.12,.05);                    // órbitas
+    pele=sd(pele,L(ax-.29,y-.16,z-.6)-.11,.05);                    // órbitas
     pele=sd(pele,cap(x,y,z,-.15,-.3,.66,.15,-.3,.66,.022),.02);     // boca
     pele=su(pele,cap(x,y,z,0,-.55,-.05,0,-1.2,-.05,.3),.12);        // pescoço
-    const olho=L(ax-.21,y-.15,z-.56)-.085;
+    const olho=L(ax-.29,y-.15,z-.5)-.075;
     const curl=.045*Math.sin(x*17)*Math.sin(y*15+1)*Math.sin(z*16+2);
     let cabelo=Math.max(elip(x,y-.42,z+.06,.7,.56,.74)+curl,.18-y+.9*Math.max(0,z-.12)); // cacheado, topo e laterais
     cabelo=Math.min(cabelo,cap(x,y,z,-.42,.34,.64,-.1,.36,.69,.04),cap(x,y,z,.42,.34,.64,.1,.36,.69,.04)); // sobrancelhas
@@ -412,17 +412,25 @@ if(cena.id==='ascii'){
     if(comMat)mat=d===cabelo?1:d===barba?2:d===olho?3:d===camisa?4:d===brinco?5:0;
     return d};
   const TONS=[1.12,.5,.62,.08,.4,1.4];
+  // foto do Lucas projetada de frente sobre o modelo (como um projetor)
+  let FOTO=null;const FW=300,FH=400,img=new Image();img.src='img/lucas.jpg';
+  img.onload=()=>{const c=document.createElement('canvas');c.width=FW;c.height=FH;const g=c.getContext('2d');g.drawImage(img,0,0,FW,FH);
+    const d=g.getImageData(0,0,FW,FH).data,a=new Float32Array(FW*FH);for(let k=0;k<FW*FH;k++)a[k]=(.3*d[k*4]+.59*d[k*4+1]+.11*d[k*4+2])/255;
+    const amostra=[];for(let y=60;y<300;y+=3)for(let x=80;x<220;x+=3)amostra.push(a[y*FW+x]);amostra.sort((p,q)=>p-q);
+    const lo=amostra[0|amostra.length*.03],hi=amostra[0|amostra.length*.98];for(let k=0;k<a.length;k++)a[k]=cl((a[k]-lo)/(hi-lo),0,1);FOTO=a};
+  const foto=(x,y)=>{const u=0|(152+x*104),v=0|(160-(y-.15)*118);return FOTO[cl(v,0,FH-1)*FW+cl(u,0,FW-1)]};
+  let hx=0,hy=0,hz=0;
   const quadro=()=>{
     const R=rampas[r],out=new Array(W*H),ang=T,ca=Math.cos(ang),sa=Math.sin(ang),tb=Math.sin(T*.7)*.12,cb=Math.cos(tb),sb=Math.sin(tb);
     const lx=-.42,ly=.42,lz=.8; // luz
-    const f=(x,y,z,m)=>{const x1=x*ca-z*sa,z1=x*sa+z*ca,y1=y*cb-z1*sb,z2=y*sb+z1*cb;return cena3(x1,y1,z2,m)};
-    for(let j=0;j<H;j++){const py=(H/2-j)*.04-.22;
-      for(let i=0;i<W;i++){const px=(i-W/2)*.024;let ch=' ';
+    const f=(x,y,z,m)=>{const x1=x*ca-z*sa,z1=x*sa+z*ca,y1=y*cb-z1*sb,z2=y*sb+z1*cb;if(m){hx=x1;hy=y1;hz=z2}return cena3(x1,y1,z2,m)};
+    for(let j=0;j<H;j++){const py=(H/2-j)*.0295-.22;
+      for(let i=0;i<W;i++){const px=(i-W/2)*.0176;let ch=' ';
         if(px*px+(py+.3)*(py+.3)<3.4){let z=1.6;
-          for(let k=0;k<48&&z>-1.6;k++){const d=f(px,py,z,false);if(d<.004){
-            const e=.003,nx=f(px+e,py,z)-f(px-e,py,z),ny=f(px,py+e,z)-f(px,py-e,z),nz=f(px,py,z+e)-f(px,py,z-e),nl=L(nx,ny,nz)||1;
+          for(let k=0;k<40&&z>-1.6;k++){const d=f(px,py,z,false);if(d<.004){
+            const e=.004,a1=f(px+e,py-e,z-e),a2=f(px-e,py-e,z+e),a3=f(px-e,py+e,z-e),a4=f(px+e,py+e,z+e),nx=a1-a2-a3+a4,ny=-a1-a2+a3+a4,nz=-a1+a2-a3+a4,nl=L(nx,ny,nz)||1;
             f(px,py,z,true);const dif=Math.max(0,(nx*lx+ny*ly+nz*lz)/nl),rim=Math.pow(1-Math.max(0,nz/nl),3)*.35;
-            const v=cl(Math.pow((.12+.88*dif)*TONS[mat],.8)+rim,0,1);ch=R[Math.max(1,Math.round(v*(R.length-1)))];break}
+            let v;if(FOTO){let tom=hz>-.05?foto(hx,hy):.12;if(mat===1)tom=Math.min(tom,.28)*(.7+.3*Math.abs(Math.sin(hx*30+hy*25)));v=cl(Math.pow(tom*(.55+.75*dif),.85)+rim*.5,0,1)}else v=cl(Math.pow((.12+.88*dif)*TONS[mat],.8)+rim,0,1);ch=R[Math.max(1,Math.round(v*(R.length-1)))];break}
             z-=Math.max(d,.01)}}
         out[j*W+i]=ch}}
     let s='';for(let y=0;y<H;y++)s+=out.slice(y*W,y*W+W).join('')+'\n';pre.textContent=s;
