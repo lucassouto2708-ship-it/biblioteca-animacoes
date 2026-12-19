@@ -18,7 +18,7 @@ h3,p{margin:0}
 window.criarH=function(){
   const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // laço que só roda com o elemento visível
-  const anima=(el,fn)=>{let vivo=0,antes=0,t=calmo?2:0;const q=a=>{if(!vivo)return;const dt=Math.min(.05,(a-antes)/1000);antes=a;t+=dt;fn(t,dt);requestAnimationFrame(q)};
+  const anima=(el,fn)=>{let vivo=0,antes=0,t=calmo?2:0;const q=a=>{if(!vivo)return;const dt=Math.max(0,Math.min(.05,(a-antes)/1000));antes=a;t+=dt;fn(t,dt);requestAnimationFrame(q)};
     new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&calmo)return requestAnimationFrame(()=>fn(t,0));if(v&&!vivo){vivo=1;antes=performance.now();requestAnimationFrame(q)}else if(!v)vivo=0}).observe(el)};
   const medir=(cv,max=1.5)=>{const k=Math.min(devicePixelRatio||1,max),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}return[w,h,k]};
   const mouse=cv=>{const m={x:.5,y:.5,on:0};const p=cv.parentElement;p.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();m.x=(e.clientX-b.left)/b.width;m.y=(e.clientY-b.top)/b.height;m.on=1});p.addEventListener('pointerleave',()=>m.on=0);return m};

@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pack nativo · Alexandria</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Mrs+Saint+Delafield&family=Pixelify+Sans&family=Press+Start+2P&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
-<script src="pack/base.js?v=4"></script>
-<script src="pack/spell.js?v=4"></script>
-<script src="pack/texto.js?v=4"></script>
-<script src="pack/botoes.js?v=4"></script>
+<script src="pack/base.js?v=7"></script>
+<script src="pack/spell.js?v=7"></script>
+<script src="pack/texto.js?v=7"></script>
+<script src="pack/botoes.js?v=7"></script>
+<script src="pack/cult1.js?v=7"></script>
+<script src="pack/cult2.js?v=7"></script>
+<script src="pack/cult3.js?v=7"></script>
+<script src="pack/cult4.js?v=7"></script>
 <style>
 :root{color-scheme:light;--paper:#fff;--ink:#050506;--blue:#3f68e0;--muted:#5d5d65;--line:#e7e7ea;--soft:#f4f5f8;--ui:"JetBrains Mono",monospace;--b:1.5px solid var(--ink)}
 :root.escuro{color-scheme:dark;--paper:#050506;--ink:#fff;--blue:#8aa8ff;--muted:#a0a0a8;--line:#26262b;--soft:#0e0e10}
@@ -55,7 +59,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 <main class="wrap" id="lista"></main>
 <footer class="wrap">Versões próprias, escritas do zero, inspiradas nos catálogos da <a href="https://spell.sh/docs/components">Spell UI</a> e da <a href="https://www.cult-ui.com">Cult UI</a>.</footer>
 <script>
-const G={graficos:'Gráficos',componentes:'Componentes',texto:'Textos animados',botoes:'Botões',campos:'Campos',retorno:'Retorno',fundos:'Fundos',interativos:'Interativos'};
+const G={graficos:'Gráficos',componentes:'Componentes',ia:'IA e código',navegacao:'Navegação',cartoes:'Cartões',texto:'Textos animados',botoes:'Botões',campos:'Campos',retorno:'Retorno',fundos:'Fundos',secoes:'Seções de site',ilustracoes:'Ilustrações',aparelhos:'Aparelhos',midia:'Mídia',interativos:'Interativos'};
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),H=criarH();
 let grupo=G[q.get('g')]?q.get('g'):'todos',escuro=localStorage.tema?localStorage.tema==='escuro':matchMedia('(prefers-color-scheme: dark)').matches;
 $('#total').textContent=PECAS.length;$('#busca').value=q.get('q')||'';
