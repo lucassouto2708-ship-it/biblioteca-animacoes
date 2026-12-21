@@ -814,6 +814,7 @@
    "data": "2026-12-16"
   },
   "prompt": "Crie um renderizador ASCII em tempo real: rode um detector de pontos faciais (ex.: MediaPipe Face Landmarker) numa foto de retrato para obter a malha 3D real do rosto (478 pontos com profundidade), estenda a borda de cima para cobrir o cabelo e triangule; no navegador, gire a malha balançando de um lado pro outro, rasterize os triângulos numa grade de caracteres com z-buffer, use a própria foto como textura (coordenadas da imagem de cada ponto) com contraste normalizado e multiplique pela luz da normal e converta para caracteres de uma rampa (' .:-=+*#%@'), escrevendo num <pre> monoespaçado a 60fps. Controles: trocar rampa de caracteres, cor, tamanho da célula e um botão 'copiar quadro' que copia o texto atual. Espaço pausa/retoma. Use HTML, CSS e JS puros (sem bibliotecas), cores em variáveis CSS (--fundo, --texto, --acento), respeite prefers-reduced-motion e deixe o código num único arquivo comentado em português.",
+  "previa": "demos/lab.html?d=ascii&card=1",
   "nossa_demo": "demos/lab.html?d=ascii"
  },
  {

@@ -383,6 +383,7 @@ if(cena.id==='micro'){
 
 /* 5. ASCII: toro girando, luminância → caracteres */
 if(cena.id==='ascii'){
+  if(new URLSearchParams(location.search).has('card'))cena.querySelector('.ctl').style.display='none';
   const pre=cena.querySelector('pre');const rampas=[' .:-=+*#%@',' ░▒▓█',' .oO@',' _/|\\#'];let r=0,pausa=reduz,A=1,B=1;
   // rosto 3D do Lucas: malha real tirada da foto (detector de pontos faciais) + a própria foto como textura
   const W=120,H=66;let T=0,M=null,FOTO=null;const FW=300,FH=400;
